@@ -18,7 +18,11 @@ The value function also sees the 20 rollouts recorded without force/torque (no f
 
     .venv/bin/python recap_fixed/relabel_recap.py --src ~/aic_data/hf/aic-recap-v2 \
         --rollouts ~/aic_data/rollouts --out ~/aic_data/hf/aic-recap-fixed
-Writes reward_analysis/results/recap_labels.csv (per chunk, old vs new) and prints the label counts.
+Writes reward_analysis/results/recap_labels<tag>.csv (per chunk, old vs new) and prints the label counts.
+
+Round 2 (2026-11-17): the raw demos aren't on the lab PC, so round-2 rollouts are built without demos
+(build_recap_dataset.py --no-demos), both datasets are relabelled with one value function fitted on all rollouts
+(--rollouts <dir> <dir> ...), and the two are merged (recap_fixed/merge_round2.py).
 """
 
 import argparse
@@ -87,16 +91,18 @@ def frame_chunks(d, steps):
 def main():
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("--src", type=Path, required=True)
-    ap.add_argument("--rollouts", type=Path, required=True)
+    ap.add_argument("--rollouts", type=Path, nargs="+", required=True)
     ap.add_argument("--out", type=Path, required=True)
     ap.add_argument("--gamma", type=float, default=0.9)
     ap.add_argument("--positive-frac", type=float, default=0.3)
+    ap.add_argument("--n-demos", type=int, default=N_DEMOS, help="leading demo episodes in --src (kept as is)")
+    ap.add_argument("--tag", default="", help="suffix for the results files (round 2: _r2)")
     a = ap.parse_args()
     torch.manual_seed(0)
     torch.set_num_threads(2)
 
     # ---- per-chunk table over all recorded rollouts (value function sees all of them) ----
-    dirs = sorted({f.parent for f in a.rollouts.rglob("rl_steps.json")})
+    dirs = sorted({f.parent for r in a.rollouts for f in r.rglob("rl_steps.json")})
     eps, X, G_old, G_new, ep_id, rows = [], [], [], [], [], []
     for d in dirs:
         ep = load_episode(d)
@@ -154,7 +160,7 @@ def main():
 
     for e_idx, g in data.groupby("episode_index", sort=True):
         old_text = [task_text[int(t)] for t in g["task_index"]]
-        if e_idx < N_DEMOS:
+        if e_idx < a.n_demos:
             new_task_idx[g.index] = [idx_of(t) for t in old_text]
             continue
         S0 = np.round(np.asarray(g["observation.state"].iloc[0], np.float32), 4)
@@ -171,7 +177,7 @@ def main():
             new_task_idx[row_i] = idx_of(prompt + (POS if lab[k] else NEG))
             frame_rows.append({"ep": e_idx, "chunk": k, "old_pos": ot.endswith(POS), "new_pos": bool(lab[k]),
                                "kind": eps[e]["kind"] or "none"})
-    print(f"matched {matched} of {data['episode_index'].nunique() - N_DEMOS} dataset rollouts to recorded folders")
+    print(f"matched {matched} of {data['episode_index'].nunique() - a.n_demos} dataset rollouts to recorded folders")
 
     # ---- write the relabelled dataset (videos hard-linked) ----
     if a.out.exists():
@@ -196,7 +202,7 @@ def main():
     # ---- report ----
     fr = pd.DataFrame(frame_rows)
     out = HERE.parent / "reward_analysis/results"
-    tab.drop(columns=["group"]).to_csv(out / "recap_labels.csv", index=False)
+    tab.drop(columns=["group"]).to_csv(out / f"recap_labels{a.tag}.csv", index=False)
     ins = tab[tab["old_ins"] | tab["correct_ins"] | tab["wrong_ins"]]
     epi = tab.groupby(["group", "episode"]).agg(d0=("d0", "first"), R_old=("reward_old", "sum"), R_new=("reward_new", "sum"))
     summary = {
@@ -214,10 +220,10 @@ def main():
         "median lateral offset of positive chunks old / new (cm)":
             f"{100 * tab.loc[tab.pos_old_recomputed, 'lateral'].median():.2f} / {100 * tab.loc[tab.pos_new, 'lateral'].median():.2f}",
     }
-    (out / "recap_labels_summary.json").write_text(json.dumps(summary, indent=1))
+    (out / f"recap_labels_summary{a.tag}.json").write_text(json.dumps(summary, indent=1))
     for k, v in summary.items():
         print(f"  {k:52s} {v}")
-    print(f"wrote {a.out} and {out / 'recap_labels.csv'}; insertion chunks:\n{ins[['episode', 'old_ins', 'correct_ins', 'wrong_ins']].to_string()}")
+    print(f"wrote {a.out} and {out / f'recap_labels{a.tag}.csv'}; insertion chunks:\n{ins[['episode', 'old_ins', 'correct_ins', 'wrong_ins']].to_string()}")
 
 
 if __name__ == "__main__":
