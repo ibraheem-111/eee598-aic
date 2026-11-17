@@ -1,0 +1,65 @@
+{
+  "n_episodes": 380,
+  "n_chunks": 18649,
+  "sources": {
+    "recap2_rollouts": 260,
+    "recap_rollouts": 120
+  },
+  "inserted": {
+    "none": 365,
+    "wrong": 10,
+    "correct": 5
+  },
+  "with_wrench": 360,
+  "replica_mean_per_trial_by_source": {
+    "recap2_rollouts": 28.8,
+    "recap_rollouts": 29.2
+  },
+  "frac_chunks_nonzero": {
+    "ibraheem": 0.8501260121186123,
+    "scorer": 0.7569306665236742,
+    "recommended": 0.9343128317872272
+  },
+  "near_port_chunks": 10160,
+  "near_port_spearman_reward_vs_lateral_improvement": {
+    "reward_ibraheem": 0.5707674041844425,
+    "reward_scorer": 0.5459117795263285,
+    "reward_recommended": 0.6797596361646464
+  },
+  "near_port_spearman_reward_vs_axial_improvement": {
+    "reward_ibraheem": 0.3434168717092625,
+    "reward_scorer": 0.36081707901057397,
+    "reward_recommended": 0.27479715403028393
+  },
+  "near_port_reward_per_cm_lateral_fix": {
+    "ibraheem_cm_progress": 0.4447656166384435,
+    "scorer": 1.1046950856446607,
+    "recommended": 4.798680683559628,
+    "n_states": 8931
+  },
+  "exploit": {
+    "force_over_limit_chunks": 469,
+    "force_over_limit_chunks_with_positive_ibraheem_reward": 92,
+    "episodes_safety_stopped": 65,
+    "safety_stopped_with_tier3_gt0": 32,
+    "max_tier3_outside_xy_box": 25.0,
+    "chunks_near_full_proximity_outside_xy_box": 4444,
+    "chunks_near_full_proximity": 4954
+  },
+  "per_chunk": {
+    "median_within_episode_sd_ibraheem": 0.9511578230203673,
+    "median_within_episode_sd_scorer": 1.9750418285590352,
+    "median_within_episode_sd_recommended": 2.2812713036399748,
+    "frac_chunks_stalled(|progress|<1mm)": 0.6280229502922409,
+    "stalled_chunks_sd_ibraheem": 1.83943462528424,
+    "stalled_chunks_sd_scorer": 2.5309742614745487,
+    "stalled_chunks_sd_recommended": 2.555230448772995
+  },
+  "demos": {
+    "n": 585,
+    "median_seconds": 14.300000190734863,
+    "frac_force_over_20N_any": 0.010256410256410256,
+    "frac_force_over_20N_gt_1s": 0.0,
+    "median_force_max_N": 9.645349502563477
+  }
+}

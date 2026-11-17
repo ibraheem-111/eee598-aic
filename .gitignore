@@ -1,0 +1,6 @@
+__pycache__/
+.venv/
+*.tar
+*.npz
+# per-chunk table (5.7 MB); regenerate with evaluate_reward.py
+reward_analysis/results/chunks_rollouts.csv
