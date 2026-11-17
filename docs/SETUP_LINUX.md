@@ -2,10 +2,10 @@
 
 Target: Ubuntu 24.04 with an NVIDIA GPU (the lab PC has an RTX 5070 Ti; Ibraheem's dev machine is an RTX 5070,
 so his README applies directly). This page is the README of `eee598-aic` plus what we learned getting it to run
-on a fresh machine (`SETUP_WSL.md`). Native Linux hasn't been tested by us yet: run each check and record what
-happened in `STATUS.md`.
+on a fresh machine (`SETUP_WSL.md`). Tested on the lab PC on 2026-11-16 (numbers in `STATUS.md`); what differed from the steps below is at the end.
 
-Everything goes under `$HOME`:
+On the lab PC these live in `~/excavation/src/EEE598_RL/` with symlinks at the `$HOME` paths below (setup logs
+in `~/excavation/src/EEE598_RL/logs`). Paths as used in the docs:
 
 | Path | What |
 |---|---|
@@ -104,3 +104,18 @@ process group), not an OOM. "episodes.jsonl: No such file" is expected with `AIC
 The WSL-only fixes in `SETUP_WSL.md` (D3D12 Mesa driver, `/dev/dxg`, `10_nvidia.json` → Mesa, rshared mount,
 Ogre 1 GUI) should **not** be applied here: native Linux has NVIDIA's own GL/EGL driver, which `run_sim.sh`
 expects. The Pixi lock (`PIXI_FROZEN`) and `mcap` fixes apply everywhere.
+
+## What we hit on the lab PC (2026-11-16)
+
+- **Driver**: 595.99 (newer than the README's 580) works; leave it. `nvidia-container-toolkit` 1.20.2, Docker 29.10.
+- **ROS 2 Jazzy in `~/.bashrc`** (`source /opt/ros/jazzy/setup.bash`, for other projects) leaks `AMENT_PREFIX_PATH`,
+  `PATH` and `LD_LIBRARY_PATH` into AIC's Kilted pixi env. Run AIC things through `~/excavation/src/EEE598_RL/bin/aic-clean <cmd>`
+  (strips `/opt/ros/*`, sets `PIXI_FROZEN`, `DBX_CONTAINER_MANAGER`, `DISPLAY`) or `bin/aic-pixi ros2 ...`.
+- **No `:0` display**: the X server is `:1` (login screen). `glxinfo -B` in the container on `:1` shows the RTX 5070 Ti,
+  NVIDIA 595.99. `aic-clean` sets `DISPLAY=:1`.
+- **Docker group without logging out**: `sg docker -c "<cmd>"` (or `newgrp docker` in a terminal).
+- **`pixi install --frozen`** goes quiet for minutes (zero network) while it resolves the source packages' PyPI build
+  deps; it isn't hung. `-v` shows progress. Ends at 13 GB.
+- **`ros2 topic hz` under `timeout` prints nothing** when piped: Python buffers stdout. Use `PYTHONUNBUFFERED=1`.
+- `distrobox` from apt pulls in Podman/Buildah as dependencies; harmless with `DBX_CONTAINER_MANAGER=docker`.
+- After `distrobox create`, the repo scripts use plain `docker` (no sudo); only create + first `enter -r` need sudo.
