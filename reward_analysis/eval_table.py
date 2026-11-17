@@ -128,12 +128,11 @@ def plots(df):
         for x, lab in ((5, "5 mm entrance tolerance"), (23, "23 mm port spacing")):
             ax.axvline(x, color="#52514e", lw=1, ls=(0, (4, 3)))
         ax.grid(axis="y", color="#e6e5e0", lw=0.8)
-    axs[0].text(5.5, axs[0].get_ylim()[1] * 0.95, "5 mm: scorer's entrance x/y tolerance", fontsize=8, color="#52514e", va="top")
-    axs[0].text(23.5, axs[0].get_ylim()[1] * 0.6, "23 mm: SFP port spacing", fontsize=8, color="#52514e", va="top")
     axs[-1].set_xlabel("final lateral offset, plug to target port (mm, base x/y, last chunk; >60 shown at 60)")
     for ax in axs:
         ax.set_ylabel("episodes")
-    fig.suptitle("Where each checkpoint ends: lateral offset to the target port (12 boards, seed 100)", x=0.02, ha="left", fontsize=11)
+    fig.suptitle("Where each checkpoint ends: lateral offset to the target port (12 boards, seed 100)\n"
+                 "dashed: 5 mm scorer entrance tolerance, 23 mm SFP port spacing; solid: median", x=0.02, ha="left", fontsize=11)
     fig.tight_layout()
     fig.savefig(OUT / "eval_s100_lateral.png", dpi=160)
     plt.close(fig)
