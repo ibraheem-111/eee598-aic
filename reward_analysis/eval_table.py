@@ -31,10 +31,12 @@ from reward_features import episode_features, geometry, insertion_kind, load_epi
 OUT = HERE / "results"
 AIC = Path.home() / "eee598-aic"
 # Fixed checkpoint -> colour (reference palette slots 1-5, in order; never re-assigned when a series is missing).
-ORDER = ["xvla-aic-v4", "xvla-recap-v1", "xvla-recap-v2", "xvla-recap-v2labels-ckpt", "xvla-recap-fixed-ckpt"]
-COLOR = dict(zip(ORDER, ["#2a78d6", "#eb6834", "#1baf7a", "#e87ba4", "#eda100"]))
+ORDER = ["xvla-aic-v4", "xvla-recap-v1", "xvla-recap-v2", "xvla-recap-v2labels-ckpt", "xvla-recap-fixed-ckpt",
+         "xvla-recap-fixed-r2-ckpt"]
+COLOR = dict(zip(ORDER, ["#2a78d6", "#eb6834", "#1baf7a", "#e87ba4", "#eda100", "#008300"]))
 LABEL = {"xvla-aic-v4": "X-VLA BC (v4)", "xvla-recap-v1": "Recap v1", "xvla-recap-v2": "Recap v2",
-         "xvla-recap-v2labels-ckpt": "Recap, v2 labels (control)", "xvla-recap-fixed-ckpt": "Recap, fixed labels"}
+         "xvla-recap-v2labels-ckpt": "Recap, v2 labels (control)", "xvla-recap-fixed-ckpt": "Recap, fixed labels",
+         "xvla-recap-fixed-r2-ckpt": "Recap, fixed labels, round 2"}
 
 
 def load(runs):
@@ -123,7 +125,9 @@ def plots(df):
         ax.hist(np.clip(g.lateral_mm, 0, 60), bins=bins, color=COLOR[ck], edgecolor="#fcfcfb", linewidth=2)
         m = g.lateral_mm.median()
         ax.axvline(m, color="#0b0b0b", lw=1.5)
-        ax.text(m + 0.8, ax.get_ylim()[1] * 0.8, f"median {m:.1f} mm", fontsize=9, color="#0b0b0b")
+        left = m > 40   # keep the label off the tall ">60" bar
+        ax.text(m - 0.8 if left else m + 0.8, ax.get_ylim()[1] * 0.8, f"median {m:.1f} mm", fontsize=9,
+                color="#0b0b0b", ha="right" if left else "left")
         ax.set_title(f"{LABEL[ck]}  (n = {len(g)})", loc="left", fontsize=10, color="#0b0b0b")
         for x, lab in ((5, "5 mm entrance tolerance"), (23, "23 mm port spacing")):
             ax.axvline(x, color="#52514e", lw=1, ls=(0, (4, 3)))
