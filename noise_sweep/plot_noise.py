@@ -25,7 +25,7 @@ PORT_SPACING, SFP_DEPTH = 23.0, 45.8   # mm
 def main(paths):
     plt.rcParams.update({"font.size": 10, "axes.spines.top": False, "axes.spines.right": False,
                          "figure.facecolor": "#fcfcfb", "axes.facecolor": "#fcfcfb", "axes.edgecolor": "#52514e"})
-    fig, axs = plt.subplots(2, 2, figsize=(10, 6.5), sharey=True)
+    fig, axs = plt.subplots(2, 2, figsize=(10, 6.5), sharey="row")
     n_frames = {}
     for p in paths:
         ck = Path(p).stem.replace("noise_sweep_", "").replace("_frames", "")
@@ -50,7 +50,7 @@ def main(paths):
             ax.axhline(SFP_DEPTH, color="#52514e", lw=1, ls=(0, (1, 2)))
             ax.text(0.02, SFP_DEPTH * 1.08, "45.8 mm SFP entrance depth", transform=ax.get_yaxis_transform(),
                     fontsize=8, color="#52514e")
-            ax.grid(color="#e6e5e0", lw=0.8, which="both", axis="y")
+            ax.grid(color="#e6e5e0", lw=0.8, which="major", axis="y")
             ax.set_title(f"{kind}\n{name}", loc="left", fontsize=10)
             ax.set_xlabel("noise scale s (s = 1: X-VLA's ordinary sampling)" if j == 0 else "noise bound b (Nov 15 DSRL run: 1.5)")
             if j == 0:
