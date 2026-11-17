@@ -8,3 +8,4 @@ pillow
 pyyaml
 huggingface_hub
 torch  # CPU build is enough (recap_fixed value function): uv pip install torch --index-url https://download.pytorch.org/whl/cpu
+tabulate

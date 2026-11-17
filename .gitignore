@@ -4,3 +4,7 @@ __pycache__/
 *.npz
 # per-chunk table (5.7 MB); regenerate with evaluate_reward.py
 reward_analysis/results/chunks_rollouts.csv
+# per-chunk label table (4.5 MB); regenerate with recap_fixed/relabel_recap.py
+reward_analysis/results/recap_labels.csv
+# per-frame noise-sweep rows; the summary CSV is committed
+reward_analysis/results/noise_sweep_*_frames.csv
