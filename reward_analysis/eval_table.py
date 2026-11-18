@@ -30,13 +30,16 @@ from reward_features import episode_features, geometry, insertion_kind, load_epi
 
 OUT = HERE / "results"
 AIC = Path.home() / "eee598-aic"
-# Fixed checkpoint -> colour (reference palette slots 1-5, in order; never re-assigned when a series is missing).
+# Fixed checkpoint -> colour (reference palette slots 1-7, in order; never re-assigned when a series is missing).
+# The three DSRL ±5 seeds share one neutral grey: they are one method, and each panel names its seed.
+DSRL = ["dsrl-xvla-b1.5-nov15", "dsrl-xvla-b5-s0", "dsrl-xvla-b5-s1", "dsrl-xvla-b5-s2"]
 ORDER = ["xvla-aic-v4", "xvla-recap-v1", "xvla-recap-v2", "xvla-recap-v2labels-ckpt", "xvla-recap-fixed-ckpt",
-         "xvla-recap-fixed-r2-ckpt"]
-COLOR = dict(zip(ORDER, ["#2a78d6", "#eb6834", "#1baf7a", "#e87ba4", "#eda100", "#008300"]))
+         "xvla-recap-fixed-r2-ckpt"] + DSRL
+COLOR = dict(zip(ORDER, ["#2a78d6", "#eb6834", "#1baf7a", "#e87ba4", "#eda100", "#008300", "#6250d6"] + ["#8a8984"] * 3))
 LABEL = {"xvla-aic-v4": "X-VLA BC (v4)", "xvla-recap-v1": "Recap v1", "xvla-recap-v2": "Recap v2",
          "xvla-recap-v2labels-ckpt": "Recap, v2 labels (control)", "xvla-recap-fixed-ckpt": "Recap, fixed labels",
-         "xvla-recap-fixed-r2-ckpt": "Recap, fixed labels, round 2"}
+         "xvla-recap-fixed-r2-ckpt": "Recap, fixed labels, round 2", "dsrl-xvla-b1.5-nov15": "DSRL ±1.5 (Nov 15 agent)",
+         **{f"dsrl-xvla-b5-s{i}": f"DSRL ±5, seed {i}" for i in range(3)}}
 
 
 def load(runs):
@@ -123,10 +126,11 @@ def plots(df):
     for ax, ck in zip(axs, cks):
         g = df[df.checkpoint == ck]
         ax.hist(np.clip(g.lateral_mm, 0, 60), bins=bins, color=COLOR[ck], edgecolor="#fcfcfb", linewidth=2)
-        m = g.lateral_mm.median()
-        ax.axvline(m, color="#0b0b0b", lw=1.5)
-        left = m > 40   # keep the label off the tall ">60" bar
-        ax.text(m - 0.8 if left else m + 0.8, ax.get_ylim()[1] * 0.8, f"median {m:.1f} mm", fontsize=9,
+        m = g.lateral_mm.median(); x = min(m, 60)   # a median beyond the axis is drawn at 60 and says so
+        ax.axvline(x, color="#0b0b0b", lw=1.5)
+        left = x > 40   # keep the label off the tall ">60" bar
+        ax.text(x - 0.8 if left else x + 0.8, ax.get_ylim()[1] * 0.8,
+                f"median {m:.1f} mm" + (" (off scale)" if m > 60 else ""), fontsize=9,
                 color="#0b0b0b", ha="right" if left else "left")
         ax.set_title(f"{LABEL[ck]}  (n = {len(g)})", loc="left", fontsize=10, color="#0b0b0b")
         for x, lab in ((5, "5 mm entrance tolerance"), (23, "23 mm port spacing")):
@@ -140,8 +144,10 @@ def plots(df):
     fig.tight_layout()
     fig.savefig(OUT / "eval_s100_lateral.png", dpi=160)
     plt.close(fig)
-    # 2) current vs recommended return against the official score, same episodes
+    # 2) current vs recommended return against the official score, same episodes (BC and Recap checkpoints only:
+    # the reward comparison is about Recap's labels; DSRL episodes are left out so the figure doesn't change with them)
     from scipy.stats import spearmanr
+    df = df[~df.checkpoint.isin(DSRL)]
     fig, axs = plt.subplots(1, 2, figsize=(10, 4.2), sharex=True)
     for ax, col, name in ((axs[0], "return_current", "current reward (100·Δd + 50 any insertion)"),
                           (axs[1], "return_recommended", "recommended reward (scorer potential + alignment)")):

@@ -1,0 +1,6 @@
+comparison,diff,ci_low,ci_high,pre_registered
+pooled ±5 - v4,-14.03,-17.98,-9.72,True
+Nov 15 ±1.5 - v4,8.53,3.15,13.95,False
+dsrl-xvla-b5-s0 mean score,8.37,,,True
+dsrl-xvla-b5-s1 mean score,13.18,,,True
+dsrl-xvla-b5-s2 mean score,16.94,,,True
