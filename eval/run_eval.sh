@@ -8,10 +8,14 @@
 # Outputs: $RUNS/<config>/<ckpt>_r<k>/ (episodes + manifest.json); round logs + scoring.yaml in
 # ~/eee598-aic/outputs/rl/eval_<config>_<ckpt>_r<k>/. Valid finished jobs are skipped; invalid ones (eval/check_job.py)
 # are moved to $RUNS/failed/ and rerun, up to 3 attempts.
+# DSRL agents: a name with a folder $AGENTS/<name>/ (agent.pt, buffer.npz, bound) is run as the frozen
+# xvla-aic-v4 plus that agent's deterministic actor (AIC_RL_EVAL=1: nothing trained or stored), RL_MODE=noise at
+# the stored bound, camera port estimate on, through dsrl/rl_train_bound.sh (rl_train.sh + the bound flag).
 set -uo pipefail
 N="${1:?n envs}"; REPS="${2:?repeats}"; CONFIG="$(realpath "${3:?config}")"; shift 3
 AIC="${AIC:-$HOME/eee598-aic}"; RUNS="${RUNS:-$HOME/excavation/src/EEE598_RL/runs}"
 CLEAN="$HOME/excavation/src/EEE598_RL/bin/aic-clean"; HERE="$(cd "$(dirname "$0")" && pwd)"
+AGENTS="${AGENTS:-$HOME/aic_data/dsrl_agents}"; DET="${DET:-$HOME/aic_data/hf_models/aic-port-detector}"
 CNAME="$(basename "$CONFIG" .yaml)"; NB=$(grep -cE '^  trial_[0-9]+:' "$CONFIG")
 jobs=(); for ck in "$@"; do for ((k = 0; k < REPS; k++)); do jobs+=("$ck:$k"); done; done
 echo "$(date '+%F %T') ${#jobs[@]} jobs x $NB boards on $N envs: ${jobs[*]}"
@@ -34,7 +38,8 @@ g = lambda d: subprocess.run(["git", "-C", d, "rev-parse", "--short", "HEAD"], c
 json.dump({"checkpoint": "$ck", "checkpoint_hf": "muhammad-ibraheem/$ck", "repeat": $k, "config": "$CONFIG",
   "config_sha256": hashlib.sha256(open("$CONFIG", "rb").read()).hexdigest(), "boards": $NB, "aic_env": $i,
   "board_seed": 100, "policy_noise_seed": "not set (X-VLA samples flow noise from torch's default RNG)",
-  "zero_residual": True, "limits": {"max_lin": 0.06, "max_ang": 0.4, "max_drift": 0.4, "max_force": 30, "max_seconds": 60},
+  "zero_residual": $([ -d "$AGENTS/$ck" ] && echo False || echo True),
+  "dsrl_agent": $([ -d "$AGENTS/$ck" ] && echo "{'dir': '$AGENTS/$ck', 'bound': $(cat "$AGENTS/$ck/bound" 2>/dev/null || echo 0), 'base': 'xvla-aic-v4', 'port_detector': '$DET'}" || echo None), "limits": {"max_lin": 0.06, "max_ang": 0.4, "max_drift": 0.4, "max_force": 30, "max_seconds": 60},
   "eee598_aic": g("$AIC"), "aic": g("$AIC/external/aic"), "lerobot": g("$AIC/external/lerobot"),
   "started": time.strftime("%F %T")}, open(sys.argv[1], "w"), indent=1)
 PY
@@ -46,8 +51,15 @@ PY
         f="$RUNS/failed/$CNAME/${ck}_r${k}_$(date +%H%M%S)"; mkdir -p "$f"
         mv "$AIC/outputs/rl/$name" "$f/rl_round"; find "$rec" -mindepth 1 -maxdepth 1 ! -name manifest.json -exec mv {} "$f/" \;
       fi
-      ( cd "$AIC" && AIC_ENV=$i AIC_RL_ZERO_RESIDUAL=1 RL_CONFIG="$CONFIG" AIC_RECORD_DIR="$rec" \
-          "$CLEAN" scripts/rl_train.sh "$name" "outputs/train/$ck" 1 "$NB" 100 ) > "$rec/rl_train.log" 2>&1
+      if [ -d "$AGENTS/$ck" ]; then
+        mkdir -p "$AIC/outputs/rl/$name/agent"; cp "$AGENTS/$ck/agent.pt" "$AGENTS/$ck/buffer.npz" "$AIC/outputs/rl/$name/agent/"
+        ( cd "$AIC" && AIC_ENV=$i AIC_RL_EVAL=1 RL_MODE=noise RL_NOISE_BOUND="$(cat "$AGENTS/$ck/bound")" RL_PORT_DETECTOR="$DET" \
+            RL_CONFIG="$CONFIG" AIC_RECORD_DIR="$rec" "$CLEAN" "$HERE/../dsrl/rl_train_bound.sh" "$name" outputs/train/xvla-aic-v4 1 "$NB" 100 ) \
+          > "$rec/rl_train.log" 2>&1
+      else
+        ( cd "$AIC" && AIC_ENV=$i AIC_RL_ZERO_RESIDUAL=1 RL_CONFIG="$CONFIG" AIC_RECORD_DIR="$rec" \
+            "$CLEAN" scripts/rl_train.sh "$name" "outputs/train/$ck" 1 "$NB" 100 ) > "$rec/rl_train.log" 2>&1
+      fi
       v=$(python3 "$HERE/check_job.py" "$rnd" "$rec" "$NB"); ok=$?
       echo "$(date '+%F %T') env$i $name attempt $attempt: $v | $(grep -E '^total' "$rnd/scoring.yaml" 2>/dev/null)"
       [ $ok -eq 0 ] && break

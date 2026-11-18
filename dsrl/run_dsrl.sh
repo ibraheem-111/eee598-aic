@@ -1,0 +1,61 @@
+#!/usr/bin/env bash
+# DSRL on X-VLA at noise bound ±BOUND (dsrl/PREREG.md): SEEDS independent training runs in parallel sim environments
+# (one per AIC_ENV), each ROUNDS x TRIALS random boards from SEED0, then the deterministic eval of every seed's
+# final agent (and the Nov 15 ±1.5 agent) on the 12 fixed boards x 3 via eval/run_eval.sh.
+#   setsid nohup sg docker -c "flock /tmp/eee598_gpu.lock dsrl/run_dsrl.sh" > logs/dsrl_b5.log 2>&1 &
+# Training resumes: rl_train.sh skips rounds with a scoring.yaml and the agent is saved after every episode, so
+# a seed whose round fails (timeout) is restarted, up to 3 attempts; every restart is logged.
+set -uo pipefail
+HERE="$(cd "$(dirname "$0")/.." && pwd)"; BASE="$HOME/excavation/src/EEE598_RL"; LOGS="$BASE/logs"
+AIC="$HOME/eee598-aic"; CLEAN="$BASE/bin/aic-clean"; DET="$HOME/aic_data/hf_models/aic-port-detector"
+BOUND="${BOUND:-5}"; SEEDS="${SEEDS:-3}"; ROUNDS="${ROUNDS:-15}"; TRIALS="${TRIALS:-20}"; SEED0="${SEED0:-30500}"
+CKPT="outputs/train/xvla-aic-v4"; TAG="dsrl_b${BOUND}"
+say() { echo "$(date '+%F %T') $*"; }
+
+if [ "$(docker inspect -f '{{.State.Running}}' aic_eval)" != "true" ]; then
+  before=$(docker logs aic_eval 2>&1 | grep -c '^container_setup_done' || true); docker start aic_eval >/dev/null
+  for _ in $(seq 300); do now=$(docker logs aic_eval 2>&1 | grep -c '^container_setup_done' || true)
+    [ "$now" -gt "$before" ] && break; sleep 1; done
+fi
+
+seed_run() {  # <i>: one independent training run in AIC_ENV=i
+  local i=$1 name="${TAG}_s$1" st
+  mkdir -p "$AIC/outputs/rl/$name"
+  python3 - "$AIC/outputs/rl/$name/manifest.json" <<PY
+import json, subprocess, sys, time
+g = lambda d: subprocess.run(["git", "-C", d, "rev-parse", "--short", "HEAD"], capture_output=True, text=True).stdout.strip()
+json.dump({"run": "$name", "seed_index": $i, "aic_env": $i, "base_checkpoint": "xvla-aic-v4 (frozen)",
+  "rl_mode": "noise (DSRL)", "noise_bound_sd": $BOUND, "port_detector": "$DET", "rounds": $ROUNDS, "trials_per_round": $TRIALS,
+  "board_seeds": [$SEED0, $SEED0 + $ROUNDS - 1], "torch_seed": "not set (agent unseeded; seeds = independent processes)",
+  "reward": "RunResidualRL unchanged (100*delta d + 50 insertion - force/safety penalties)",
+  "limits": {"max_lin": 0.06, "max_ang": 0.4, "max_drift": 0.4, "max_force": 30, "max_seconds": 60},
+  "script": "dsrl/rl_train_bound.sh", "eee598_aic": g("$AIC"), "eee598_aic_dsrl": g("$HERE"), "started": time.strftime("%F %T")},
+  open(sys.argv[1], "w"), indent=1)
+PY
+  for attempt in 1 2 3; do
+    ( cd "$AIC" && AIC_ENV=$i RL_MODE=noise RL_NOISE_BOUND="$BOUND" RL_PORT_DETECTOR="$DET" \
+        "$CLEAN" "$HERE/dsrl/rl_train_bound.sh" "$name" "$CKPT" "$ROUNDS" "$TRIALS" "$SEED0" ) >> "$LOGS/${name}.log" 2>&1
+    st=$?
+    say "$name attempt $attempt exit $st, episodes $(wc -l < "$AIC/outputs/rl/$name/agent/episodes.jsonl" 2>/dev/null || echo 0)"
+    [ $st -eq 0 ] && break
+  done
+  "$AIC/scripts/aic_env_stop.sh" "$i" >/dev/null 2>&1
+  return $st
+}
+
+say "train: $SEEDS seeds x $ROUNDS rounds x $TRIALS boards, bound ±$BOUND, boards from seed $SEED0"
+pids=()
+for ((i = 0; i < SEEDS; i++)); do seed_run "$i" & pids+=($!); sleep 60; done
+for p in "${pids[@]}"; do wait "$p"; done
+
+agents=()
+for ((i = 0; i < SEEDS; i++)); do
+  src="$AIC/outputs/rl/${TAG}_s$i/agent"; dst="$HOME/aic_data/dsrl_agents/dsrl-xvla-b${BOUND}-s$i"
+  if [ -f "$src/agent.pt" ]; then
+    mkdir -p "$dst"; cp "$src/agent.pt" "$src/buffer.npz" "$dst/"; echo "$BOUND" > "$dst/bound"; agents+=("dsrl-xvla-b${BOUND}-s$i")
+  else say "seed $i has no agent, not evaluated"; fi
+done
+say "eval: ${agents[*]} dsrl-xvla-b1.5-nov15"
+"$HERE/eval/run_eval.sh" 3 3 "$AIC/data/configs/eval_s100_n12.yaml" "${agents[@]}" dsrl-xvla-b1.5-nov15 > "$LOGS/eval_s100_${TAG}.log" 2>&1
+grep -E "attempt|skipped" "$LOGS/eval_s100_${TAG}.log"
+say "dsrl done"
