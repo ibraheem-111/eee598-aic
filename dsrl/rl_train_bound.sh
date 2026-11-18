@@ -1,6 +1,8 @@
 #!/usr/bin/env bash
 # Copy of ibraheem-111/eee598-aic scripts/rl_train.sh @ e83ad59 (his repo untouched). Two changes only:
 # ROOT points at ~/eee598-aic, and RL_NOISE_BOUND=<sd> is passed to the server as --rl-noise-bound (default 1.5).
+# Added 2026-11-18: RL_POLICY=<module.Class> picks the policy node (default aic_smolvla.RunResidualRL, his);
+# dsrl/policy (aic_dsrl.RunRecReward = the recommended reward) is put on PYTHONPATH for it.
 # Residual RL (policy/aic_smolvla/rl_agent.py) on top of a frozen checkpoint, in rounds of random boards.
 #   scripts/rl_train.sh <run_name> <checkpoint> [rounds=10] [trials_per_round=20] [first_seed=300]
 # e.g.
@@ -27,6 +29,7 @@ export AIC_SMOLVLA_MAX_LIN="${AIC_SMOLVLA_MAX_LIN:-0.06}" AIC_SMOLVLA_MAX_ANG="$
 export AIC_SMOLVLA_MAX_DRIFT="${AIC_SMOLVLA_MAX_DRIFT:-0.4}" AIC_SMOLVLA_MAX_FORCE="${AIC_SMOLVLA_MAX_FORCE:-30}"
 export AIC_SMOLVLA_MAX_SECONDS="${AIC_SMOLVLA_MAX_SECONDS:-60}"
 PY="$ROOT/external/lerobot/.venv/bin/python"
+export PYTHONPATH="$(cd "$(dirname "$0")" && pwd)/policy${PYTHONPATH:+:$PYTHONPATH}"
 
 for ((k = 0; k < ROUNDS; k++)); do
   seed=$((SEED0 + k)); OUT="$RUN/round_$(printf %03d "$k")_s$seed"
@@ -46,7 +49,7 @@ for ((k = 0; k < ROUNDS; k++)); do
   setsid "$ROOT/scripts/run_smolvla_server.sh" "$CKPT" --rl-dir "$RUN/agent" ${RL_PORT_DETECTOR:+--rl-port-detector "$RL_PORT_DETECTOR"} ${RL_MODE:+--rl-mode "$RL_MODE"} ${RL_NOISE_BOUND:+--rl-noise-bound "$RL_NOISE_BOUND"} >"$OUT/server.log" 2>&1 & pids+=($!)
   timeout 180 bash -c "until grep -q 'server ready' '$OUT/server.log'; do sleep 2; done" || { echo "server failed"; tail "$OUT/server.log"; exit 1; }
   # Policy first: the engine gives up on trial 1 if the aic_model node isn't up when it checks.
-  setsid "$ROOT/scripts/run_policy.sh" aic_smolvla.RunResidualRL >"$OUT/policy.log" 2>&1 & pids+=($!)
+  setsid "$ROOT/scripts/run_policy.sh" "${RL_POLICY:-aic_smolvla.RunResidualRL}" >"$OUT/policy.log" 2>&1 & pids+=($!)
   timeout 120 bash -c "until grep -q 'Using policy' '$OUT/policy.log'; do sleep 2; done" || echo "policy slow to start"
   setsid "$ROOT/scripts/run_sim.sh" gazebo_gui:=false launch_rviz:=false ground_truth:=true \
     aic_engine_config_file:="$(realpath "$CONFIG")" >"$OUT/sim.log" 2>&1 & pids+=($!)

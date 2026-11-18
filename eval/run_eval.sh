@@ -11,6 +11,8 @@
 # DSRL agents: a name with a folder $AGENTS/<name>/ (agent.pt, buffer.npz, bound) is run as the frozen
 # xvla-aic-v4 plus that agent's deterministic actor (AIC_RL_EVAL=1: nothing trained or stored), RL_MODE=noise at
 # the stored bound, camera port estimate on, through dsrl/rl_train_bound.sh (rl_train.sh + the bound flag).
+# A folder with a file `mode` containing `residual` is a residual SAC agent instead (RL_MODE=residual, no bound,
+# the server's default residual scale 0.02 m/s, as in Ibraheem's rl_train.sh).
 set -uo pipefail
 N="${1:?n envs}"; REPS="${2:?repeats}"; CONFIG="$(realpath "${3:?config}")"; shift 3
 AIC="${AIC:-$HOME/eee598-aic}"; RUNS="${RUNS:-$HOME/excavation/src/EEE598_RL/runs}"
@@ -39,7 +41,7 @@ json.dump({"checkpoint": "$ck", "checkpoint_hf": "muhammad-ibraheem/$ck", "repea
   "config_sha256": hashlib.sha256(open("$CONFIG", "rb").read()).hexdigest(), "boards": $NB, "aic_env": $i,
   "board_seed": 100, "policy_noise_seed": "not set (X-VLA samples flow noise from torch's default RNG)",
   "zero_residual": $([ -d "$AGENTS/$ck" ] && echo False || echo True),
-  "dsrl_agent": $([ -d "$AGENTS/$ck" ] && echo "{'dir': '$AGENTS/$ck', 'bound': $(cat "$AGENTS/$ck/bound" 2>/dev/null || echo 0), 'base': 'xvla-aic-v4', 'port_detector': '$DET'}" || echo None), "limits": {"max_lin": 0.06, "max_ang": 0.4, "max_drift": 0.4, "max_force": 30, "max_seconds": 60},
+  "dsrl_agent": $([ -d "$AGENTS/$ck" ] && echo "{'dir': '$AGENTS/$ck', 'mode': '$(cat "$AGENTS/$ck/mode" 2>/dev/null || echo noise)', 'bound': $(cat "$AGENTS/$ck/bound" 2>/dev/null || echo 0), 'base': 'xvla-aic-v4', 'port_detector': '$DET'}" || echo None), "limits": {"max_lin": 0.06, "max_ang": 0.4, "max_drift": 0.4, "max_force": 30, "max_seconds": 60},
   "eee598_aic": g("$AIC"), "aic": g("$AIC/external/aic"), "lerobot": g("$AIC/external/lerobot"),
   "started": time.strftime("%F %T")}, open(sys.argv[1], "w"), indent=1)
 PY
@@ -53,7 +55,9 @@ PY
       fi
       if [ -d "$AGENTS/$ck" ]; then
         mkdir -p "$AIC/outputs/rl/$name/agent"; cp "$AGENTS/$ck/agent.pt" "$AGENTS/$ck/buffer.npz" "$AIC/outputs/rl/$name/agent/"
-        ( cd "$AIC" && AIC_ENV=$i AIC_RL_EVAL=1 RL_MODE=noise RL_NOISE_BOUND="$(cat "$AGENTS/$ck/bound")" RL_PORT_DETECTOR="$DET" \
+        mode="$(cat "$AGENTS/$ck/mode" 2>/dev/null || echo noise)"; bound=""
+        [ "$mode" = noise ] && bound="$(cat "$AGENTS/$ck/bound")"
+        ( cd "$AIC" && AIC_ENV=$i AIC_RL_EVAL=1 RL_MODE="$mode" RL_NOISE_BOUND="$bound" RL_PORT_DETECTOR="$DET" \
             RL_CONFIG="$CONFIG" AIC_RECORD_DIR="$rec" "$CLEAN" "$HERE/../dsrl/rl_train_bound.sh" "$name" outputs/train/xvla-aic-v4 1 "$NB" 100 ) \
           > "$rec/rl_train.log" 2>&1
       else
