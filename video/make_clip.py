@@ -1,0 +1,64 @@
+#!/usr/bin/env python3
+"""One captioned MP4 per board from a video/record_video.sh run: observer views (overview, side) above the three
+wrist cameras, using Ibraheem's scripts/make_video.py (imported, not changed). The caption is ours: policy name,
+board, task, time, and the outcome as the scorer sees it (correct port / WRONG port / no insertion, official score).
+LeRobot venv:
+    ~/eee598-aic/external/lerobot/.venv/bin/python video/make_clip.py <run dir> <mp4 dir>
+"""
+import json
+import sys
+from pathlib import Path
+
+import numpy as np
+import yaml
+
+sys.path.insert(0, str(Path.home() / "eee598-aic/scripts"))
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "reward_analysis"))
+import make_video as mv  # noqa: E402
+from reward_features import insertion_kind  # noqa: E402
+
+LABEL = {"xvla-aic-v4": "X-VLA base (v4)", "xvla-recap-v2": "Recap v2", "xvla-recap-fixed-ckpt": "Recap, fixed labels"}
+
+
+def frames(d, observer, name, board, score):
+    meta = json.loads((d / "meta.json").read_text())
+    kind = insertion_kind(meta)
+    outcome = {"correct": "CORRECT-PORT INSERTION", "wrong": "WRONG-PORT INSERTION"}.get(kind, "no insertion")
+    t = np.load(d / "data.npz")["sim_t"]
+    for i in range(meta["frames"]):
+        wrist = mv.fit(np.hstack([mv.label(mv.cv2.imread(str(d / c / f"{i:06d}.jpg")), c.split("_")[0])
+                                  for c in mv.CAMERAS]))
+        rows = [wrist]
+        o = observer.row(t[i]) if observer else None
+        if o is not None:
+            rows.insert(0, o)
+        yield mv.caption(np.vstack(rows), [f"{name}  |  board {board}  |  {meta['prompt']}",
+                                           f"t = {t[i] - t[0]:5.1f} s   |   {outcome}   |   official score {score:.1f}"]), meta["fps"]
+
+
+def main():
+    run, media = Path(sys.argv[1]), Path(sys.argv[2])
+    media.mkdir(parents=True, exist_ok=True)
+    pol = run.name
+    name = LABEL.get(pol, pol.replace("dsrl-xvla-b", "DSRL ±").replace("-s", ", seed "))
+    y = yaml.safe_load((run / "results/scoring.yaml").read_text())
+    trials = sorted((t for t in y if t.startswith("trial_")), key=lambda t: int(t.split("_")[1]))
+    eps = sorted(p for p in (run / "episodes").iterdir() if (p / "meta.json").exists())
+    cfg = yaml.safe_load((run / "config.yaml").read_text())["trials"]
+    observer = mv.Observer(run / "observer") if (run / "observer").exists() else None
+    for t, ep in zip(trials, eps):
+        task = json.loads((ep / "meta.json").read_text())["task"]
+        want = cfg[t]["tasks"]["task_1"]
+        assert (task["target_module_name"], task["port_name"]) == (want["target_module_name"], want["port_name"]), (t, ep)
+        board = int(t.split("_")[1])
+        score = sum(float(y[t][k]["score"]) for k in ("tier_1", "tier_2", "tier_3"))
+        out = media / f"{pol}_b{board:02d}.mp4"
+        w = mv.Writer(out)
+        for f, fps in frames(ep, observer, name, board, score):
+            w.write(f, fps)
+        w.close()
+        print(f"{out.name}: {insertion_kind(json.loads((ep / 'meta.json').read_text())) or 'none'}, score {score:.1f}")
+
+
+if __name__ == "__main__":
+    main()
