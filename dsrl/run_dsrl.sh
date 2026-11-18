@@ -11,9 +11,13 @@ AIC="$HOME/eee598-aic"; CLEAN="$BASE/bin/aic-clean"; DET="$HOME/aic_data/hf_mode
 # IDX0: first seed index (a second batch of seeds reuses AIC_ENV 0..SEEDS-1); NO_EVAL=1: train only;
 # EVAL_REF=0: leave the Nov 15 agent out of the eval (already evaluated).
 # SKIP_TRAIN=1: eval only.
+# Eval plan: dsrl/eval_plan_<TAG>.sh, if present, may set EVAL_CONFIG (default eval_s100_n12.yaml) and
+# EVAL_FIRST / EVAL_LAST (policies evaluated in the same batch, before / after the seeds).
 IDX0="${IDX0:-0}"; NO_EVAL="${NO_EVAL:-0}"; EVAL_REF="${EVAL_REF:-1}"
 BOUND="${BOUND:-5}"; SEEDS="${SEEDS:-3}"; ROUNDS="${ROUNDS:-15}"; TRIALS="${TRIALS:-20}"; SEED0="${SEED0:-30500}"
 CKPT="outputs/train/xvla-aic-v4"; TAG="dsrl_b${BOUND}"
+EVAL_CONFIG="$AIC/data/configs/eval_s100_n12.yaml"; EVAL_FIRST=""; EVAL_LAST=""
+[ -f "$HERE/dsrl/eval_plan_${TAG}.sh" ] && . "$HERE/dsrl/eval_plan_${TAG}.sh"
 say() { echo "$(date '+%F %T') $*"; }
 
 if [ "$(docker inspect -f '{{.State.Running}}' aic_eval)" != "true" ]; then
@@ -64,7 +68,8 @@ for ((i = IDX0; i < IDX0 + SEEDS; i++)); do
   else say "seed $i has no agent, not evaluated"; fi
 done
 [ "$EVAL_REF" = 1 ] && agents+=(dsrl-xvla-b1.5-nov15)
-say "eval: ${agents[*]}"
-"$HERE/eval/run_eval.sh" 3 3 "$AIC/data/configs/eval_s100_n12.yaml" "${agents[@]}" > "$LOGS/eval_s100_${TAG}.log" 2>&1
+agents=($EVAL_FIRST "${agents[@]}" $EVAL_LAST)
+say "eval on $(basename "$EVAL_CONFIG") (sha256 $(sha256sum "$EVAL_CONFIG" | cut -c1-16)): ${agents[*]}"
+"$HERE/eval/run_eval.sh" 3 3 "$EVAL_CONFIG" "${agents[@]}" > "$LOGS/eval_s100_${TAG}.log" 2>&1
 grep -E "attempt|skipped" "$LOGS/eval_s100_${TAG}.log"
 say "dsrl done"

@@ -111,7 +111,7 @@ def table(df):
     return pd.DataFrame(out)
 
 
-def plots(df):
+def plots(df, stem="eval_s100"):
     import matplotlib
     matplotlib.use("Agg")
     import matplotlib.pyplot as plt
@@ -142,7 +142,7 @@ def plots(df):
     fig.suptitle("Where each checkpoint ends: lateral offset to the target port (12 boards, seed 100)\n"
                  "dashed: 5 mm scorer entrance tolerance, 23 mm SFP port spacing; solid: median", x=0.02, ha="left", fontsize=11)
     fig.tight_layout()
-    fig.savefig(OUT / "eval_s100_lateral.png", dpi=160)
+    fig.savefig(OUT / f"{stem}_lateral.png", dpi=160)
     plt.close(fig)
     # 2) current vs recommended return against the official score, same episodes (BC and Recap checkpoints only:
     # the reward comparison is about Recap's labels; DSRL episodes are left out so the figure doesn't change with them)
@@ -164,7 +164,7 @@ def plots(df):
     axs[1].legend(frameon=False, fontsize=9, loc="lower right")
     fig.suptitle(f"Same {len(df)} eval episodes, two rewards", x=0.02, ha="left", fontsize=11)
     fig.tight_layout()
-    fig.savefig(OUT / "eval_s100_rewards.png", dpi=160)
+    fig.savefig(OUT / f"{stem}_rewards.png", dpi=160)
     plt.close(fig)
 
 
@@ -173,7 +173,7 @@ def main():
     ap.add_argument("--runs", type=Path, required=True)
     a = ap.parse_args()
     df = load(a.runs)
-    stem = "eval_s100" if "s100" in a.runs.name else a.runs.name
+    stem = "eval_s100" if a.runs.name == "eval_s100_n12" else a.runs.name
     df.to_csv(OUT / f"{stem}_episodes.csv", index=False)
     tb = table(df)
     tb.to_csv(OUT / f"{stem}_table.csv", index=False)
@@ -182,7 +182,7 @@ def main():
     (OUT / f"{stem}_table.md").write_text(show.to_markdown(index=False) + "\n\n95% CIs: bootstrap over runs within "
                                           "each board (10,000 reps). n = episodes (12 boards x repeats).\n")
     print(show.to_string(index=False))
-    plots(df)
+    plots(df, stem)
 
 
 if __name__ == "__main__":

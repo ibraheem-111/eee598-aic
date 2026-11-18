@@ -35,3 +35,29 @@ side **and** at least 5 of the 6 seeds' mean scores exceed v4's 26.9. If the CI 
 "DSRL ±1.5 is worse than v4". Otherwise: "no detectable improvement at ±1.5, 6 seeds".
 Also reported, not part of the rule: where the Nov 15 agent's 35.4 falls among the 6 seeds; pooled ±1.5 − pooled ±5.
 Every seed and every failed round is reported; no seed is dropped or rerun.
+
+## Amendment 1 — 2026-11-18, during training batch 1, before any ±1.5 eval episode
+Requested by Chinmay before the result. Written while seeds s0-s2 train; no eval of any ±1.5 seed has run, and the
+training returns of this run have not been looked at (only the server's start line, to check the bound).
+
+**Baseline in the same batch.** The eval batch now runs, in one queue on the same 3 sim envs, 3 runs each of:
+`xvla-aic-v4` (base, first), the 6 seeds, and the Nov 15 agent (last), on `eval/eval_s100_n12_b15.yaml` — a
+byte-identical copy of `eval_s100_n12.yaml` (sha256 3c48355c…), renamed only so these runs get their own folders and
+results (`runs/eval_s100_n12_b15/`, `results/eval_s100_n12_b15_*`). Same 12 boards, board seed 100. The comparison
+uses **this batch's base runs**, not the old 26.9. (`dsrl/eval_plan_dsrl_b1.5.sh`, read by `dsrl/run_dsrl.sh`.)
+
+**CI paired by board** (`dsrl/paired.py`): cluster bootstrap over the 12 boards, each resampled board contributing
+(policy mean − base mean) on that board, 10,000 reps, percentile 95%.
+
+**Decision rule (replaces the one above).** "DSRL ±1.5 improves on v4" only if the **paired** CI of
+(pooled 6 seeds − this batch's base) excludes 0 on the positive side **and** at least 5 of the 6 seeds' means exceed
+this batch's base mean. Paired CI entirely below 0: "DSRL ±1.5 is worse than v4". Otherwise "no detectable
+improvement at ±1.5, 6 seeds".
+
+**Also reported, not part of the rule:** the unpaired CI (runs within board, the earlier method) and the
+two-way CI (boards × seeds resampled); the same comparisons against the old base (26.9, n = 36); the Nov 15 agent's
+re-run vs this batch's base (paired); leave-one-board-out range of the pooled difference.
+
+**Nov 15 vs v4 redone paired, on the existing runs (before this batch):** +8.5, paired CI [1.6, 17.7] (unpaired
+[3.2, 13.9]); Nov 15 ahead on 8 of 12 boards; leave-one-board-out +4.8 to +9.6 — without board 6 (one of its 2
+correct insertions; the other is board 8) it is +4.8. `results/dsrl_nov15_vs_v4_paired.csv`.
