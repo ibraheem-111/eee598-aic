@@ -8,6 +8,10 @@
 set -uo pipefail
 HERE="$(cd "$(dirname "$0")/.." && pwd)"; BASE="$HOME/excavation/src/EEE598_RL"; LOGS="$BASE/logs"
 AIC="$HOME/eee598-aic"; CLEAN="$BASE/bin/aic-clean"; DET="$HOME/aic_data/hf_models/aic-port-detector"
+# IDX0: first seed index (a second batch of seeds reuses AIC_ENV 0..SEEDS-1); NO_EVAL=1: train only;
+# EVAL_REF=0: leave the Nov 15 agent out of the eval (already evaluated).
+# SKIP_TRAIN=1: eval only.
+IDX0="${IDX0:-0}"; NO_EVAL="${NO_EVAL:-0}"; EVAL_REF="${EVAL_REF:-1}"
 BOUND="${BOUND:-5}"; SEEDS="${SEEDS:-3}"; ROUNDS="${ROUNDS:-15}"; TRIALS="${TRIALS:-20}"; SEED0="${SEED0:-30500}"
 CKPT="outputs/train/xvla-aic-v4"; TAG="dsrl_b${BOUND}"
 say() { echo "$(date '+%F %T') $*"; }
@@ -18,13 +22,13 @@ if [ "$(docker inspect -f '{{.State.Running}}' aic_eval)" != "true" ]; then
     [ "$now" -gt "$before" ] && break; sleep 1; done
 fi
 
-seed_run() {  # <i>: one independent training run in AIC_ENV=i
-  local i=$1 name="${TAG}_s$1" st
+seed_run() {  # <i>: one independent training run in AIC_ENV=i, seed index IDX0+i
+  local i=$1 name="${TAG}_s$((IDX0 + $1))" st
   mkdir -p "$AIC/outputs/rl/$name"
   python3 - "$AIC/outputs/rl/$name/manifest.json" <<PY
 import json, subprocess, sys, time
 g = lambda d: subprocess.run(["git", "-C", d, "rev-parse", "--short", "HEAD"], capture_output=True, text=True).stdout.strip()
-json.dump({"run": "$name", "seed_index": $i, "aic_env": $i, "base_checkpoint": "xvla-aic-v4 (frozen)",
+json.dump({"run": "$name", "seed_index": $((IDX0 + i)), "aic_env": $i, "base_checkpoint": "xvla-aic-v4 (frozen)",
   "rl_mode": "noise (DSRL)", "noise_bound_sd": $BOUND, "port_detector": "$DET", "rounds": $ROUNDS, "trials_per_round": $TRIALS,
   "board_seeds": [$SEED0, $SEED0 + $ROUNDS - 1], "torch_seed": "not set (agent unseeded; seeds = independent processes)",
   "reward": "RunResidualRL unchanged (100*delta d + 50 insertion - force/safety penalties)",
@@ -43,19 +47,24 @@ PY
   return $st
 }
 
-say "train: $SEEDS seeds x $ROUNDS rounds x $TRIALS boards, bound ±$BOUND, boards from seed $SEED0"
+say "train: $SEEDS seeds (from index $IDX0) x $ROUNDS rounds x $TRIALS boards, bound ±$BOUND, boards from seed $SEED0"
 pids=()
-for ((i = 0; i < SEEDS; i++)); do seed_run "$i" & pids+=($!); sleep 60; done
-for p in "${pids[@]}"; do wait "$p"; done
+if [ "${SKIP_TRAIN:-0}" = 1 ]; then say "SKIP_TRAIN=1: no training, eval of the existing agents only"
+else
+  for ((i = 0; i < SEEDS; i++)); do seed_run "$i" & pids+=($!); sleep 60; done
+  for p in "${pids[@]}"; do wait "$p"; done
+fi
 
 agents=()
-for ((i = 0; i < SEEDS; i++)); do
+[ "$NO_EVAL" = 1 ] && { say "dsrl done (train only)"; exit 0; }
+for ((i = IDX0; i < IDX0 + SEEDS; i++)); do
   src="$AIC/outputs/rl/${TAG}_s$i/agent"; dst="$HOME/aic_data/dsrl_agents/dsrl-xvla-b${BOUND}-s$i"
   if [ -f "$src/agent.pt" ]; then
     mkdir -p "$dst"; cp "$src/agent.pt" "$src/buffer.npz" "$dst/"; echo "$BOUND" > "$dst/bound"; agents+=("dsrl-xvla-b${BOUND}-s$i")
   else say "seed $i has no agent, not evaluated"; fi
 done
-say "eval: ${agents[*]} dsrl-xvla-b1.5-nov15"
-"$HERE/eval/run_eval.sh" 3 3 "$AIC/data/configs/eval_s100_n12.yaml" "${agents[@]}" dsrl-xvla-b1.5-nov15 > "$LOGS/eval_s100_${TAG}.log" 2>&1
+[ "$EVAL_REF" = 1 ] && agents+=(dsrl-xvla-b1.5-nov15)
+say "eval: ${agents[*]}"
+"$HERE/eval/run_eval.sh" 3 3 "$AIC/data/configs/eval_s100_n12.yaml" "${agents[@]}" > "$LOGS/eval_s100_${TAG}.log" 2>&1
 grep -E "attempt|skipped" "$LOGS/eval_s100_${TAG}.log"
 say "dsrl done"
