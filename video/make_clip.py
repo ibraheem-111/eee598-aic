@@ -17,7 +17,8 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "reward_analysis"))
 import make_video as mv  # noqa: E402
 from reward_features import insertion_kind  # noqa: E402
 
-LABEL = {"xvla-aic-v4": "X-VLA base (v4)", "xvla-recap-v2": "Recap v2", "xvla-recap-fixed-ckpt": "Recap, fixed labels"}
+LABEL = {"xvla-aic-v4": "X-VLA base (v4)", "xvla-recap-v2": "Recap v2", "xvla-recap-fixed-ckpt": "Recap, fixed labels",
+         "dsrl-xvla-b1.5-nov15": "DSRL ±1.5 (Nov 15 agent)"}
 
 
 def frames(d, observer, name, board, score):
@@ -41,6 +42,7 @@ def main():
     media.mkdir(parents=True, exist_ok=True)
     pol = run.name
     name = LABEL.get(pol, pol.replace("dsrl-xvla-b", "DSRL ±").replace("-s", ", seed "))
+    name = name.replace("±", "+/-")   # OpenCV's Hershey font has no "±"
     y = yaml.safe_load((run / "results/scoring.yaml").read_text())
     trials = sorted((t for t in y if t.startswith("trial_")), key=lambda t: int(t.split("_")[1]))
     eps = sorted(p for p in (run / "episodes").iterdir() if (p / "meta.json").exists())
