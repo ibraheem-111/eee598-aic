@@ -70,7 +70,7 @@ def main():
         ax.grid(color="#e6e5e0", lw=0.8)
     h, l = axs[0].get_legend_handles_labels()
     fig.legend(h, l, frameon=False, fontsize=9, loc="lower center", ncol=3)
-    fig.suptitle(f"DSRL on X-VLA (frozen v4) during training, noise bound ±{a.bound} vs ±1.5: rolling mean over {W} episodes\n"
+    fig.suptitle(f"DSRL on X-VLA (frozen v4) during training, noise bound ±{a.bound} vs the Nov 15 ±1.5 run: rolling mean over {W} episodes\n"
                  f"thin = each seed, x = where it stopped; mean and band only up to the shortest seed ({common} episodes)",
                  x=0.02, ha="left", fontsize=10)
     fig.tight_layout(rect=(0, 0.07, 1, 1))
