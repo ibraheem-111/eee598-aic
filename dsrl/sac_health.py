@@ -84,7 +84,7 @@ def main():
                     a_det = torch.tanh(mu)
                     stored = torch.as_tensor(buf["a"][:n])[idx]
                 alpha = float(ck["log_alpha"].exp())
-                r.update(act_dim=ad, target_entropy=-ad, entropy=-float(logp.mean()), alpha_saved=alpha,
+                r.update(act_dim=ad, target_entropy=(-ad / 2 if "rec-ent" in str(d) else -ad), entropy=-float(logp.mean()), alpha_saved=alpha,
                          entropy_term=abs(alpha * float(logp.mean())), q_mean=float(qv.mean()),
                          reward_mean=float(rew.mean()), reward_sd=float(rew.std()),
                          sat_sampled=float((a_s.abs() > 0.95).float().mean()),   # within 5% of the bound
