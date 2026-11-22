@@ -16,5 +16,6 @@ say "record rec-reward seed 2 on board 6, 3 runs"
 for p in xvla-aic-v4 dsrl-xvla-b1.5-rec-s2; do
   say "$p scoring:"; grep -A3 -E "^trial_[0-9]+:" "$BASE/runs/videos/board6/$p/results/scoring.yaml" 2>/dev/null | grep -E "trial_|score:" | head -12
 done
+say "2026-11-22 06:05: the single base recording went to the wrong port (-11), unlike its 3 eval runs on board 6 (no insertion, ~4.8 cm); base re-recorded 3 times as board6_base3 (record_video.sh board6_base3 xvla-aic-v4 eval/video_b6_x3.yaml)"
 ls -la "$BASE/runs/videos/board6/mp4/" 2>/dev/null
 say "video job done"
