@@ -72,6 +72,11 @@ def main():
     (R / "summary.md").write_text("\n".join(lines) + "\n\nPre-registered verdicts:\n\n" + "\n".join(f"- {x}" for x in verdict) + "\n")
     print("\n".join(lines)); print("\n".join(verdict))
 
+    plot(runs, R / "ablation_l8.png", 1.0)
+    plot(runs, R / "ablation_l8_slide.png", 1.45)  # same figure, larger text, no suptitle (caption on the slide)
+
+
+def plot(runs, out, k):
     fig, axs = plt.subplots(1, 2, figsize=(15, 5.6), dpi=150)
     for ax, (col, lab) in zip(axs, [("alpha", "α (entropy temperature)"), ("q_abs", "mean |Q(s, a~π)|")]):
         for v in NAMES:
@@ -90,17 +95,19 @@ def main():
                 ax.fill_between(grid, 10 ** (m - sd), 10 ** (m + sd), color=COL[v], alpha=0.12, lw=0)
         ax.set_yscale("log")
         ax.axhline(10 if col == "alpha" else 1e5, color="#14213D", lw=1, ls="--")
-        ax.set_title(lab + ("  (dashed: blow-up threshold 10)" if col == "alpha" else "  (dashed: blow-up threshold 1e5)"),
-                     loc="left", fontsize=11)
-        ax.set_xlabel("environment steps (chunks)", fontsize=11)
+        ax.set_title(lab + (("  (dashed: blow-up threshold 10)" if col == "alpha" else "  (dashed: blow-up threshold 1e5)") if k == 1 else ("  (dashed: 10)" if col == "alpha" else "  (dashed: 1e5)")),
+                     loc="left", fontsize=11 * k)
+        ax.set_xlabel("environment steps (chunks)", fontsize=11 * k)
+        ax.tick_params(labelsize=10 * k)
         ax.grid(color="#E4E1D8", lw=0.8); ax.set_axisbelow(True)
         for sp in ("top", "right"):
             ax.spines[sp].set_visible(False)
-    axs[0].legend(frameon=False, fontsize=9, loc="upper left")
-    fig.suptitle("SAC ablation on a 600-dim toy DSRL task (his ResidualSAC): line = mean of log10 across seeds, band = ±1 sd "
+    axs[0].legend(frameon=False, fontsize=9 * k if k == 1 else 8.5 * k, loc="upper left")
+    if k == 1:
+        fig.suptitle("SAC ablation on a 600-dim toy DSRL task (his ResidualSAC): line = mean of log10 across seeds, band = ±1 sd "
                  "of log10 across seeds (not a CI)", x=0.01, ha="left", fontsize=10.5, color="#5B6472")
-    fig.tight_layout(rect=(0, 0, 1, 0.95))
-    fig.savefig(R / "ablation_l8.png")
+    fig.tight_layout(rect=(0, 0, 1, 0.95 if k == 1 else 1))
+    fig.savefig(out)
 
 
 if __name__ == "__main__":
