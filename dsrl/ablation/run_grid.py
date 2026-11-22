@@ -3,7 +3,8 @@
 episodes each, CPU only at nice 19, 2 threads per run. While the fixed-entropy DSRL run (logs/dsrl_b1.5_rec_ent.log)
 is still going: at most 2 runs, pinned to CPUs 6,7,14,15 (2 physical cores), so the sims keep 12 logical CPUs
 (changed 2026-11-21 20:55 from 4 unpinned runs, which slowed the training rounds from ~23 to ~34 min); 10 unpinned after
-it ends. Ablation runs already running when the grid starts (e.g. after a restart) are adopted, not restarted. Runs with a finished CSV (300 episodes) are skipped.
+it ends. dsrl/ablation/mem_guard.sh may lower the cap (file CAPFILE) and kill a run under memory pressure: a run
+that exits without a complete CSV is deferred and restarted only after the DSRL run and its eval end. Ablation runs already running when the grid starts (e.g. after a restart) are adopted, not restarted. Runs with a finished CSV (300 episodes) are skipped.
 Stops starting new runs after STOP (Sunday 10:00) and reports what was cut.
     setsid nohup python3 dsrl/ablation/run_grid.py > logs/ablation_grid.log 2>&1 &
 """
@@ -24,6 +25,8 @@ def done(v, s):
 
 def say(m): print(f"{datetime.now():%F %T} {m}", flush=True)
 PIN = "6,7,14,15"
+CAPFILE = Path("/tmp/eee598_ablation_cap")
+deferred = []
 class Adopted:  # a run started by an earlier grid process
     def __init__(self, pid): self.pid, self.returncode = pid, None
     def poll(self): return None if Path(f"/proc/{self.pid}").exists() else 0
@@ -34,12 +37,18 @@ for pid in map(int, subprocess.run(["pgrep", "-f", "sac_ablation.py run"], captu
 queue = [j for j in jobs if not done(*j) and j not in running]
 say(f"adopted {sorted(running)}")
 say(f"{len(queue)} runs to do")
-while queue or running:
+while queue or running or deferred:
     for j, p in list(running.items()):
         if p.poll() is not None:
             say(f"finished {j} exit {p.returncode}"); del running[j]
+            if not done(*j):
+                deferred.append(j); say(f"{j} incomplete: deferred until the DSRL run ends")
     ent_done = RUNLOG.exists() and ("ent all done" in RUNLOG.read_text() or "HARD STOP" in RUNLOG.read_text())
     cap = 10 if ent_done else 2
+    if not ent_done and CAPFILE.exists():
+        cap = min(cap, int(CAPFILE.read_text()))
+    if ent_done and deferred:
+        queue = deferred + queue; deferred = []
     while queue and len(running) < cap:
         if datetime.now() >= STOP:
             say(f"STOP reached: not started {queue}"); queue = []; break
