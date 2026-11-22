@@ -1,0 +1,4 @@
+base,policy,method,diff,ci_low,ci_high,base_mean,policy_mean,boards,n_base,n_policy
+xvla-aic-v4,dsrl-xvla-b1.5-s0+dsrl-xvla-b1.5-s1+dsrl-xvla-b1.5-s2+dsrl-xvla-b1.5-s3+dsrl-xvla-b1.5-s4+dsrl-xvla-b1.5-s5,paired (boards),-7.75,-12.83,-2.76,30.88,23.13,12,36,216
+xvla-aic-v4,dsrl-xvla-b1.5-s0+dsrl-xvla-b1.5-s1+dsrl-xvla-b1.5-s2+dsrl-xvla-b1.5-s3+dsrl-xvla-b1.5-s4+dsrl-xvla-b1.5-s5,unpaired (runs within board),-7.75,-12.05,-3.38,30.88,23.13,12,36,216
+xvla-aic-v4,dsrl-xvla-b1.5-s0+dsrl-xvla-b1.5-s1+dsrl-xvla-b1.5-s2+dsrl-xvla-b1.5-s3+dsrl-xvla-b1.5-s4+dsrl-xvla-b1.5-s5,two-way (boards x seeds),-7.75,-14.46,-1.72,30.88,23.13,12,36,216

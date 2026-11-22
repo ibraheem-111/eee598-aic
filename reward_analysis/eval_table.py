@@ -33,15 +33,19 @@ AIC = Path.home() / "eee598-aic"
 # Fixed checkpoint -> colour (reference palette slots 1-7, in order; never re-assigned when a series is missing).
 # The DSRL ±5 and ±1.5 seeds share one neutral grey: they are one method, and each panel names its seed.
 DSRL = (["dsrl-xvla-b1.5-nov15"] + [f"dsrl-xvla-b5-s{i}" for i in range(3)]
-        + [f"dsrl-xvla-b1.5-s{i}" for i in range(6)])
+        + [f"dsrl-xvla-b1.5-s{i}" for i in range(6)] + [f"dsrl-xvla-b1.5-rec-s{i}" for i in range(6)]
+        + [f"xvla-recap-v1-repro-s{i}-ckpt" for i in (1, 2, 3)] + ["residual-xvla-nov12", "xvla-port-v4"])
 ORDER = ["xvla-aic-v4", "xvla-recap-v1", "xvla-recap-v2", "xvla-recap-v2labels-ckpt", "xvla-recap-fixed-ckpt",
          "xvla-recap-fixed-r2-ckpt"] + DSRL
-COLOR = dict(zip(ORDER, ["#2a78d6", "#eb6834", "#1baf7a", "#e87ba4", "#eda100", "#008300", "#6250d6"] + ["#8a8984"] * 9))
+COLOR = dict(zip(ORDER, ["#2a78d6", "#eb6834", "#1baf7a", "#e87ba4", "#eda100", "#008300", "#6250d6"] + ["#8a8984"] * 20))
 LABEL = {"xvla-aic-v4": "X-VLA BC (v4)", "xvla-recap-v1": "Recap v1", "xvla-recap-v2": "Recap v2",
          "xvla-recap-v2labels-ckpt": "Recap, v2 labels (control)", "xvla-recap-fixed-ckpt": "Recap, fixed labels",
          "xvla-recap-fixed-r2-ckpt": "Recap, fixed labels, round 2", "dsrl-xvla-b1.5-nov15": "DSRL ±1.5 (Nov 15 agent)",
          **{f"dsrl-xvla-b5-s{i}": f"DSRL ±5, seed {i}" for i in range(3)},
-         **{f"dsrl-xvla-b1.5-s{i}": f"DSRL ±1.5, seed {i}" for i in range(6)}}
+         **{f"dsrl-xvla-b1.5-s{i}": f"DSRL ±1.5, seed {i}" for i in range(6)},
+         **{f"dsrl-xvla-b1.5-rec-s{i}": f"DSRL ±1.5 rec. reward, seed {i}" for i in range(6)},
+         **{f"xvla-recap-v1-repro-s{i}-ckpt": f"Recap v1 retrained, seed {i}" for i in (1, 2, 3)},
+         "residual-xvla-nov12": "Residual SAC (Nov 12)", "xvla-port-v4": "X-VLA + port estimate"}
 
 
 def load(runs):
