@@ -22,6 +22,7 @@ HIS15 = [f"dsrl-xvla-b1.5-s{i}" for i in range(6)]
 REC = [f"dsrl-xvla-b1.5-rec-s{i}" for i in range(6)]
 RETRAIN = [f"xvla-recap-v1-repro-s{i}-ckpt" for i in (1, 2, 3)]
 B5 = [f"dsrl-xvla-b5-s{i}" for i in range(3)]
+ENT = [f"dsrl-xvla-b1.5-rec-ent-s{i}" for i in range(3)]
 
 # (method, batch csv stem, label, policy checkpoints, base checkpoints, base label)
 ROWS = [
@@ -45,6 +46,10 @@ ROWS = [
     ("DSRL", "eval_s100_n12_rec", "DSRL ±1.5, his reward, 6 seeds (re-run)", HIS15, V4, "v4"),
     ("DSRL", "eval_s100_n12_rec", "DSRL ±1.5, recommended reward, 6 seeds", REC, V4, "v4"),
     ("DSRL", "eval_s100_n12_rec", "Recommended − his reward", REC, HIS15, "his-reward seeds"),
+    # pre-registered 2026-11-21 (docs/STATUS.md): recommended reward + DSRL paper entropy setting
+    ("DSRL", "eval_s100_n12_ent", "DSRL ±1.5, rec. reward, paper entropy, 3 seeds", ENT, V4, "v4"),
+    ("DSRL", "eval_s100_n12_ent", "DSRL ±1.5, rec. reward, his entropy (re-run)", REC, V4, "v4"),
+    ("DSRL", "eval_s100_n12_ent", "Paper entropy − his entropy (rec. reward)", ENT, REC, "rec. seeds, his entropy"),
     # backup: do the training rounds lost at startup explain the ±1.5 result?
     ("Lost rounds", "eval_s100_n12_b15", "±1.5 his reward, 2 full seeds (s3, s5)", [HIS15[3], HIS15[5]], V4, "v4"),
     ("Lost rounds", "eval_s100_n12_b15", "±1.5 his reward, 4 seeds that lost a round", [HIS15[i] for i in (0, 1, 2, 4)],
@@ -105,12 +110,18 @@ def row(method, stem, label, pol, base, blabel):
 
 
 def main():
-    t = pd.DataFrame([row(*r) for r in ROWS])
+    have = lambda stem: (R / f"{stem}_episodes.csv").exists()
+    for r in ROWS:
+        if not have(r[1]):
+            print(f"skip (no {r[1]}_episodes.csv yet): {r[2]}")
+    t = pd.DataFrame([row(*r) for r in ROWS if have(r[1])])
     # base rows (v4 in each batch) for the test-retest view
     base = []
-    for stem in ("eval_s100", "eval_s100_n12_b15", "eval_s100_n12_rec", "eval_s100_n12_repro"):
+    for stem in ("eval_s100", "eval_s100_n12_b15", "eval_s100_n12_rec", "eval_s100_n12_repro", "eval_s100_n12_ent"):
+        if not have(stem):
+            continue
         d = pd.read_csv(R / f"{stem}_episodes.csv")
-        for c in ("xvla-aic-v4", "xvla-recap-v1", "dsrl-xvla-b1.5-nov15", *HIS15):
+        for c in ("xvla-aic-v4", "xvla-recap-v1", "dsrl-xvla-b1.5-nov15", *HIS15, *REC):
             g = d[d.checkpoint == c]
             if len(g):
                 base.append({"batch": stem, "checkpoint": c, "n": len(g), "mean": round(g.official_score.mean(), 2),
