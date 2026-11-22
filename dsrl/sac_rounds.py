@@ -17,6 +17,7 @@ Metrics on 512 states drawn from the agent's own replay buffer (torch seed 0):
         ~/eee598-aic-dsrl/dsrl/sac_rounds.py watch     # → reward_analysis/results/sac_rounds_ent.csv
     # final agents of the earlier runs (his setting), same metrics
     ... sac_rounds.py final                            # → reward_analysis/results/sac_final_targets.csv
+    ... sac_rounds.py bellman   # fixed-point check of his soft Bellman target → results/sac_bellman_check.csv
 """
 import csv
 import sys
@@ -112,6 +113,37 @@ def watch():
         time.sleep(20)
 
 
+def bellman():
+    """Fixed-point check of his soft Bellman target y = r + γ(1−d)(min Q' − α log π'): with few terminals,
+    Q ≈ (r̄ − γ α E[log π]) / (1 − γ). Compared with the measured min(Q1, Q2)(s, a ~ π) on 512 buffer states."""
+    rows = []
+    for d in sorted((HOME / "aic_data/dsrl_agents").glob("dsrl-xvla-*")):
+        if "rec-ent" in d.name or not (d / "buffer.npz").exists() or int(np.load(d / "buffer.npz")["size"]) == 0:
+            continue
+        ck = torch.load(d / "agent.pt", map_location="cpu", weights_only=False)
+        buf = np.load(d / "buffer.npz"); n = int(buf["size"])
+        arr = {k: torch.as_tensor(buf[k][:n]) for k in ("o", "p", "r", "d")}
+        od, ad = arr["o"].shape[1], buf["a"].shape[1]
+        actor = Actor(od, ad, ck["actor"]["net.0.weight"].shape[0]); actor.load_state_dict(ck["actor"])
+        hq = ck["q1"]["0.weight"].shape[0]
+        q1, q2 = mlp(od + PRIV_DIM + ad, 1, hq), mlp(od + PRIV_DIM + ad, 1, hq)
+        q1.load_state_dict(ck["q1"]); q2.load_state_dict(ck["q2"])
+        alpha = float(ck["log_alpha"].exp())
+        torch.manual_seed(0)
+        idx = torch.randint(0, n, (512,))
+        with torch.no_grad():
+            a, logp = actor(arr["o"][idx])
+            x = torch.cat([arr["o"][idx], arr["p"][idx], a], -1)
+            q = torch.min(q1(x), q2(x)).squeeze(-1)
+        rbar, lp, term = float(arr["r"].mean()), float(logp.mean()), float(arr["d"].mean())
+        pred = (rbar - GAMMA * alpha * lp) / (1 - GAMMA)
+        rows.append({"agent": d.name, "gamma": GAMMA, "alpha": alpha, "logp_mean": lp, "reward_mean": rbar,
+                     "terminal_frac": term, "q_predicted": pred, "q_measured": float(q.mean()),
+                     "measured_over_predicted": float(q.mean()) / pred, "reward_only_q": rbar / (1 - GAMMA)})
+        print({k: (round(v, 4) if isinstance(v, float) else v) for k, v in rows[-1].items()}, flush=True)
+    write(rows, RES / "sac_bellman_check.csv")
+
+
 def final():
     rows = []
     for d in sorted((HOME / "aic_data/dsrl_agents").glob("dsrl-xvla-*")):
@@ -123,4 +155,4 @@ def final():
 
 
 if __name__ == "__main__":
-    {"watch": watch, "final": final}[sys.argv[1]]()
+    {"watch": watch, "final": final, "bellman": bellman}[sys.argv[1]]()
