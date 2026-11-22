@@ -17,5 +17,11 @@ eval_s100_n12_rec,dsrl-xvla-b1.5-s2,36,18.3,0,1
 eval_s100_n12_rec,dsrl-xvla-b1.5-s3,36,20.15,0,6
 eval_s100_n12_rec,dsrl-xvla-b1.5-s4,36,24.11,0,0
 eval_s100_n12_rec,dsrl-xvla-b1.5-s5,36,25.85,0,0
+eval_s100_n12_rec,dsrl-xvla-b1.5-rec-s0,36,28.98,3,0
+eval_s100_n12_rec,dsrl-xvla-b1.5-rec-s1,36,28.77,0,1
+eval_s100_n12_rec,dsrl-xvla-b1.5-rec-s2,36,32.26,2,0
+eval_s100_n12_rec,dsrl-xvla-b1.5-rec-s3,36,29.61,3,0
+eval_s100_n12_rec,dsrl-xvla-b1.5-rec-s4,36,24.81,0,0
+eval_s100_n12_rec,dsrl-xvla-b1.5-rec-s5,36,27.58,0,0
 eval_s100_n12_repro,xvla-aic-v4,36,29.94,1,1
 eval_s100_n12_repro,xvla-recap-v1,36,30.93,1,1
