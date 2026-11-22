@@ -10,6 +10,7 @@ HERE="$(cd "$(dirname "$0")/.." && pwd)"; BASE="$HOME/excavation/src/EEE598_RL";
 AIC="$HOME/eee598-aic"; CLEAN="$BASE/bin/aic-clean"; DET="$HOME/aic_data/hf_models/aic-port-detector"
 # IDX0: first seed index (a second batch of seeds reuses AIC_ENV 0..SEEDS-1); NO_EVAL=1: train only;
 # EVAL_REF=0: leave the Nov 15 agent out of the eval (already evaluated).
+# SAC_FIX=paper: the DSRL paper's entropy setting (dsrl/sac_fix/); run tag gets _ent, agents -ent.
 # SKIP_TRAIN=1: eval only.
 # REWARD=rec: the recommended reward (policy node aic_dsrl.RunRecReward, dsrl/PREREG_rec.md); run tag dsrl_b<B>_rec,
 # agents dsrl-xvla-b<B>-rec-s<i>. Default: his reward, unchanged.
@@ -21,6 +22,10 @@ CKPT="outputs/train/xvla-aic-v4"; TAG="dsrl_b${BOUND}"; AG="dsrl-xvla-b${BOUND}"
 RDESC="RunResidualRL unchanged (100*delta d + 50 insertion - force/safety penalties)"
 if [ "${REWARD:-his}" = rec ]; then TAG="${TAG}_rec"; AG="${AG}-rec"; POLICY="aic_dsrl.RunRecReward"
   RDESC="recommended (dsrl/policy/aic_dsrl/RunRecReward.py: scorer Tier 3 potential + align + far shaping, force time, Tier 2 terminal)"; fi
+SACDESC="his ResidualSAC unchanged (target entropy -act_dim, entropy term in the critic target)"
+if [ "${SAC_FIX:-none}" = paper ]; then TAG="${TAG}_ent"; AG="${AG}-ent"
+  export AIC_SAC_FIX=paper PYTHONPATH="$HERE/dsrl/sac_fix${PYTHONPATH:+:$PYTHONPATH}"
+  SACDESC="DSRL paper setting via dsrl/sac_fix/sitecustomize.py: target entropy -act_dim/2, no entropy term in the critic target"; fi
 EVAL_CONFIG="$AIC/data/configs/eval_s100_n12.yaml"; EVAL_FIRST=""; EVAL_LAST=""
 [ -f "$HERE/dsrl/eval_plan_${TAG}.sh" ] && . "$HERE/dsrl/eval_plan_${TAG}.sh"
 say() { echo "$(date '+%F %T') $*"; }
@@ -40,7 +45,7 @@ g = lambda d: subprocess.run(["git", "-C", d, "rev-parse", "--short", "HEAD"], c
 json.dump({"run": "$name", "seed_index": $((IDX0 + i)), "aic_env": $i, "base_checkpoint": "xvla-aic-v4 (frozen)",
   "rl_mode": "noise (DSRL)", "noise_bound_sd": $BOUND, "port_detector": "$DET", "rounds": $ROUNDS, "trials_per_round": $TRIALS,
   "board_seeds": [$SEED0, $SEED0 + $ROUNDS - 1], "torch_seed": "not set (agent unseeded; seeds = independent processes)",
-  "reward": "$RDESC", "policy_node": "$POLICY",
+  "reward": "$RDESC", "policy_node": "$POLICY", "sac": "$SACDESC",
   "limits": {"max_lin": 0.06, "max_ang": 0.4, "max_drift": 0.4, "max_force": 30, "max_seconds": 60},
   "script": "dsrl/rl_train_bound.sh", "eee598_aic": g("$AIC"), "eee598_aic_dsrl": g("$HERE"), "started": time.strftime("%F %T")},
   open(sys.argv[1], "w"), indent=1)
