@@ -5,7 +5,7 @@ Each row: policy (one checkpoint, or several seeds pooled) against a base evalua
 same boards). Columns: n, mean official score, correct-/wrong-port insertions, median final lateral offset, difference
 policy - base with the paired-by-board 95% CI (cluster bootstrap over the 12 boards, 10,000 reps, as dsrl/paired.py),
 the two-way CI (boards x seeds, both sides) when there are several seeds, the leave-one-board-out range of the
-difference, and how many seeds' means are above the base mean.
+difference, the unpaired CI (runs within board, 2,000 reps per checkpoint), and how many seeds' means are above the base mean.
 
     .venv/bin/python reward_analysis/summary_methods.py      # writes results/summary_methods.csv / .md
 """
@@ -85,6 +85,11 @@ def row(method, stem, label, pol, base, blabel):
         bi = rng.integers(0, len(base), (REPS, len(base)))
         t = np.array([(pm[si[r]][:, idx[r]].mean(0) - bm[bi[r]][:, idx[r]].mean(0)).mean() for r in range(REPS)])
         two = tuple(np.percentile(t, [2.5, 97.5]))
+    # unpaired: runs resampled within each board, each checkpoint independently (the earlier method)
+    def within(c):
+        arr = [d[(d.checkpoint == c) & (d.board == b)].official_score.to_numpy() for b in boards]
+        return np.array([np.mean([rng.choice(x, len(x)).mean() for x in arr]) for _ in range(2000)])
+    unp = np.mean([within(c) for c in pol], 0) - np.mean([within(c) for c in base], 0)
     lobo = [np.delete(diff_b, k).mean() for k in range(B)]
     p = d[d.checkpoint.isin(pol)]
     return {"method": method, "batch": stem, "policy": label, "base": blabel, "seeds": len(pol), "n": len(p),
@@ -92,7 +97,8 @@ def row(method, stem, label, pol, base, blabel):
             "base_mean": bm.mean(), "correct": int((p.inserted == "correct").sum()),
             "wrong": int((p.inserted == "wrong").sum()), "median_lateral_mm": p.lateral_mm.median(),
             "diff": diff_b.mean(), "paired_lo": np.percentile(paired, 2.5), "paired_hi": np.percentile(paired, 97.5),
-            "twoway_lo": two[0], "twoway_hi": two[1], "lobo_min": min(lobo), "lobo_max": max(lobo),
+            "twoway_lo": two[0], "twoway_hi": two[1],
+            "unpaired_lo": np.percentile(unp, 2.5), "unpaired_hi": np.percentile(unp, 97.5), "lobo_min": min(lobo), "lobo_max": max(lobo),
             "boards_ahead": int((diff_b > 0).sum()),
             "seeds_above_base": int((pm.mean(1) > bm.mean()).sum()) if len(pol) > 1 else None,
             "seed_means": " ".join(f"{m:.1f}" for m in pm.mean(1)) if len(pol) > 1 else ""}
@@ -113,9 +119,10 @@ def main():
     pd.DataFrame(base).to_csv(R / "summary_retest.csv", index=False)
     show = t.assign(**{"diff [paired CI]": t.apply(lambda r: f"{r['diff']:+.1f} [{r.paired_lo:.1f}, {r.paired_hi:.1f}]", 1),
                        "two-way CI": t.apply(lambda r: "" if pd.isna(r.twoway_lo) else f"[{r.twoway_lo:.1f}, {r.twoway_hi:.1f}]", 1),
+                       "unpaired CI": t.apply(lambda r: f"[{r.unpaired_lo:.1f}, {r.unpaired_hi:.1f}]", 1),
                        "drop one board": t.apply(lambda r: f"{r.lobo_min:+.1f} to {r.lobo_max:+.1f}", 1)})
     cols = ["method", "batch", "policy", "base", "n", "mean", "base_mean", "correct", "wrong", "median_lateral_mm",
-            "diff [paired CI]", "two-way CI", "drop one board", "boards_ahead", "seeds_above_base", "seed_means"]
+            "diff [paired CI]", "two-way CI", "unpaired CI", "drop one board", "boards_ahead", "seeds_above_base", "seed_means"]
     (R / "summary_methods.md").write_text(show[cols].round(1).to_markdown(index=False) + "\n\nTest-retest (same boards, "
         "separate batches):\n\n" + pd.DataFrame(base).to_markdown(index=False) + "\n")
     print(show[cols].round(1).to_string(index=False))
