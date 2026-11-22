@@ -2,10 +2,12 @@
 """One captioned MP4 per board from a video/record_video.sh run: observer views (overview, side) above the three
 wrist cameras, using Ibraheem's scripts/make_video.py (imported, not changed). The caption is ours: policy name,
 board, task, time, and the outcome as the scorer sees it (correct port / WRONG port / no insertion, official score).
-LeRobot venv:
+Set CLIP_BOARD (e.g. "eval board 6") when every trial of the run is the same board: the caption then reads
+"<CLIP_BOARD>, recording <n> of <N>" instead of "board <n>" (file names unchanged). LeRobot venv:
     ~/eee598-aic/external/lerobot/.venv/bin/python video/make_clip.py <run dir> <mp4 dir>
 """
 import json
+import os
 import sys
 from pathlib import Path
 
@@ -21,9 +23,14 @@ LABEL = {"xvla-aic-v4": "X-VLA base (v4)", "xvla-recap-v2": "Recap v2", "xvla-re
          "dsrl-xvla-b1.5-nov15": "DSRL ±1.5 (Nov 15 agent)"}
 
 
-def frames(d, observer, name, board, score):
+def scorer_kind(trial):
+    """Outcome from the scorer's own tier-3 message (meta.json can miss the insertion event)."""
+    m = trial["tier_3"]["message"]
+    return "correct" if "insertion successful" in m else "wrong" if "Incorrect Port" in m else None
+
+
+def frames(d, observer, name, board, score, kind):
     meta = json.loads((d / "meta.json").read_text())
-    kind = insertion_kind(meta)
     outcome = {"correct": "CORRECT-PORT INSERTION", "wrong": "WRONG-PORT INSERTION"}.get(kind, "no insertion")
     t = np.load(d / "data.npz")["sim_t"]
     for i in range(meta["frames"]):
@@ -33,7 +40,7 @@ def frames(d, observer, name, board, score):
         o = observer.row(t[i]) if observer else None
         if o is not None:
             rows.insert(0, o)
-        yield mv.caption(np.vstack(rows), [f"{name}  |  board {board}  |  {meta['prompt']}",
+        yield mv.caption(np.vstack(rows), [f"{name}  |  {board}  |  {meta['prompt']}",
                                            f"t = {t[i] - t[0]:5.1f} s   |   {outcome}   |   official score {score:.1f}"]), meta["fps"]
 
 
@@ -56,10 +63,15 @@ def main():
         score = sum(float(y[t][k]["score"]) for k in ("tier_1", "tier_2", "tier_3"))
         out = media / f"{pol}_b{board:02d}.mp4"
         w = mv.Writer(out)
-        for f, fps in frames(ep, observer, name, board, score):
+        where = f"{os.environ['CLIP_BOARD']}, recording {board} of {len(trials)}" if os.environ.get("CLIP_BOARD") \
+            else f"board {board}"
+        kind = scorer_kind(y[t])
+        if kind != insertion_kind(json.loads((ep / "meta.json").read_text())):
+            print(f"{t}: meta.json says {insertion_kind(json.loads((ep / 'meta.json').read_text()))}, scorer says {kind}; caption uses the scorer")
+        for f, fps in frames(ep, observer, name, where, score, kind):
             w.write(f, fps)
         w.close()
-        print(f"{out.name}: {insertion_kind(json.loads((ep / 'meta.json').read_text())) or 'none'}, score {score:.1f}")
+        print(f"{out.name}: {kind or 'none'}, score {score:.1f}")
 
 
 if __name__ == "__main__":
