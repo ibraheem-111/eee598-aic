@@ -1,0 +1,6 @@
+policy,n,failed,lateral_mm_median,lateral_mm_lo,lateral_mm_hi,depth_mm_median,depth_mm_lo,depth_mm_hi,sfp_n,sfp_lateral_median,sfp_depth_median,sc_n,sc_lateral_median,sc_depth_median,lateral_gt_depth
+Base X-VLA v4 (4 batches),144,141,44.0,41.0,48.4,-2.2,-2.2,-2.1,93,25.9,-2.2,48,67.5,-1.9,134
+"Recap v1 retrained, 3 seeds",108,108,45.9,42.4,50.2,-2.2,-2.3,-2.2,72,29.9,-2.3,36,67.7,-2.0,102
+"DSRL ±1.5, original reward, 6 seeds",216,216,61.6,56.4,66.1,-2.3,-17.9,-2.2,144,57.1,-2.3,72,65.6,-10.0,198
+"DSRL ±1.5, recommended reward, 6 seeds",216,208,46.8,42.6,49.5,-2.3,-16.6,-2.2,136,37.8,-2.3,72,63.9,-2.2,191
+"DSRL ±1.5, rec. reward, paper entropy, 3 seeds",108,104,56.9,44.0,65.8,-2.2,-9.5,-2.1,68,38.9,-2.3,36,74.5,-2.1,95

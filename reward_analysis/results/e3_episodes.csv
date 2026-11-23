@@ -1,0 +1,1369 @@
+batch,checkpoint,repeat,board,port_type,inserted,official_score,lateral_mm,depth_mm,d_final_mm,scorer_final_m,safety_stop,force_steps,force_penalty,offlimit_contact
+repro,residual-xvla-nov12,0,1,sc,none,26.565,34.114,44.469,69.115,0.07,,0,False,False
+repro,residual-xvla-nov12,0,2,sfp,none,33.703,45.172,-65.581,49.314,0.05,,0,False,False
+repro,residual-xvla-nov12,0,3,sfp,none,22.42,46.601,-64.646,50.268,0.05,,2,True,False
+repro,residual-xvla-nov12,0,4,sc,none,42.931,34.456,-21.391,34.933,0.04,wrist force changed 30.9 N (limit 30 N),1,False,False
+repro,residual-xvla-nov12,0,5,sc,none,15.341,133.764,83.783,166.667,0.17,,0,False,False
+repro,residual-xvla-nov12,0,6,sfp,none,35.386,44.414,-62.336,47.393,0.05,,0,False,False
+repro,residual-xvla-nov12,0,7,sfp,none,33.523,29.442,-20.453,38.85,0.04,,0,False,False
+repro,residual-xvla-nov12,0,8,sfp,wrong,-11.0,23.451,-46.57,23.464,,,0,False,False
+repro,residual-xvla-nov12,0,9,sfp,none,30.554,14.027,11.705,59.191,0.06,,0,False,False
+repro,residual-xvla-nov12,0,10,sfp,none,20.903,69.148,0.922,83.453,0.08,,0,False,False
+repro,residual-xvla-nov12,0,11,sfp,none,32.685,15.404,-2.291,46.156,0.05,,0,False,False
+repro,residual-xvla-nov12,0,12,sc,none,-11.0,184.344,-17.861,184.358,0.18,wrist force changed 32.4 N (limit 30 N),2,True,False
+repro,residual-xvla-nov12,1,1,sc,none,26.019,74.358,10.331,78.763,0.08,,0,False,False
+repro,residual-xvla-nov12,1,2,sfp,none,34.691,43.223,-57.956,44.9,0.05,,0,False,False
+repro,residual-xvla-nov12,1,3,sfp,none,27.692,38.199,-59.296,40.514,0.04,wrist force changed 31.9 N (limit 30 N),3,True,False
+repro,residual-xvla-nov12,1,4,sc,none,32.506,13.832,-18.774,14.182,0.01,wrist force changed 33.4 N (limit 30 N),1,True,False
+repro,residual-xvla-nov12,1,5,sc,none,17.594,131.436,45.51,144.964,0.14,,0,False,False
+repro,residual-xvla-nov12,1,6,sfp,none,33.748,52.012,-66.525,55.989,0.05,,0,False,False
+repro,residual-xvla-nov12,1,7,sfp,none,32.62,15.138,-9.319,39.497,0.04,,0,False,False
+repro,residual-xvla-nov12,1,8,sfp,none,23.854,10.718,-1.713,45.371,0.05,,0,True,False
+repro,residual-xvla-nov12,1,9,sfp,none,1.0,111.817,48.279,146.13,0.15,,0,False,False
+repro,residual-xvla-nov12,1,10,sfp,none,25.381,61.618,-13.269,69.678,0.07,,0,False,False
+repro,residual-xvla-nov12,1,11,sfp,none,32.512,28.844,-10.025,45.954,0.05,,0,False,False
+repro,residual-xvla-nov12,1,12,sc,none,13.238,70.424,-21.47,70.665,0.07,,0,True,False
+repro,residual-xvla-nov12,2,1,sc,none,33.566,16.637,10.658,31.119,0.03,,0,False,False
+repro,residual-xvla-nov12,2,2,sfp,none,32.146,42.258,-40.99,42.531,0.04,,0,False,False
+repro,residual-xvla-nov12,2,3,sfp,none,34.092,45.427,-58.089,47.06,0.05,wrist force changed 32.4 N (limit 30 N),1,True,False
+repro,residual-xvla-nov12,2,4,sc,none,31.972,11.658,-18.265,11.95,0.01,wrist force changed 37.3 N (limit 30 N),1,True,False
+repro,residual-xvla-nov12,2,5,sc,none,14.916,136.68,80.217,166.944,0.17,,0,False,False
+repro,residual-xvla-nov12,2,6,sfp,none,29.845,42.464,-46.454,42.469,0.04,,2,False,False
+repro,residual-xvla-nov12,2,7,sfp,none,32.622,2.091,-0.003,45.845,0.05,,0,False,False
+repro,residual-xvla-nov12,2,8,sfp,none,-11.0,23.381,-46.665,23.397,,wrist force changed 30.6 N (limit 30 N),3,False,False
+repro,residual-xvla-nov12,2,9,sfp,none,30.776,24.885,-78.314,40.944,0.04,,1,False,False
+repro,residual-xvla-nov12,2,10,sfp,none,16.528,107.141,-46.774,107.146,0.11,,0,False,False
+repro,residual-xvla-nov12,2,11,sfp,none,32.627,23.512,-23.124,32.665,0.03,,0,False,False
+repro,residual-xvla-nov12,2,12,sc,none,10.328,78.11,-28.454,79.155,0.08,,4,True,False
+repro,xvla-aic-v4,0,1,sc,none,27.609,76.759,-2.073,77.948,0.08,,0,False,False
+repro,xvla-aic-v4,0,2,sfp,none,18.58,49.842,-60.836,52.061,0.05,wrist force changed 30.6 N (limit 30 N),4,True,False
+repro,xvla-aic-v4,0,3,sfp,none,32.377,60.551,-42.521,60.64,0.06,wrist force changed 58.1 N (limit 30 N),10,False,False
+repro,xvla-aic-v4,0,4,sc,none,17.654,124.448,-17.982,124.47,0.13,,10,False,False
+repro,xvla-aic-v4,0,5,sc,none,37.424,46.735,39.55,72.319,0.07,TCP drifted 400 mm (limit 400 mm),0,False,False
+repro,xvla-aic-v4,0,6,sfp,none,36.906,11.188,-2.224,44.99,0.04,,0,False,False
+repro,xvla-aic-v4,0,7,sfp,none,35.554,25.225,-2.273,50.308,0.05,,0,False,False
+repro,xvla-aic-v4,0,8,sfp,none,43.329,11.041,-2.278,44.9,0.04,wrist force changed 44.4 N (limit 30 N),1,False,False
+repro,xvla-aic-v4,0,9,sfp,none,33.685,45.745,-58.947,47.597,0.05,,19,False,False
+repro,xvla-aic-v4,0,10,sfp,none,23.666,76.058,-2.255,87.642,0.09,,0,False,False
+repro,xvla-aic-v4,0,11,sfp,correct,92.553,0.353,-46.74,1.005,,,0,False,False
+repro,xvla-aic-v4,0,12,sc,none,27.077,71.593,-1.827,72.914,0.07,,0,False,False
+repro,xvla-aic-v4,1,1,sc,none,27.648,76.695,-2.135,77.875,0.08,,0,False,False
+repro,xvla-aic-v4,1,2,sfp,none,28.664,60.083,-92.462,76.074,0.08,,0,False,False
+repro,xvla-aic-v4,1,3,sfp,none,34.373,22.039,-92.187,51.357,0.05,,0,False,False
+repro,xvla-aic-v4,1,4,sc,none,29.223,60.101,-17.975,60.147,0.06,,0,False,False
+repro,xvla-aic-v4,1,5,sc,none,37.052,48.311,41.378,74.732,0.08,TCP drifted 400 mm (limit 400 mm),0,False,False
+repro,xvla-aic-v4,1,6,sfp,wrong,-11.0,23.072,-46.712,23.09,,,0,False,False
+repro,xvla-aic-v4,1,7,sfp,none,36.876,12.588,-2.169,45.411,0.05,,0,False,False
+repro,xvla-aic-v4,1,8,sfp,none,36.906,12.219,-2.233,45.248,0.05,,0,False,False
+repro,xvla-aic-v4,1,9,sfp,none,28.187,40.684,-110.129,76.114,0.08,,14,False,False
+repro,xvla-aic-v4,1,10,sfp,none,17.942,95.902,-2.246,105.329,0.11,,0,False,False
+repro,xvla-aic-v4,1,11,sfp,none,35.409,26.454,-2.244,50.96,0.05,,0,False,False
+repro,xvla-aic-v4,1,12,sc,none,-11.0,114.148,97.485,160.708,0.18,wrist force changed 42.0 N (limit 30 N),1,True,False
+repro,xvla-aic-v4,2,1,sc,none,28.621,71.039,-2.206,72.298,0.07,,0,False,False
+repro,xvla-aic-v4,2,2,sfp,none,24.341,24.144,-49.287,24.395,0.02,,1,True,False
+repro,xvla-aic-v4,2,3,sfp,none,34.221,35.701,-1.932,56.559,0.06,,0,False,False
+repro,xvla-aic-v4,2,4,sc,none,27.933,69.985,-18.035,70.025,0.07,,15,False,False
+repro,xvla-aic-v4,2,5,sc,none,33.281,79.516,63.951,112.506,0.11,TCP drifted 400 mm (limit 400 mm),0,False,False
+repro,xvla-aic-v4,2,6,sfp,none,36.493,22.54,-2.244,49.043,0.05,,0,False,False
+repro,xvla-aic-v4,2,7,sfp,none,19.984,43.745,-124.463,90.009,0.09,,0,False,False
+repro,xvla-aic-v4,2,8,sfp,none,36.835,15.65,-2.174,46.348,0.05,,5,False,False
+repro,xvla-aic-v4,2,9,sfp,none,28.948,48.399,-109.486,79.989,0.08,wrist force changed 38.5 N (limit 30 N),5,False,False
+repro,xvla-aic-v4,2,10,sfp,none,24.373,73.823,-2.256,85.708,0.09,,0,False,False
+repro,xvla-aic-v4,2,11,sfp,none,36.675,9.639,-2.226,44.627,0.04,,0,False,False
+repro,xvla-aic-v4,2,12,sc,none,29.265,61.77,-16.252,61.773,0.06,,0,False,False
+repro,xvla-port-v4,0,1,sc,none,28.687,69.597,-2.053,70.911,0.07,,0,False,False
+repro,xvla-port-v4,0,2,sfp,none,30.245,53.87,-89.234,69.199,0.07,,0,False,False
+repro,xvla-port-v4,0,3,sfp,none,34.07,37.647,-2.077,57.697,0.06,,0,False,False
+repro,xvla-port-v4,0,4,sc,none,30.892,53.203,-18.067,53.258,0.05,,0,False,False
+repro,xvla-port-v4,0,5,sc,none,28.591,86.174,124.188,164.249,0.17,TCP drifted 401 mm (limit 400 mm),0,False,False
+repro,xvla-port-v4,0,6,sfp,none,34.99,34.767,-2.242,55.732,0.06,,0,False,False
+repro,xvla-port-v4,0,7,sfp,none,36.174,16.511,-0.127,48.566,0.05,,0,False,False
+repro,xvla-port-v4,0,8,sfp,none,37.076,11.018,-2.223,44.948,0.04,,0,False,False
+repro,xvla-port-v4,0,9,sfp,none,31.11,54.17,-57.83,55.49,0.06,,12,False,False
+repro,xvla-port-v4,0,10,sfp,none,18.703,93.184,-2.22,102.871,0.1,,0,False,False
+repro,xvla-port-v4,0,11,sfp,none,36.506,18.903,-2.151,47.566,0.05,,0,False,False
+repro,xvla-port-v4,0,12,sc,none,17.328,50.13,-16.869,50.145,0.05,wrist force changed 43.5 N (limit 30 N),1,True,False
+repro,xvla-port-v4,1,1,sc,none,27.763,75.751,-1.842,76.997,0.08,,0,False,False
+repro,xvla-port-v4,1,2,sfp,none,25.479,68.349,-91.671,82.315,0.08,,0,False,False
+repro,xvla-port-v4,1,3,sfp,none,37.016,12.711,-2.191,45.423,0.05,,0,False,False
+repro,xvla-port-v4,1,4,sc,none,34.137,34.279,-18.143,34.37,0.03,,0,False,False
+repro,xvla-port-v4,1,5,sc,none,32.635,65.081,80.714,116.274,0.12,TCP drifted 400 mm (limit 400 mm),0,False,False
+repro,xvla-port-v4,1,6,sfp,none,34.625,38.99,-2.164,58.518,0.06,,0,False,False
+repro,xvla-port-v4,1,7,sfp,none,18.247,43.907,-124.158,89.821,0.09,wrist force changed 31.0 N (limit 30 N),1,False,False
+repro,xvla-port-v4,1,8,sfp,correct,87.816,0.763,-46.675,1.161,,,1,False,False
+repro,xvla-port-v4,1,9,sfp,none,28.134,40.276,-108.596,74.603,0.07,,10,False,False
+repro,xvla-port-v4,1,10,sfp,none,24.68,72.347,-2.235,84.452,0.08,,0,False,False
+repro,xvla-port-v4,1,11,sfp,none,36.809,12.286,-2.256,45.244,0.05,,0,False,False
+repro,xvla-port-v4,1,12,sc,none,31.432,37.278,-17.788,37.34,0.04,,0,False,False
+repro,xvla-port-v4,2,1,sc,none,28.014,74.147,-2.087,75.375,0.08,,0,False,False
+repro,xvla-port-v4,2,2,sfp,none,1.0,215.837,55.921,238.606,0.24,wrist force changed 30.3 N (limit 30 N),5,False,False
+repro,xvla-port-v4,2,3,sfp,none,37.088,10.963,-2.144,45.011,0.04,,0,False,False
+repro,xvla-port-v4,2,4,sc,none,30.8,53.723,-18.048,53.777,0.05,,0,False,False
+repro,xvla-port-v4,2,5,sc,none,34.586,58.795,63.364,98.481,0.1,TCP drifted 400 mm (limit 400 mm),0,False,False
+repro,xvla-port-v4,2,6,sfp,none,36.807,16.198,-2.244,46.47,0.05,,0,False,False
+repro,xvla-port-v4,2,7,sfp,none,36.919,16.637,-2.257,46.613,0.05,,0,False,False
+repro,xvla-port-v4,2,8,sfp,none,36.852,12.612,-2.258,45.332,0.05,,0,False,False
+repro,xvla-port-v4,2,9,sfp,none,37.032,50.445,-59.267,52.211,0.05,wrist force changed 33.3 N (limit 30 N),3,False,False
+repro,xvla-port-v4,2,10,sfp,none,19.462,90.396,-2.231,100.348,0.1,,0,False,False
+repro,xvla-port-v4,2,11,sfp,none,35.934,23.375,-2.277,49.403,0.05,,0,False,False
+repro,xvla-port-v4,2,12,sc,none,25.955,70.952,-0.156,72.622,0.07,,0,False,False
+repro,xvla-recap-v1,0,1,sc,none,25.978,87.306,-18.217,87.344,0.09,,0,False,False
+repro,xvla-recap-v1,0,2,sfp,none,41.057,36.831,-74.301,46.571,0.05,wrist force changed 30.3 N (limit 30 N),1,False,False
+repro,xvla-recap-v1,0,3,sfp,none,25.534,78.092,-2.034,89.52,0.09,,0,False,False
+repro,xvla-recap-v1,0,4,sc,none,1.0,341.743,-17.851,341.75,0.34,TCP drifted 403 mm (limit 400 mm),4,False,False
+repro,xvla-recap-v1,0,5,sc,none,34.36,78.437,43.619,98.305,0.1,TCP drifted 400 mm (limit 400 mm),0,False,False
+repro,xvla-recap-v1,0,6,sfp,none,36.698,21.269,-2.226,48.488,0.05,,0,False,False
+repro,xvla-recap-v1,0,7,sfp,none,35.789,24.007,-2.279,49.703,0.05,,0,False,False
+repro,xvla-recap-v1,0,8,sfp,none,36.16,24.543,-2.185,50.047,0.05,,0,False,False
+repro,xvla-recap-v1,0,9,sfp,none,41.345,34.863,-19.588,43.618,0.04,wrist force changed 35.3 N (limit 30 N),2,False,False
+repro,xvla-recap-v1,0,10,sfp,wrong,-11.0,79.822,-46.725,79.827,,,0,False,False
+repro,xvla-recap-v1,0,11,sfp,none,36.297,20.739,-2.264,48.223,0.05,,0,False,False
+repro,xvla-recap-v1,0,12,sc,none,25.301,69.865,-17.961,69.903,0.07,,0,False,False
+repro,xvla-recap-v1,1,1,sc,none,28.058,74.337,-2.108,75.559,0.08,,0,False,False
+repro,xvla-recap-v1,1,2,sfp,none,34.974,20.974,-56.02,23.332,0.02,,0,False,False
+repro,xvla-recap-v1,1,3,sfp,none,28.509,77.932,-49.385,78.015,0.08,,0,False,False
+repro,xvla-recap-v1,1,4,sc,none,1.0,324.97,-29.993,325.287,0.32,TCP drifted 401 mm (limit 400 mm),2,False,False
+repro,xvla-recap-v1,1,5,sc,none,35.988,77.056,23.782,86.555,0.09,TCP drifted 400 mm (limit 400 mm),0,False,False
+repro,xvla-recap-v1,1,6,sfp,none,34.784,39.452,-2.253,58.761,0.06,,3,False,False
+repro,xvla-recap-v1,1,7,sfp,none,22.623,37.941,-121.002,84.232,0.09,wrist force changed 49.1 N (limit 30 N),2,False,False
+repro,xvla-recap-v1,1,8,sfp,none,36.372,17.799,0.071,49.203,0.05,,0,False,False
+repro,xvla-recap-v1,1,9,sfp,none,37.51,43.043,1.673,64.082,0.06,wrist force changed 31.1 N (limit 30 N),9,False,False
+repro,xvla-recap-v1,1,10,sfp,none,24.621,72.521,-2.243,84.596,0.08,,0,False,False
+repro,xvla-recap-v1,1,11,sfp,none,41.061,16.5,-2.232,46.588,0.05,wrist force changed 105.2 N (limit 30 N),1,False,False
+repro,xvla-recap-v1,1,12,sc,none,28.248,55.261,-30.832,57.311,0.06,wrist force changed 34.2 N (limit 30 N),3,False,False
+repro,xvla-recap-v1,2,1,sc,none,28.242,72.547,-13.378,72.582,0.07,,0,False,False
+repro,xvla-recap-v1,2,2,sfp,none,36.411,21.157,-1.963,48.676,0.05,,3,False,False
+repro,xvla-recap-v1,2,3,sfp,none,30.844,62.626,-74.245,68.784,0.07,,0,False,False
+repro,xvla-recap-v1,2,4,sc,none,8.804,94.065,-17.633,94.087,0.11,,17,True,False
+repro,xvla-recap-v1,2,5,sc,none,34.902,74.291,45.818,96.417,0.1,TCP drifted 400 mm (limit 400 mm),0,False,False
+repro,xvla-recap-v1,2,6,sfp,none,34.674,38.609,-2.211,58.229,0.06,,7,False,False
+repro,xvla-recap-v1,2,7,sfp,none,36.376,11.853,0.047,47.354,0.05,,0,False,False
+repro,xvla-recap-v1,2,8,sfp,none,40.759,17.956,-2.251,47.105,0.05,wrist force changed 73.0 N (limit 30 N),1,False,False
+repro,xvla-recap-v1,2,9,sfp,correct,89.058,0.711,-46.679,1.131,,,0,False,False
+repro,xvla-recap-v1,2,10,sfp,none,26.422,61.435,-92.762,77.328,0.08,,0,False,False
+repro,xvla-recap-v1,2,11,sfp,none,36.988,11.701,-2.271,45.075,0.05,,0,False,False
+repro,xvla-recap-v1,2,12,sc,none,27.763,68.604,-2.166,69.914,0.07,,0,False,False
+repro,xvla-recap-v1-repro-s1-ckpt,0,1,sc,none,26.772,82.329,-17.326,82.346,0.08,,0,False,False
+repro,xvla-recap-v1-repro-s1-ckpt,0,2,sfp,none,28.429,51.025,-90.192,67.633,0.07,,0,False,False
+repro,xvla-recap-v1-repro-s1-ckpt,0,3,sfp,none,26.223,73.642,-86.716,84.245,0.08,,0,False,False
+repro,xvla-recap-v1-repro-s1-ckpt,0,4,sc,none,31.448,50.173,-17.755,50.217,0.05,,0,False,False
+repro,xvla-recap-v1-repro-s1-ckpt,0,5,sc,none,36.484,62.312,34.031,79.687,0.08,TCP drifted 400 mm (limit 400 mm),0,False,False
+repro,xvla-recap-v1-repro-s1-ckpt,0,6,sfp,none,36.777,21.903,-2.224,48.771,0.05,,0,False,False
+repro,xvla-recap-v1-repro-s1-ckpt,0,7,sfp,none,20.577,41.821,-124.295,88.941,0.09,,0,False,False
+repro,xvla-recap-v1-repro-s1-ckpt,0,8,sfp,none,36.873,15.144,-2.254,46.104,0.05,,1,False,False
+repro,xvla-recap-v1-repro-s1-ckpt,0,9,sfp,none,29.786,45.402,-95.313,67.177,0.07,,6,False,False
+repro,xvla-recap-v1-repro-s1-ckpt,0,10,sfp,none,26.248,62.296,-92.276,77.722,0.08,,0,False,False
+repro,xvla-recap-v1-repro-s1-ckpt,0,11,sfp,none,36.272,21.722,-2.242,48.674,0.05,,0,False,False
+repro,xvla-recap-v1-repro-s1-ckpt,0,12,sc,none,29.244,58.705,-9.406,59.035,0.06,wrist force changed 47.1 N (limit 30 N),1,False,False
+repro,xvla-recap-v1-repro-s1-ckpt,1,1,sc,none,29.088,67.868,-14.379,67.879,0.07,,0,False,False
+repro,xvla-recap-v1-repro-s1-ckpt,1,2,sfp,none,36.509,19.443,-2.204,47.735,0.05,,0,False,False
+repro,xvla-recap-v1-repro-s1-ckpt,1,3,sfp,none,33.559,39.77,-1.773,59.33,0.06,,0,False,False
+repro,xvla-recap-v1-repro-s1-ckpt,1,4,sc,none,1.0,414.658,15.051,415.792,0.42,TCP drifted 401 mm (limit 400 mm),0,False,False
+repro,xvla-recap-v1-repro-s1-ckpt,1,5,sc,none,36.959,63.482,28.977,77.592,0.08,TCP drifted 400 mm (limit 400 mm),0,False,False
+repro,xvla-recap-v1-repro-s1-ckpt,1,6,sfp,none,36.246,23.112,-0.088,51.223,0.05,,0,False,False
+repro,xvla-recap-v1-repro-s1-ckpt,1,7,sfp,none,18.242,46.28,-126.335,92.885,0.09,,2,False,False
+repro,xvla-recap-v1-repro-s1-ckpt,1,8,sfp,none,36.942,14.917,-2.25,46.034,0.05,,0,False,False
+repro,xvla-recap-v1-repro-s1-ckpt,1,9,sfp,none,39.142,38.369,-40.157,38.782,0.04,wrist force changed 33.6 N (limit 30 N),1,False,False
+repro,xvla-recap-v1-repro-s1-ckpt,1,10,sfp,none,25.6,69.4,-2.236,81.94,0.08,,0,False,False
+repro,xvla-recap-v1-repro-s1-ckpt,1,11,sfp,none,36.177,23.354,-2.196,49.465,0.05,,0,False,False
+repro,xvla-recap-v1-repro-s1-ckpt,1,12,sc,none,31.58,45.434,-20.485,45.692,0.05,,0,False,False
+repro,xvla-recap-v1-repro-s1-ckpt,2,1,sc,none,29.33,65.678,-17.452,65.703,0.07,,0,False,False
+repro,xvla-recap-v1-repro-s1-ckpt,2,2,sfp,none,31.057,34.258,-36.943,35.385,0.07,wrist force changed 37.9 N (limit 30 N),7,False,False
+repro,xvla-recap-v1-repro-s1-ckpt,2,3,sfp,none,23.284,91.801,-73.711,95.95,0.1,wrist force changed 78.1 N (limit 30 N),1,False,False
+repro,xvla-recap-v1-repro-s1-ckpt,2,4,sc,none,1.0,82.759,225.357,254.811,0.3,wrist force changed 31.3 N (limit 30 N),2,False,False
+repro,xvla-recap-v1-repro-s1-ckpt,2,5,sc,none,35.485,63.614,46.461,88.901,0.09,TCP drifted 400 mm (limit 400 mm),0,False,False
+repro,xvla-recap-v1-repro-s1-ckpt,2,6,sfp,wrong,-11.0,22.982,-46.689,22.999,,,0,False,False
+repro,xvla-recap-v1-repro-s1-ckpt,2,7,sfp,none,16.695,51.644,-128.091,97.154,0.1,,0,False,False
+repro,xvla-recap-v1-repro-s1-ckpt,2,8,sfp,none,36.998,11.814,-2.209,45.163,0.05,,0,False,False
+repro,xvla-recap-v1-repro-s1-ckpt,2,9,sfp,none,32.751,44.576,-62.849,47.725,0.05,,13,False,False
+repro,xvla-recap-v1-repro-s1-ckpt,2,10,sfp,none,25.48,69.456,-2.229,81.991,0.08,,0,False,False
+repro,xvla-recap-v1-repro-s1-ckpt,2,11,sfp,none,89.378,0.376,-46.738,1.01,,wrist force changed 41.7 N (limit 30 N),1,False,False
+repro,xvla-recap-v1-repro-s1-ckpt,2,12,sc,none,-11.0,132.196,214.861,265.719,0.28,wrist force changed 35.5 N (limit 30 N),2,True,False
+repro,xvla-recap-v1-repro-s2-ckpt,0,1,sc,none,28.001,74.316,-2.156,75.529,0.08,,0,False,False
+repro,xvla-recap-v1-repro-s2-ckpt,0,2,sfp,none,36.359,17.321,-1.962,47.136,0.05,,0,False,False
+repro,xvla-recap-v1-repro-s2-ckpt,0,3,sfp,none,26.507,73.168,-86.563,83.756,0.08,,0,False,False
+repro,xvla-recap-v1-repro-s2-ckpt,0,4,sc,none,31.327,50.571,-17.818,50.618,0.05,,0,False,False
+repro,xvla-recap-v1-repro-s2-ckpt,0,5,sc,none,34.405,67.479,65.222,105.319,0.11,TCP drifted 400 mm (limit 400 mm),0,False,False
+repro,xvla-recap-v1-repro-s2-ckpt,0,6,sfp,none,34.836,38.738,-2.228,58.302,0.06,,0,False,False
+repro,xvla-recap-v1-repro-s2-ckpt,0,7,sfp,none,36.412,20.196,-2.263,47.993,0.05,,0,False,False
+repro,xvla-recap-v1-repro-s2-ckpt,0,8,sfp,none,41.244,23.573,-0.209,51.325,0.02,wrist force changed 40.1 N (limit 30 N),1,False,False
+repro,xvla-recap-v1-repro-s2-ckpt,0,9,sfp,none,27.674,38.635,-110.575,75.422,0.08,,12,False,False
+repro,xvla-recap-v1-repro-s2-ckpt,0,10,sfp,none,19.675,89.057,0.05,100.166,0.1,,0,False,False
+repro,xvla-recap-v1-repro-s2-ckpt,0,11,sfp,none,35.107,25.707,0.028,52.546,0.05,,0,False,False
+repro,xvla-recap-v1-repro-s2-ckpt,0,12,sc,none,30.855,50.458,-18.319,50.529,0.05,,0,False,False
+repro,xvla-recap-v1-repro-s2-ckpt,1,1,sc,none,28.044,73.918,-2.159,75.138,0.08,,0,False,False
+repro,xvla-recap-v1-repro-s2-ckpt,1,2,sfp,none,35.791,24.474,-1.816,50.335,0.05,,0,False,False
+repro,xvla-recap-v1-repro-s2-ckpt,1,3,sfp,none,29.725,57.22,-88.846,71.603,0.07,,0,False,False
+repro,xvla-recap-v1-repro-s2-ckpt,1,4,sc,none,29.083,63.611,-17.919,63.652,0.06,,0,False,False
+repro,xvla-recap-v1-repro-s2-ckpt,1,5,sc,none,27.684,113.618,115.683,173.651,0.17,TCP drifted 400 mm (limit 400 mm),0,False,False
+repro,xvla-recap-v1-repro-s2-ckpt,1,6,sfp,none,34.681,38.615,-2.265,58.193,0.06,,0,False,False
+repro,xvla-recap-v1-repro-s2-ckpt,1,7,sfp,none,24.668,28.353,-115.278,75.04,0.08,,5,False,False
+repro,xvla-recap-v1-repro-s2-ckpt,1,8,sfp,wrong,-11.0,22.882,-46.629,22.897,,,0,False,False
+repro,xvla-recap-v1-repro-s2-ckpt,1,9,sfp,none,27.114,41.904,-64.083,45.719,0.08,,9,False,False
+repro,xvla-recap-v1-repro-s2-ckpt,1,10,sfp,none,24.445,72.632,-2.165,84.731,0.08,,0,False,False
+repro,xvla-recap-v1-repro-s2-ckpt,1,11,sfp,none,36.38,12.222,0.019,47.421,0.05,,0,False,False
+repro,xvla-recap-v1-repro-s2-ckpt,1,12,sc,none,34.399,30.842,-18.043,30.936,0.03,,0,False,False
+repro,xvla-recap-v1-repro-s2-ckpt,2,1,sc,none,27.995,73.896,-2.179,75.112,0.08,,0,False,False
+repro,xvla-recap-v1-repro-s2-ckpt,2,2,sfp,none,34.873,31.422,-1.749,54.109,0.05,,0,False,False
+repro,xvla-recap-v1-repro-s2-ckpt,2,3,sfp,none,32.066,43.886,-89.267,61.769,0.06,,0,False,False
+repro,xvla-recap-v1-repro-s2-ckpt,2,4,sc,none,1.0,85.788,243.374,272.851,0.28,wrist force changed 31.1 N (limit 30 N),1,False,False
+repro,xvla-recap-v1-repro-s2-ckpt,2,5,sc,none,37.497,52.776,37.648,75.0,0.08,TCP drifted 400 mm (limit 400 mm),0,False,False
+repro,xvla-recap-v1-repro-s2-ckpt,2,6,sfp,none,36.544,20.533,-2.27,48.129,0.05,,0,False,False
+repro,xvla-recap-v1-repro-s2-ckpt,2,7,sfp,none,35.807,21.914,-2.193,48.804,0.05,,0,False,False
+repro,xvla-recap-v1-repro-s2-ckpt,2,8,sfp,none,36.875,12.265,-2.255,45.239,0.05,,0,False,False
+repro,xvla-recap-v1-repro-s2-ckpt,2,9,sfp,none,31.266,31.757,-62.066,35.68,0.07,wrist force changed 41.4 N (limit 30 N),11,False,False
+repro,xvla-recap-v1-repro-s2-ckpt,2,10,sfp,none,18.902,92.168,-2.209,101.957,0.1,,0,False,False
+repro,xvla-recap-v1-repro-s2-ckpt,2,11,sfp,none,33.94,36.47,-2.266,56.791,0.06,,0,False,False
+repro,xvla-recap-v1-repro-s2-ckpt,2,12,sc,none,-11.0,79.849,155.395,188.756,0.2,wrist force changed 32.7 N (limit 30 N),1,True,False
+repro,xvla-recap-v1-repro-s3-ckpt,0,1,sc,none,29.219,67.346,-14.401,67.357,0.07,,0,False,False
+repro,xvla-recap-v1-repro-s3-ckpt,0,2,sfp,none,13.674,48.555,-72.653,55.486,0.07,wrist force changed 31.7 N (limit 30 N),11,True,False
+repro,xvla-recap-v1-repro-s3-ckpt,0,3,sfp,none,28.577,77.617,-49.339,77.698,0.08,,0,False,False
+repro,xvla-recap-v1-repro-s3-ckpt,0,4,sc,none,1.0,312.109,3.444,312.692,0.31,,0,False,False
+repro,xvla-recap-v1-repro-s3-ckpt,0,5,sc,none,35.862,61.544,38.874,82.216,0.08,TCP drifted 400 mm (limit 400 mm),0,False,False
+repro,xvla-recap-v1-repro-s3-ckpt,0,6,sfp,none,36.828,13.434,-2.246,45.579,0.05,,0,False,False
+repro,xvla-recap-v1-repro-s3-ckpt,0,7,sfp,none,37.189,11.294,-2.269,44.972,0.04,,0,False,False
+repro,xvla-recap-v1-repro-s3-ckpt,0,8,sfp,none,36.535,15.382,0.032,48.344,0.05,,0,False,False
+repro,xvla-recap-v1-repro-s3-ckpt,0,9,sfp,none,30.744,27.721,-115.151,74.686,0.07,,2,False,False
+repro,xvla-recap-v1-repro-s3-ckpt,0,10,sfp,none,19.348,90.813,-2.267,100.708,0.1,,0,False,False
+repro,xvla-recap-v1-repro-s3-ckpt,0,11,sfp,none,35.684,23.701,-0.13,51.454,0.05,,0,False,False
+repro,xvla-recap-v1-repro-s3-ckpt,0,12,sc,none,-11.0,49.142,157.979,180.44,0.21,wrist force changed 33.9 N (limit 30 N),2,True,False
+repro,xvla-recap-v1-repro-s3-ckpt,1,1,sc,none,28.522,71.156,-2.128,72.428,0.07,,0,False,False
+repro,xvla-recap-v1-repro-s3-ckpt,1,2,sfp,none,36.448,11.733,-1.838,45.5,0.05,,0,False,False
+repro,xvla-recap-v1-repro-s3-ckpt,1,3,sfp,none,29.52,72.118,-55.965,72.83,0.07,,0,False,False
+repro,xvla-recap-v1-repro-s3-ckpt,1,4,sc,none,1.0,328.374,-13.099,328.384,0.33,TCP drifted 401 mm (limit 400 mm),0,False,False
+repro,xvla-recap-v1-repro-s3-ckpt,1,5,sc,none,1.0,281.917,89.203,300.781,0.3,wrist force changed 43.1 N (limit 30 N),1,False,False
+repro,xvla-recap-v1-repro-s3-ckpt,1,6,sfp,none,37.04,10.474,-2.254,44.788,0.04,,0,False,False
+repro,xvla-recap-v1-repro-s3-ckpt,1,7,sfp,none,36.055,22.288,-2.269,48.905,0.05,,0,False,False
+repro,xvla-recap-v1-repro-s3-ckpt,1,8,sfp,none,61.218,1.973,0.093,45.935,,,0,False,False
+repro,xvla-recap-v1-repro-s3-ckpt,1,9,sfp,none,40.485,39.774,-61.422,42.732,0.05,wrist force changed 49.1 N (limit 30 N),1,False,False
+repro,xvla-recap-v1-repro-s3-ckpt,1,10,sfp,none,23.122,77.376,-2.204,88.813,0.09,,0,False,False
+repro,xvla-recap-v1-repro-s3-ckpt,1,11,sfp,none,42.022,12.984,-2.199,45.493,0.05,wrist force changed 44.9 N (limit 30 N),1,False,False
+repro,xvla-recap-v1-repro-s3-ckpt,1,12,sc,none,8.852,73.141,-15.582,73.141,0.07,,2,True,False
+repro,xvla-recap-v1-repro-s3-ckpt,2,1,sc,none,27.983,74.347,-1.953,75.596,0.08,,0,False,False
+repro,xvla-recap-v1-repro-s3-ckpt,2,2,sfp,none,36.008,20.134,-1.963,48.239,0.05,,9,False,False
+repro,xvla-recap-v1-repro-s3-ckpt,2,3,sfp,none,30.422,55.779,-86.391,68.985,0.07,,0,False,False
+repro,xvla-recap-v1-repro-s3-ckpt,2,4,sc,none,1.0,360.043,2.365,360.493,0.36,TCP drifted 401 mm (limit 400 mm),2,False,False
+repro,xvla-recap-v1-repro-s3-ckpt,2,5,sc,none,36.074,62.333,37.56,81.948,0.08,TCP drifted 401 mm (limit 400 mm),0,False,False
+repro,xvla-recap-v1-repro-s3-ckpt,2,6,sfp,none,36.474,23.024,-2.269,49.245,0.05,,0,False,False
+repro,xvla-recap-v1-repro-s3-ckpt,2,7,sfp,none,50.029,1.581,-0.075,45.753,,,0,False,False
+repro,xvla-recap-v1-repro-s3-ckpt,2,8,sfp,none,36.89,10.785,-2.207,44.908,0.04,,0,False,False
+repro,xvla-recap-v1-repro-s3-ckpt,2,9,sfp,none,28.405,42.922,-110.127,77.332,0.08,,8,False,False
+repro,xvla-recap-v1-repro-s3-ckpt,2,10,sfp,none,20.357,86.784,0.043,98.148,0.1,,0,False,False
+repro,xvla-recap-v1-repro-s3-ckpt,2,11,sfp,none,36.302,14.501,0.016,48.056,0.05,,0,False,False
+repro,xvla-recap-v1-repro-s3-ckpt,2,12,sc,none,31.096,49.841,-18.179,49.906,0.05,,0,False,False
+b15,dsrl-xvla-b1.5-nov15,0,1,sc,none,28.263,72.67,-2.111,73.918,0.07,,0,False,False
+b15,dsrl-xvla-b1.5-nov15,0,2,sfp,none,30.993,51.209,-86.076,65.15,0.07,,1,False,False
+b15,dsrl-xvla-b1.5-nov15,0,3,sfp,none,33.13,38.21,-90.103,58.505,0.06,,0,False,False
+b15,dsrl-xvla-b1.5-nov15,0,4,sc,none,33.934,32.749,-19.966,33.034,0.03,,15,False,False
+b15,dsrl-xvla-b1.5-nov15,0,5,sc,none,38.232,51.265,35.438,72.367,0.07,TCP drifted 400 mm (limit 400 mm),0,False,False
+b15,dsrl-xvla-b1.5-nov15,0,6,sfp,none,50.237,1.132,-0.026,45.788,,,0,False,False
+b15,dsrl-xvla-b1.5-nov15,0,7,sfp,none,32.828,38.478,-2.265,58.102,0.06,,0,False,False
+b15,dsrl-xvla-b1.5-nov15,0,8,sfp,none,36.557,15.788,-0.012,48.433,0.05,,0,False,False
+b15,dsrl-xvla-b1.5-nov15,0,9,sfp,none,36.312,26.077,-2.241,50.768,0.05,,0,False,False
+b15,dsrl-xvla-b1.5-nov15,0,10,sfp,none,22.758,80.03,-2.267,91.104,0.09,,2,False,False
+b15,dsrl-xvla-b1.5-nov15,0,11,sfp,none,35.733,23.655,-0.12,51.442,0.05,,0,False,False
+b15,dsrl-xvla-b1.5-nov15,0,12,sc,none,32.972,57.183,-30.842,59.169,0.06,wrist force changed 61.7 N (limit 30 N),1,False,False
+b15,dsrl-xvla-b1.5-nov15,1,1,sc,none,28.125,73.696,-2.112,74.927,0.07,,0,False,False
+b15,dsrl-xvla-b1.5-nov15,1,2,sfp,none,36.079,22.049,-1.227,49.728,0.05,,0,False,False
+b15,dsrl-xvla-b1.5-nov15,1,3,sfp,none,32.181,41.231,-89.019,59.732,0.06,,0,False,False
+b15,dsrl-xvla-b1.5-nov15,1,4,sc,none,32.356,44.56,-20.188,44.791,0.04,,0,False,False
+b15,dsrl-xvla-b1.5-nov15,1,5,sc,none,36.58,55.638,51.198,86.965,0.09,TCP drifted 401 mm (limit 400 mm),0,False,False
+b15,dsrl-xvla-b1.5-nov15,1,6,sfp,none,-23.0,811.715,7.238,813.446,0.82,TCP drifted 403 mm (limit 400 mm),1,False,True
+b15,dsrl-xvla-b1.5-nov15,1,7,sfp,none,32.802,38.676,-2.271,58.229,0.06,,0,False,False
+b15,dsrl-xvla-b1.5-nov15,1,8,sfp,none,36.584,14.904,-0.021,48.144,0.05,,0,False,False
+b15,dsrl-xvla-b1.5-nov15,1,9,sfp,none,36.317,26.021,-2.26,50.723,0.05,,0,False,False
+b15,dsrl-xvla-b1.5-nov15,1,10,sfp,none,17.744,96.601,0.011,106.914,0.11,,0,False,False
+b15,dsrl-xvla-b1.5-nov15,1,11,sfp,none,33.703,37.151,0.025,58.993,0.06,,0,False,False
+b15,dsrl-xvla-b1.5-nov15,1,12,sc,none,27.124,66.864,-19.231,66.961,0.07,,0,False,False
+b15,dsrl-xvla-b1.5-nov15,2,1,sc,none,27.9,75.24,-2.085,76.451,0.08,,0,False,False
+b15,dsrl-xvla-b1.5-nov15,2,2,sfp,none,36.248,19.655,-1.502,48.463,0.05,,0,False,False
+b15,dsrl-xvla-b1.5-nov15,2,3,sfp,none,29.607,56.224,-88.64,70.685,0.07,,0,False,False
+b15,dsrl-xvla-b1.5-nov15,2,4,sc,none,19.071,44.124,-27.269,45.631,0.05,,0,True,False
+b15,dsrl-xvla-b1.5-nov15,2,5,sc,none,37.757,49.757,43.33,77.157,0.08,TCP drifted 400 mm (limit 400 mm),0,False,False
+b15,dsrl-xvla-b1.5-nov15,2,6,sfp,none,51.387,1.227,-0.089,45.728,,,0,False,False
+b15,dsrl-xvla-b1.5-nov15,2,7,sfp,none,32.818,38.254,-2.271,57.95,0.06,,9,False,False
+b15,dsrl-xvla-b1.5-nov15,2,8,sfp,none,36.611,14.954,0.033,48.211,0.05,,0,False,False
+b15,dsrl-xvla-b1.5-nov15,2,9,sfp,none,36.25,26.131,-2.293,50.751,0.05,,0,False,False
+b15,dsrl-xvla-b1.5-nov15,2,10,sfp,none,22.35,81.586,-2.27,92.472,0.09,,0,False,False
+b15,dsrl-xvla-b1.5-nov15,2,11,sfp,none,35.784,23.558,-0.119,51.398,0.05,,0,False,False
+b15,dsrl-xvla-b1.5-nov15,2,12,sc,none,23.188,74.007,-1.476,75.35,0.08,,0,False,False
+b15,dsrl-xvla-b1.5-s0,0,1,sc,none,4.049,71.495,-21.212,71.712,0.07,,0,False,True
+b15,dsrl-xvla-b1.5-s0,0,2,sfp,none,1.0,306.954,-26.622,307.553,0.31,wrist force changed 30.1 N (limit 30 N),15,False,False
+b15,dsrl-xvla-b1.5-s0,0,3,sfp,none,26.675,66.773,-91.632,80.989,0.08,,0,False,False
+b15,dsrl-xvla-b1.5-s0,0,4,sc,none,33.397,37.974,-18.128,38.055,0.04,,0,False,False
+b15,dsrl-xvla-b1.5-s0,0,5,sc,none,38.752,29.985,31.844,56.158,0.06,TCP drifted 401 mm (limit 400 mm),0,False,False
+b15,dsrl-xvla-b1.5-s0,0,6,sfp,none,27.323,83.132,-2.845,93.573,0.09,,0,False,False
+b15,dsrl-xvla-b1.5-s0,0,7,sfp,none,36.282,18.229,-2.091,47.358,0.05,,0,False,False
+b15,dsrl-xvla-b1.5-s0,0,8,sfp,none,21.381,64.195,41.139,108.072,0.11,,0,False,False
+b15,dsrl-xvla-b1.5-s0,0,9,sfp,none,25.444,89.786,-92.6,101.25,0.1,,0,False,False
+b15,dsrl-xvla-b1.5-s0,0,10,sfp,none,35.743,20.549,-1.985,48.395,0.05,,0,False,False
+b15,dsrl-xvla-b1.5-s0,0,11,sfp,none,25.952,53.884,20.734,85.617,0.09,,0,False,False
+b15,dsrl-xvla-b1.5-s0,0,12,sc,none,31.443,45.531,-30.755,47.975,0.05,,0,False,False
+b15,dsrl-xvla-b1.5-s0,1,1,sc,none,30.221,59.908,-20.433,60.099,0.06,,0,False,False
+b15,dsrl-xvla-b1.5-s0,1,2,sfp,none,1.0,275.415,1.765,279.492,0.28,TCP drifted 402 mm (limit 400 mm),0,False,False
+b15,dsrl-xvla-b1.5-s0,1,3,sfp,none,25.938,71.469,-91.22,84.681,0.08,,0,False,False
+b15,dsrl-xvla-b1.5-s0,1,4,sc,none,30.887,52.71,-18.095,52.767,0.05,,0,False,False
+b15,dsrl-xvla-b1.5-s0,1,5,sc,none,39.064,26.824,28.348,51.521,0.05,TCP drifted 401 mm (limit 400 mm),0,False,False
+b15,dsrl-xvla-b1.5-s0,1,6,sfp,none,-23.0,784.033,27.415,787.444,0.79,TCP drifted 400 mm (limit 400 mm),0,False,True
+b15,dsrl-xvla-b1.5-s0,1,7,sfp,none,35.795,21.511,-2.142,48.67,0.05,,0,False,False
+b15,dsrl-xvla-b1.5-s0,1,8,sfp,none,20.785,62.144,45.298,110.275,0.11,,0,False,False
+b15,dsrl-xvla-b1.5-s0,1,9,sfp,none,22.814,97.159,19.771,117.215,0.12,,0,False,False
+b15,dsrl-xvla-b1.5-s0,1,10,sfp,none,35.739,20.696,-1.961,48.478,0.05,,0,False,False
+b15,dsrl-xvla-b1.5-s0,1,11,sfp,none,26.661,51.205,19.307,82.83,0.08,,0,False,False
+b15,dsrl-xvla-b1.5-s0,1,12,sc,none,30.936,47.086,-30.85,49.482,0.05,,0,False,False
+b15,dsrl-xvla-b1.5-s0,2,1,sc,none,29.217,64.249,-30.899,66.036,0.07,,0,False,False
+b15,dsrl-xvla-b1.5-s0,2,2,sfp,none,1.0,287.3,1.483,291.164,0.29,wrist force changed 31.2 N (limit 30 N),6,False,False
+b15,dsrl-xvla-b1.5-s0,2,3,sfp,none,26.954,66.061,-91.137,80.122,0.08,,10,False,False
+b15,dsrl-xvla-b1.5-s0,2,4,sc,none,32.288,44.691,-18.094,44.759,0.04,,0,False,False
+b15,dsrl-xvla-b1.5-s0,2,5,sc,none,39.152,25.217,28.527,50.859,0.05,TCP drifted 400 mm (limit 400 mm),0,False,False
+b15,dsrl-xvla-b1.5-s0,2,6,sfp,none,27.921,78.853,-1.235,90.575,0.09,,0,False,False
+b15,dsrl-xvla-b1.5-s0,2,7,sfp,none,35.79,21.638,-2.143,48.725,0.05,,0,False,False
+b15,dsrl-xvla-b1.5-s0,2,8,sfp,none,20.627,66.96,43.014,111.227,0.11,,0,False,False
+b15,dsrl-xvla-b1.5-s0,2,9,sfp,none,23.818,90.314,24.502,114.45,0.12,,0,False,False
+b15,dsrl-xvla-b1.5-s0,2,10,sfp,none,25.741,72.923,-75.828,78.863,0.08,,0,False,False
+b15,dsrl-xvla-b1.5-s0,2,11,sfp,none,28.574,53.53,6.999,75.188,0.08,,0,False,False
+b15,dsrl-xvla-b1.5-s0,2,12,sc,none,31.141,46.059,-30.771,48.48,0.05,,0,False,False
+b15,dsrl-xvla-b1.5-s1,0,1,sc,none,31.486,51.521,-20.259,51.728,0.05,,0,False,False
+b15,dsrl-xvla-b1.5-s1,0,2,sfp,none,1.0,312.842,-33.081,313.101,0.31,wrist force changed 30.4 N (limit 30 N),11,False,False
+b15,dsrl-xvla-b1.5-s1,0,3,sfp,none,28.66,60.224,-88.88,74.046,0.07,,0,False,False
+b15,dsrl-xvla-b1.5-s1,0,4,sc,none,1.0,386.623,116.585,408.609,0.41,,0,False,False
+b15,dsrl-xvla-b1.5-s1,0,5,sc,none,33.126,61.662,73.753,108.597,0.11,TCP drifted 400 mm (limit 400 mm),0,False,False
+b15,dsrl-xvla-b1.5-s1,0,6,sfp,none,28.876,81.61,-19.555,85.726,0.09,,0,False,False
+b15,dsrl-xvla-b1.5-s1,0,7,sfp,none,36.964,12.705,-2.265,45.351,0.05,,0,False,False
+b15,dsrl-xvla-b1.5-s1,0,8,sfp,none,31.767,49.141,-0.108,67.102,0.07,,0,False,False
+b15,dsrl-xvla-b1.5-s1,0,9,sfp,none,23.518,88.505,28.812,115.759,0.12,,0,False,False
+b15,dsrl-xvla-b1.5-s1,0,10,sfp,none,25.051,56.082,16.37,83.728,0.08,,0,False,False
+b15,dsrl-xvla-b1.5-s1,0,11,sfp,none,32.185,57.124,-23.819,61.207,0.06,,0,False,False
+b15,dsrl-xvla-b1.5-s1,0,12,sc,none,25.249,82.482,-17.898,82.513,0.08,,0,False,False
+b15,dsrl-xvla-b1.5-s1,1,1,sc,none,34.394,48.206,-30.937,50.575,0.05,wrist force changed 43.2 N (limit 30 N),1,False,False
+b15,dsrl-xvla-b1.5-s1,1,2,sfp,none,1.0,354.602,143.563,401.996,0.4,TCP drifted 400 mm (limit 400 mm),0,False,False
+b15,dsrl-xvla-b1.5-s1,1,3,sfp,none,1.0,94.131,69.117,148.548,0.15,,0,False,False
+b15,dsrl-xvla-b1.5-s1,1,4,sc,none,1.0,368.999,97.82,386.048,0.39,,0,False,False
+b15,dsrl-xvla-b1.5-s1,1,5,sc,none,35.339,48.666,56.135,86.718,0.09,TCP drifted 400 mm (limit 400 mm),0,False,False
+b15,dsrl-xvla-b1.5-s1,1,6,sfp,none,34.702,38.25,-2.274,57.944,0.06,,12,False,False
+b15,dsrl-xvla-b1.5-s1,1,7,sfp,none,36.935,11.247,-2.229,44.999,0.04,,0,False,False
+b15,dsrl-xvla-b1.5-s1,1,8,sfp,none,27.886,69.972,-2.174,82.458,0.08,,0,False,False
+b15,dsrl-xvla-b1.5-s1,1,9,sfp,none,22.54,82.729,22.875,107.519,0.11,,1,False,False
+b15,dsrl-xvla-b1.5-s1,1,10,sfp,none,23.8,68.229,7.168,86.375,0.09,,0,False,False
+b15,dsrl-xvla-b1.5-s1,1,11,sfp,none,34.085,50.52,-62.245,53.129,0.05,,0,False,False
+b15,dsrl-xvla-b1.5-s1,1,12,sc,none,29.755,55.217,-17.936,55.265,0.06,,0,False,False
+b15,dsrl-xvla-b1.5-s1,2,1,sc,none,30.929,54.907,-21.2,55.188,0.06,,0,False,False
+b15,dsrl-xvla-b1.5-s1,2,2,sfp,none,1.0,181.477,-66.85,182.694,0.18,wrist force changed 31.1 N (limit 30 N),3,False,False
+b15,dsrl-xvla-b1.5-s1,2,3,sfp,none,16.632,95.862,23.993,118.577,0.12,,0,False,False
+b15,dsrl-xvla-b1.5-s1,2,4,sc,none,1.0,299.726,69.88,311.688,0.31,,0,False,False
+b15,dsrl-xvla-b1.5-s1,2,5,sc,none,34.942,52.804,59.628,91.943,0.09,TCP drifted 400 mm (limit 400 mm),0,False,False
+b15,dsrl-xvla-b1.5-s1,2,6,sfp,none,34.169,42.248,-2.481,60.51,0.06,,0,False,False
+b15,dsrl-xvla-b1.5-s1,2,7,sfp,none,36.814,10.769,-2.232,44.879,0.04,,0,False,False
+b15,dsrl-xvla-b1.5-s1,2,8,sfp,none,29.595,60.138,-0.127,75.516,0.08,,0,False,False
+b15,dsrl-xvla-b1.5-s1,2,9,sfp,none,23.213,86.27,24.5,111.286,0.11,,0,False,False
+b15,dsrl-xvla-b1.5-s1,2,10,sfp,none,21.733,64.804,20.17,92.475,0.09,,0,False,False
+b15,dsrl-xvla-b1.5-s1,2,11,sfp,none,34.605,28.536,-0.099,53.878,0.05,,0,False,False
+b15,dsrl-xvla-b1.5-s1,2,12,sc,none,29.007,57.272,-19.889,57.43,0.06,,0,False,False
+b15,dsrl-xvla-b1.5-s2,0,1,sc,none,19.807,125.676,-18.049,125.699,0.13,,0,False,False
+b15,dsrl-xvla-b1.5-s2,0,2,sfp,none,-11.0,421.973,-166.043,438.77,0.44,,1,True,False
+b15,dsrl-xvla-b1.5-s2,0,3,sfp,none,20.915,94.809,-0.208,105.202,0.11,,0,False,False
+b15,dsrl-xvla-b1.5-s2,0,4,sc,none,29.337,61.523,-18.122,61.573,0.06,,0,False,False
+b15,dsrl-xvla-b1.5-s2,0,5,sc,none,22.618,128.554,140.264,202.07,0.2,TCP drifted 401 mm (limit 400 mm),0,False,False
+b15,dsrl-xvla-b1.5-s2,0,6,sfp,none,33.838,27.698,11.752,63.87,0.06,,0,False,False
+b15,dsrl-xvla-b1.5-s2,0,7,sfp,none,1.0,112.248,-156.453,157.619,0.16,,0,False,False
+b15,dsrl-xvla-b1.5-s2,0,8,sfp,none,31.481,65.289,-48.448,65.342,0.07,,0,False,False
+b15,dsrl-xvla-b1.5-s2,0,9,sfp,none,32.839,40.712,11.946,70.654,0.07,,0,False,False
+b15,dsrl-xvla-b1.5-s2,0,10,sfp,none,1.0,112.998,94.992,180.53,0.18,,0,False,False
+b15,dsrl-xvla-b1.5-s2,0,11,sfp,none,1.0,170.043,18.271,181.713,0.18,,0,False,False
+b15,dsrl-xvla-b1.5-s2,0,12,sc,none,17.138,119.897,-17.952,119.92,0.12,,0,False,False
+b15,dsrl-xvla-b1.5-s2,1,1,sc,none,19.802,125.224,-17.97,125.246,0.13,,0,False,False
+b15,dsrl-xvla-b1.5-s2,1,2,sfp,none,36.574,23.259,-50.075,23.649,0.02,,0,False,False
+b15,dsrl-xvla-b1.5-s2,1,3,sfp,wrong,-11.0,86.931,-46.768,86.937,,,0,False,False
+b15,dsrl-xvla-b1.5-s2,1,4,sc,none,28.874,64.188,-18.087,64.235,0.06,,0,False,False
+b15,dsrl-xvla-b1.5-s2,1,5,sc,none,22.285,132.323,142.685,206.34,0.21,TCP drifted 403 mm (limit 400 mm),0,False,False
+b15,dsrl-xvla-b1.5-s2,1,6,sfp,none,14.346,144.345,-98.804,153.769,0.15,,0,False,False
+b15,dsrl-xvla-b1.5-s2,1,7,sfp,none,1.0,113.353,-179.955,175.632,0.18,,0,False,False
+b15,dsrl-xvla-b1.5-s2,1,8,sfp,none,30.629,44.061,11.675,72.421,0.07,,0,False,False
+b15,dsrl-xvla-b1.5-s2,1,9,sfp,none,30.475,54.951,11.891,79.674,0.08,,0,False,False
+b15,dsrl-xvla-b1.5-s2,1,10,sfp,none,1.0,185.467,93.439,231.917,0.23,,0,False,False
+b15,dsrl-xvla-b1.5-s2,1,11,sfp,none,1.0,173.478,22.557,186.46,0.19,,0,False,False
+b15,dsrl-xvla-b1.5-s2,1,12,sc,none,1.0,357.687,115.251,380.884,0.39,TCP drifted 401 mm (limit 400 mm),0,False,False
+b15,dsrl-xvla-b1.5-s2,2,1,sc,none,21.177,127.69,-20.271,127.774,0.13,wrist force changed 84.8 N (limit 30 N),1,False,False
+b15,dsrl-xvla-b1.5-s2,2,2,sfp,none,36.602,32.821,-43.463,32.904,0.03,,0,False,False
+b15,dsrl-xvla-b1.5-s2,2,3,sfp,wrong,-11.0,87.015,-46.769,87.021,,,0,False,False
+b15,dsrl-xvla-b1.5-s2,2,4,sc,none,29.51,60.359,-18.095,60.408,0.06,,0,False,False
+b15,dsrl-xvla-b1.5-s2,2,5,sc,none,22.559,132.819,141.672,205.884,0.21,TCP drifted 402 mm (limit 400 mm),0,False,False
+b15,dsrl-xvla-b1.5-s2,2,6,sfp,none,33.733,28.78,11.898,64.477,0.06,,0,False,False
+b15,dsrl-xvla-b1.5-s2,2,7,sfp,none,1.0,118.074,-179.986,178.738,0.18,,0,False,False
+b15,dsrl-xvla-b1.5-s2,2,8,sfp,none,1.0,157.463,44.605,181.57,0.18,,0,False,False
+b15,dsrl-xvla-b1.5-s2,2,9,sfp,none,30.668,55.757,11.845,80.198,0.08,,0,False,False
+b15,dsrl-xvla-b1.5-s2,2,10,sfp,none,1.0,120.659,95.596,185.88,0.19,,0,False,False
+b15,dsrl-xvla-b1.5-s2,2,11,sfp,none,1.0,146.605,-35.855,146.942,0.16,,0,False,False
+b15,dsrl-xvla-b1.5-s2,2,12,sc,none,2.308,126.333,-1.962,127.071,0.12,,4,True,False
+b15,dsrl-xvla-b1.5-s3,0,1,sc,none,27.587,77.45,-2.134,78.619,0.08,,0,False,False
+b15,dsrl-xvla-b1.5-s3,0,2,sfp,none,1.0,136.073,-165.475,181.212,0.18,wrist force changed 32.9 N (limit 30 N),1,False,False
+b15,dsrl-xvla-b1.5-s3,0,3,sfp,none,36.059,25.444,-2.228,50.457,0.05,,0,False,False
+b15,dsrl-xvla-b1.5-s3,0,4,sc,none,34.555,26.76,-30.925,30.817,0.03,,0,False,False
+b15,dsrl-xvla-b1.5-s3,0,5,sc,none,41.139,28.732,8.26,37.372,0.04,TCP drifted 400 mm (limit 400 mm),0,False,False
+b15,dsrl-xvla-b1.5-s3,0,6,sfp,none,35.478,32.886,-2.182,54.626,0.05,,19,False,False
+b15,dsrl-xvla-b1.5-s3,0,7,sfp,none,35.924,21.881,-2.237,48.75,0.05,,0,False,False
+b15,dsrl-xvla-b1.5-s3,0,8,sfp,wrong,-11.0,22.923,-46.637,22.938,,,0,False,False
+b15,dsrl-xvla-b1.5-s3,0,9,sfp,none,21.707,39.651,-60.031,42.127,0.04,,31,True,False
+b15,dsrl-xvla-b1.5-s3,0,10,sfp,none,19.7,90.815,-2.145,100.763,0.1,,32,False,False
+b15,dsrl-xvla-b1.5-s3,0,11,sfp,none,37.146,10.356,-2.269,44.746,0.04,,0,False,False
+b15,dsrl-xvla-b1.5-s3,0,12,sc,none,11.452,29.346,101.013,120.288,0.16,wrist force changed 31.0 N (limit 30 N),2,True,False
+b15,dsrl-xvla-b1.5-s3,1,1,sc,none,27.25,79.306,-2.033,80.465,0.08,,0,False,False
+b15,dsrl-xvla-b1.5-s3,1,2,sfp,none,4.943,88.271,-159.15,143.666,0.14,wrist force changed 31.8 N (limit 30 N),1,True,False
+b15,dsrl-xvla-b1.5-s3,1,3,sfp,none,36.387,23.144,-2.242,49.325,0.05,,0,False,False
+b15,dsrl-xvla-b1.5-s3,1,4,sc,none,34.794,25.425,-30.935,29.671,0.03,,0,False,False
+b15,dsrl-xvla-b1.5-s3,1,5,sc,none,40.42,37.854,8.753,45.033,0.05,TCP drifted 400 mm (limit 400 mm),0,False,False
+b15,dsrl-xvla-b1.5-s3,1,6,sfp,wrong,-11.0,23.19,-46.669,23.206,,,0,False,False
+b15,dsrl-xvla-b1.5-s3,1,7,sfp,none,35.791,18.965,0.055,49.622,0.05,,0,False,False
+b15,dsrl-xvla-b1.5-s3,1,8,sfp,none,36.945,15.699,-2.133,46.403,0.05,,23,False,False
+b15,dsrl-xvla-b1.5-s3,1,9,sfp,none,28.709,41.03,-110.376,76.508,0.08,,21,False,False
+b15,dsrl-xvla-b1.5-s3,1,10,sfp,none,1.0,410.87,-79.341,412.237,0.41,TCP drifted 402 mm (limit 400 mm),0,False,False
+b15,dsrl-xvla-b1.5-s3,1,11,sfp,none,37.131,10.354,-2.252,44.762,0.04,,0,False,False
+b15,dsrl-xvla-b1.5-s3,1,12,sc,none,36.591,33.807,-18.024,33.891,0.03,wrist force changed 42.3 N (limit 30 N),1,False,False
+b15,dsrl-xvla-b1.5-s3,2,1,sc,none,27.052,80.687,-1.46,81.924,0.08,,0,False,False
+b15,dsrl-xvla-b1.5-s3,2,2,sfp,none,0.408,93.198,-161.235,148.361,0.15,wrist force changed 42.6 N (limit 30 N),2,True,False
+b15,dsrl-xvla-b1.5-s3,2,3,sfp,none,36.108,24.699,-2.249,50.067,0.05,,0,False,False
+b15,dsrl-xvla-b1.5-s3,2,4,sc,none,34.905,24.545,-30.941,28.924,0.03,,0,False,False
+b15,dsrl-xvla-b1.5-s3,2,5,sc,none,41.146,27.374,7.407,35.784,0.04,TCP drifted 400 mm (limit 400 mm),0,False,False
+b15,dsrl-xvla-b1.5-s3,2,6,sfp,wrong,-11.0,23.079,-46.674,23.096,,,0,False,False
+b15,dsrl-xvla-b1.5-s3,2,7,sfp,none,35.506,22.242,-0.1,50.825,0.05,,0,False,False
+b15,dsrl-xvla-b1.5-s3,2,8,sfp,wrong,-11.0,23.006,-46.64,23.021,,,0,False,False
+b15,dsrl-xvla-b1.5-s3,2,9,sfp,none,19.764,39.712,-2.019,59.108,0.06,,31,True,False
+b15,dsrl-xvla-b1.5-s3,2,10,sfp,none,26.92,89.544,-2.305,99.549,0.1,wrist force changed 73.8 N (limit 30 N),1,False,False
+b15,dsrl-xvla-b1.5-s3,2,11,sfp,none,37.083,12.3,-2.264,45.24,0.05,,0,False,False
+b15,dsrl-xvla-b1.5-s3,2,12,sc,none,18.519,12.936,16.998,35.108,0.03,,19,True,False
+b15,dsrl-xvla-b1.5-s4,0,1,sc,none,26.332,85.425,-20.405,85.557,0.09,,0,False,False
+b15,dsrl-xvla-b1.5-s4,0,2,sfp,none,16.539,33.143,-158.381,117.358,0.12,,0,False,False
+b15,dsrl-xvla-b1.5-s4,0,3,sfp,none,18.765,65.392,-50.28,65.545,0.07,,0,True,False
+b15,dsrl-xvla-b1.5-s4,0,4,sc,none,1.0,129.119,188.329,241.402,0.24,wrist force changed 30.7 N (limit 30 N),2,False,False
+b15,dsrl-xvla-b1.5-s4,0,5,sc,none,36.136,57.97,54.942,91.337,0.09,TCP drifted 400 mm (limit 400 mm),0,False,False
+b15,dsrl-xvla-b1.5-s4,0,6,sfp,none,36.076,27.736,-2.25,51.632,0.05,,0,False,False
+b15,dsrl-xvla-b1.5-s4,0,7,sfp,none,26.109,51.643,-100.463,75.2,0.08,,0,False,False
+b15,dsrl-xvla-b1.5-s4,0,8,sfp,none,35.944,26.739,-2.232,51.119,0.05,,0,False,False
+b15,dsrl-xvla-b1.5-s4,0,9,sfp,none,33.729,31.936,11.41,65.52,0.07,,0,False,False
+b15,dsrl-xvla-b1.5-s4,0,10,sfp,none,24.772,75.869,-80.197,83.302,0.08,,0,False,False
+b15,dsrl-xvla-b1.5-s4,0,11,sfp,none,27.187,57.078,-99.543,78.398,0.08,,0,False,False
+b15,dsrl-xvla-b1.5-s4,0,12,sc,none,15.974,85.85,-27.471,86.661,0.1,wrist force changed 30.2 N (limit 30 N),1,True,False
+b15,dsrl-xvla-b1.5-s4,1,1,sc,none,26.93,81.887,-18.133,81.924,0.08,,0,False,False
+b15,dsrl-xvla-b1.5-s4,1,2,sfp,none,28.576,31.94,-114.927,76.149,0.08,,0,False,False
+b15,dsrl-xvla-b1.5-s4,1,3,sfp,none,19.375,57.065,-38.325,57.552,0.06,,0,True,False
+b15,dsrl-xvla-b1.5-s4,1,4,sc,none,16.891,124.571,-17.89,124.591,0.12,,2,False,False
+b15,dsrl-xvla-b1.5-s4,1,5,sc,none,36.458,60.458,50.636,89.709,0.09,TCP drifted 400 mm (limit 400 mm),0,False,False
+b15,dsrl-xvla-b1.5-s4,1,6,sfp,none,36.267,26.351,-2.246,50.905,0.05,,0,False,False
+b15,dsrl-xvla-b1.5-s4,1,7,sfp,none,25.659,53.728,-100.475,76.655,0.08,,0,False,False
+b15,dsrl-xvla-b1.5-s4,1,8,sfp,none,35.972,27.076,-2.227,51.301,0.05,,0,False,False
+b15,dsrl-xvla-b1.5-s4,1,9,sfp,none,18.022,74.768,-167.087,142.481,0.14,,0,False,False
+b15,dsrl-xvla-b1.5-s4,1,10,sfp,none,24.407,77.179,-79.481,84.208,0.08,,0,False,False
+b15,dsrl-xvla-b1.5-s4,1,11,sfp,none,27.51,56.722,-99.976,78.438,0.08,,0,False,False
+b15,dsrl-xvla-b1.5-s4,1,12,sc,none,32.586,74.151,-2.137,75.371,0.07,wrist force changed 41.8 N (limit 30 N),1,False,False
+b15,dsrl-xvla-b1.5-s4,2,1,sc,none,26.099,86.868,-20.212,86.988,0.09,,0,False,False
+b15,dsrl-xvla-b1.5-s4,2,2,sfp,none,18.244,35.614,-101.444,66.065,0.07,,8,True,False
+b15,dsrl-xvla-b1.5-s4,2,3,sfp,none,21.175,94.194,1.192,105.265,0.11,,0,False,False
+b15,dsrl-xvla-b1.5-s4,2,4,sc,none,-11.0,165.011,186.322,260.802,0.3,wrist force changed 31.8 N (limit 30 N),2,True,False
+b15,dsrl-xvla-b1.5-s4,2,5,sc,none,-11.0,242.054,186.806,315.554,0.31,wrist force changed 30.3 N (limit 30 N),1,True,False
+b15,dsrl-xvla-b1.5-s4,2,6,sfp,none,36.15,26.475,-2.256,50.961,0.05,,0,False,False
+b15,dsrl-xvla-b1.5-s4,2,7,sfp,none,26.085,52.409,-99.751,75.216,0.08,,0,False,False
+b15,dsrl-xvla-b1.5-s4,2,8,sfp,none,35.866,27.258,-2.239,51.387,0.05,,0,False,False
+b15,dsrl-xvla-b1.5-s4,2,9,sfp,none,14.659,79.043,-179.721,155.508,0.16,,0,False,False
+b15,dsrl-xvla-b1.5-s4,2,10,sfp,none,25.019,75.194,-79.743,82.5,0.08,,0,False,False
+b15,dsrl-xvla-b1.5-s4,2,11,sfp,none,18.848,77.075,-120.688,107.465,0.11,,0,False,False
+b15,dsrl-xvla-b1.5-s4,2,12,sc,none,22.206,86.544,-17.89,86.573,0.09,,0,False,False
+b15,dsrl-xvla-b1.5-s5,0,1,sc,none,28.687,69.691,-18.196,69.738,0.07,,0,False,False
+b15,dsrl-xvla-b1.5-s5,0,2,sfp,none,1.0,159.892,115.299,226.977,0.23,,0,False,False
+b15,dsrl-xvla-b1.5-s5,0,3,sfp,none,23.796,78.549,-91.11,90.681,0.09,,2,False,False
+b15,dsrl-xvla-b1.5-s5,0,4,sc,none,18.029,93.437,75.114,130.257,0.13,,0,False,False
+b15,dsrl-xvla-b1.5-s5,0,5,sc,none,32.97,65.541,78.027,114.321,0.11,TCP drifted 400 mm (limit 400 mm),0,False,False
+b15,dsrl-xvla-b1.5-s5,0,6,sfp,none,36.672,21.442,-61.074,26.326,0.03,,0,False,False
+b15,dsrl-xvla-b1.5-s5,0,7,sfp,none,30.868,55.448,-18.637,61.744,0.06,,0,False,False
+b15,dsrl-xvla-b1.5-s5,0,8,sfp,none,33.1,22.376,-92.221,51.533,0.05,wrist force changed 30.3 N (limit 30 N),2,False,False
+b15,dsrl-xvla-b1.5-s5,0,9,sfp,none,25.791,79.29,-93.175,92.365,0.09,,6,False,False
+b15,dsrl-xvla-b1.5-s5,0,10,sfp,none,25.927,63.279,-93.253,79.095,0.08,,0,False,False
+b15,dsrl-xvla-b1.5-s5,0,11,sfp,none,49.847,5.215,-0.047,46.049,,,0,False,False
+b15,dsrl-xvla-b1.5-s5,0,12,sc,none,1.0,40.149,219.686,238.726,0.24,wrist force changed 32.1 N (limit 30 N),1,False,False
+b15,dsrl-xvla-b1.5-s5,1,1,sc,none,28.502,70.923,-18.151,70.967,0.07,,0,False,False
+b15,dsrl-xvla-b1.5-s5,1,2,sfp,none,1.0,154.269,94.293,208.387,0.21,,0,False,False
+b15,dsrl-xvla-b1.5-s5,1,3,sfp,none,1.0,136.459,114.372,210.419,0.21,,0,False,False
+b15,dsrl-xvla-b1.5-s5,1,4,sc,none,19.123,86.918,72.65,123.895,0.12,,0,False,False
+b15,dsrl-xvla-b1.5-s5,1,5,sc,none,33.164,65.674,73.529,110.743,0.11,TCP drifted 400 mm (limit 400 mm),0,False,False
+b15,dsrl-xvla-b1.5-s5,1,6,sfp,none,37.136,11.898,-2.279,45.118,0.05,,0,False,False
+b15,dsrl-xvla-b1.5-s5,1,7,sfp,none,33.536,44.468,-14.658,54.288,0.05,,0,False,False
+b15,dsrl-xvla-b1.5-s5,1,8,sfp,none,35.346,50.025,-50.441,50.24,0.05,,0,False,False
+b15,dsrl-xvla-b1.5-s5,1,9,sfp,none,13.572,81.604,-74.135,86.383,0.1,wrist force changed 32.2 N (limit 30 N),14,True,False
+b15,dsrl-xvla-b1.5-s5,1,10,sfp,none,25.904,63.187,-93.265,79.029,0.08,,0,False,False
+b15,dsrl-xvla-b1.5-s5,1,11,sfp,none,36.765,6.088,-0.057,46.146,0.05,,0,False,False
+b15,dsrl-xvla-b1.5-s5,1,12,sc,none,19.159,98.186,-18.001,98.214,0.1,,0,False,False
+b15,dsrl-xvla-b1.5-s5,2,1,sc,none,28.594,70.382,-18.168,70.427,0.07,,0,False,False
+b15,dsrl-xvla-b1.5-s5,2,2,sfp,none,1.0,154.6,124.194,229.781,0.23,,0,False,False
+b15,dsrl-xvla-b1.5-s5,2,3,sfp,none,30.981,49.961,-0.096,67.712,0.07,,4,False,False
+b15,dsrl-xvla-b1.5-s5,2,4,sc,none,18.36,95.126,70.057,128.035,0.13,,0,False,False
+b15,dsrl-xvla-b1.5-s5,2,5,sc,none,32.205,69.515,82.598,120.345,0.12,TCP drifted 400 mm (limit 400 mm),0,False,False
+b15,dsrl-xvla-b1.5-s5,2,6,sfp,none,34.368,22.732,-98.68,57.559,0.06,,0,False,False
+b15,dsrl-xvla-b1.5-s5,2,7,sfp,none,30.444,60.611,-28.589,63.007,0.06,,0,False,False
+b15,dsrl-xvla-b1.5-s5,2,8,sfp,none,33.164,53.052,-70.391,58.475,0.06,,0,False,False
+b15,dsrl-xvla-b1.5-s5,2,9,sfp,none,19.332,55.596,-0.214,71.895,0.07,,16,True,False
+b15,dsrl-xvla-b1.5-s5,2,10,sfp,none,25.913,63.326,-93.525,79.296,0.08,,0,False,False
+b15,dsrl-xvla-b1.5-s5,2,11,sfp,none,49.825,6.228,-0.057,46.165,,,0,False,False
+b15,dsrl-xvla-b1.5-s5,2,12,sc,none,1.0,15.103,176.193,192.427,0.22,wrist force changed 38.0 N (limit 30 N),1,False,False
+b15,xvla-aic-v4,0,1,sc,none,4.759,67.645,-18.262,67.696,0.07,,0,False,True
+b15,xvla-aic-v4,0,2,sfp,none,24.191,24.236,-55.733,26.192,0.03,,1,True,False
+b15,xvla-aic-v4,0,3,sfp,none,27.216,70.632,-82.335,79.521,0.08,,0,False,False
+b15,xvla-aic-v4,0,4,sc,none,-11.0,126.122,185.48,237.394,0.3,wrist force changed 32.6 N (limit 30 N),1,True,False
+b15,xvla-aic-v4,0,5,sc,none,37.674,41.546,39.665,69.171,0.07,TCP drifted 400 mm (limit 400 mm),0,False,False
+b15,xvla-aic-v4,0,6,sfp,none,36.85,9.682,0.013,46.825,0.05,,0,False,False
+b15,xvla-aic-v4,0,7,sfp,none,36.117,22.414,-2.264,48.968,0.05,,0,False,False
+b15,xvla-aic-v4,0,8,sfp,none,37.026,3.818,0.025,45.984,0.05,,0,False,False
+b15,xvla-aic-v4,0,9,sfp,none,35.092,38.564,-62.142,41.884,0.04,,8,False,False
+b15,xvla-aic-v4,0,10,sfp,none,20.631,81.349,-0.007,93.353,0.1,,0,False,False
+b15,xvla-aic-v4,0,11,sfp,none,36.01,19.608,-0.072,49.755,0.05,,0,False,False
+b15,xvla-aic-v4,0,12,sc,none,1.0,22.755,162.085,179.176,0.17,wrist force changed 39.0 N (limit 30 N),1,False,False
+b15,xvla-aic-v4,1,1,sc,none,27.801,75.343,-1.77,76.609,0.08,,0,False,False
+b15,xvla-aic-v4,1,2,sfp,none,6.321,80.109,-134.079,119.208,0.13,wrist force changed 33.3 N (limit 30 N),2,True,False
+b15,xvla-aic-v4,1,3,sfp,none,36.818,17.576,-2.148,47.057,0.05,,7,False,False
+b15,xvla-aic-v4,1,4,sc,none,32.312,44.043,-17.992,44.106,0.04,,0,False,False
+b15,xvla-aic-v4,1,5,sc,none,36.771,51.284,44.339,78.915,0.08,TCP drifted 400 mm (limit 400 mm),0,False,False
+b15,xvla-aic-v4,1,6,sfp,none,37.035,12.358,-2.211,45.307,0.05,,0,False,False
+b15,xvla-aic-v4,1,7,sfp,none,36.768,14.848,-2.138,46.117,0.05,,0,False,False
+b15,xvla-aic-v4,1,8,sfp,none,36.939,7.249,0.01,46.38,0.05,,0,False,False
+b15,xvla-aic-v4,1,9,sfp,none,30.257,35.838,-109.263,72.882,0.07,,19,False,False
+b15,xvla-aic-v4,1,10,sfp,none,24.251,74.205,-2.252,86.039,0.09,,0,False,False
+b15,xvla-aic-v4,1,11,sfp,none,36.797,5.29,-0.039,46.066,0.05,,0,False,False
+b15,xvla-aic-v4,1,12,sc,none,19.01,36.662,-19.106,36.826,0.04,wrist force changed 34.1 N (limit 30 N),3,True,False
+b15,xvla-aic-v4,2,1,sc,none,27.577,77.3,-2.136,78.471,0.08,,0,False,False
+b15,xvla-aic-v4,2,2,sfp,none,35.674,41.827,-87.253,58.889,0.06,wrist force changed 48.1 N (limit 30 N),1,False,False
+b15,xvla-aic-v4,2,3,sfp,none,36.769,18.496,-2.04,47.508,0.05,,0,False,False
+b15,xvla-aic-v4,2,4,sc,none,1.0,419.294,85.761,431.381,0.44,TCP drifted 401 mm (limit 400 mm),0,False,False
+b15,xvla-aic-v4,2,5,sc,none,35.849,56.903,50.666,87.375,0.09,TCP drifted 400 mm (limit 400 mm),0,False,False
+b15,xvla-aic-v4,2,6,sfp,none,36.044,23.049,-0.101,51.183,0.05,,0,False,False
+b15,xvla-aic-v4,2,7,sfp,none,35.876,18.665,-0.014,49.444,0.05,,0,False,False
+b15,xvla-aic-v4,2,8,sfp,none,37.093,1.776,0.04,45.875,0.05,,0,False,False
+b15,xvla-aic-v4,2,9,sfp,none,33.958,40.055,-63.816,43.92,0.04,,1,False,False
+b15,xvla-aic-v4,2,10,sfp,none,24.201,74.911,-2.268,86.641,0.09,,0,False,False
+b15,xvla-aic-v4,2,11,sfp,correct,92.037,0.396,-46.758,1.037,,,0,False,False
+b15,xvla-aic-v4,2,12,sc,none,16.205,40.405,-20.201,40.662,0.04,,1,True,False
+rec,dsrl-xvla-b1.5-rec-s0,0,1,sc,none,0.222,96.338,-30.946,97.547,0.1,,0,False,True
+rec,dsrl-xvla-b1.5-rec-s0,0,2,sfp,none,31.951,72.964,-80.625,80.849,0.08,wrist force changed 31.4 N (limit 30 N),1,False,False
+rec,dsrl-xvla-b1.5-rec-s0,0,3,sfp,none,32.053,41.214,-89.117,59.791,0.06,,0,False,False
+rec,dsrl-xvla-b1.5-rec-s0,0,4,sc,none,33.809,34.088,-18.119,34.178,0.03,,0,False,False
+rec,dsrl-xvla-b1.5-rec-s0,0,5,sc,none,23.076,132.287,141.607,205.491,0.21,TCP drifted 401 mm (limit 400 mm),0,False,False
+rec,dsrl-xvla-b1.5-rec-s0,0,6,sfp,none,34.324,39.101,-2.235,58.539,0.06,,0,False,False
+rec,dsrl-xvla-b1.5-rec-s0,0,7,sfp,none,32.468,37.476,-0.078,59.118,0.06,,0,False,False
+rec,dsrl-xvla-b1.5-rec-s0,0,8,sfp,none,32.791,43.142,-0.154,62.808,0.06,,0,False,False
+rec,dsrl-xvla-b1.5-rec-s0,0,9,sfp,none,29.385,48.143,-0.291,66.248,0.07,,12,False,False
+rec,dsrl-xvla-b1.5-rec-s0,0,10,sfp,none,1.0,98.16,37.361,128.652,0.13,,0,False,False
+rec,dsrl-xvla-b1.5-rec-s0,0,11,sfp,correct,91.65,0.133,-46.729,0.939,,,0,False,False
+rec,dsrl-xvla-b1.5-rec-s0,0,12,sc,none,34.945,26.291,-17.982,26.395,0.03,,0,False,False
+rec,dsrl-xvla-b1.5-rec-s0,1,1,sc,none,25.107,93.811,-15.662,93.811,0.09,,0,False,False
+rec,dsrl-xvla-b1.5-rec-s0,1,2,sfp,none,1.0,251.573,-40.371,251.632,0.27,TCP drifted 402 mm (limit 400 mm),2,False,False
+rec,dsrl-xvla-b1.5-rec-s0,1,3,sfp,none,36.939,15.153,-1.653,46.676,0.05,,0,False,False
+rec,dsrl-xvla-b1.5-rec-s0,1,4,sc,none,34.071,32.508,-18.082,32.599,0.03,,0,False,False
+rec,dsrl-xvla-b1.5-rec-s0,1,5,sc,none,31.52,92.023,62.928,121.0,0.12,TCP drifted 400 mm (limit 400 mm),0,False,False
+rec,dsrl-xvla-b1.5-rec-s0,1,6,sfp,none,34.343,38.829,-2.258,58.34,0.06,,0,False,False
+rec,dsrl-xvla-b1.5-rec-s0,1,7,sfp,none,1.0,282.759,41.478,295.922,0.3,TCP drifted 400 mm (limit 400 mm),0,False,False
+rec,dsrl-xvla-b1.5-rec-s0,1,8,sfp,none,27.657,66.599,2.739,82.41,0.08,,0,False,False
+rec,dsrl-xvla-b1.5-rec-s0,1,9,sfp,none,31.018,35.392,-63.355,39.506,0.04,,16,False,False
+rec,dsrl-xvla-b1.5-rec-s0,1,10,sfp,none,11.872,95.621,32.317,123.473,0.12,,0,False,False
+rec,dsrl-xvla-b1.5-rec-s0,1,11,sfp,none,35.653,20.736,-0.02,50.257,0.05,,0,False,False
+rec,dsrl-xvla-b1.5-rec-s0,1,12,sc,none,30.849,46.164,-18.027,46.226,0.05,,0,False,False
+rec,dsrl-xvla-b1.5-rec-s0,2,1,sc,none,-10.137,94.005,-29.989,95.094,0.09,wrist force changed 44.0 N (limit 30 N),3,True,True
+rec,dsrl-xvla-b1.5-rec-s0,2,2,sfp,none,1.0,229.201,-64.907,229.996,0.23,wrist force changed 34.0 N (limit 30 N),11,False,False
+rec,dsrl-xvla-b1.5-rec-s0,2,3,sfp,none,31.906,41.174,-89.603,60.116,0.06,,0,False,False
+rec,dsrl-xvla-b1.5-rec-s0,2,4,sc,none,17.007,100.108,88.008,144.099,0.11,wrist force changed 32.3 N (limit 30 N),1,True,False
+rec,dsrl-xvla-b1.5-rec-s0,2,5,sc,none,29.952,105.66,67.133,134.222,0.13,TCP drifted 400 mm (limit 400 mm),0,False,False
+rec,dsrl-xvla-b1.5-rec-s0,2,6,sfp,none,33.47,45.832,-0.198,64.653,0.06,,0,False,False
+rec,dsrl-xvla-b1.5-rec-s0,2,7,sfp,none,32.46,37.524,-0.071,59.154,0.06,,0,False,False
+rec,dsrl-xvla-b1.5-rec-s0,2,8,sfp,correct,86.556,0.477,-46.736,1.051,,,0,False,False
+rec,dsrl-xvla-b1.5-rec-s0,2,9,sfp,none,16.416,53.393,4.18,73.136,0.07,,18,True,False
+rec,dsrl-xvla-b1.5-rec-s0,2,10,sfp,none,18.29,93.652,0.027,104.263,0.1,,0,False,False
+rec,dsrl-xvla-b1.5-rec-s0,2,11,sfp,correct,91.095,0.29,-46.731,0.976,,,0,False,False
+rec,dsrl-xvla-b1.5-rec-s0,2,12,sc,none,16.591,45.591,-20.671,45.868,0.05,wrist force changed 32.5 N (limit 30 N),3,True,False
+rec,dsrl-xvla-b1.5-rec-s1,0,1,sc,none,28.581,70.694,-2.033,71.991,0.07,,0,False,False
+rec,dsrl-xvla-b1.5-rec-s1,0,2,sfp,none,45.502,34.24,-28.1,38.544,0.04,wrist force changed 31.0 N (limit 30 N),1,False,False
+rec,dsrl-xvla-b1.5-rec-s1,0,3,sfp,none,36.479,35.995,-89.037,56.259,0.06,wrist force changed 38.6 N (limit 30 N),1,False,False
+rec,dsrl-xvla-b1.5-rec-s1,0,4,sc,none,1.0,156.443,98.007,193.365,0.19,,0,False,False
+rec,dsrl-xvla-b1.5-rec-s1,0,5,sc,none,37.243,41.979,43.119,72.213,0.07,TCP drifted 400 mm (limit 400 mm),0,False,False
+rec,dsrl-xvla-b1.5-rec-s1,0,6,sfp,none,37.16,12.074,-2.257,45.186,0.05,,0,False,False
+rec,dsrl-xvla-b1.5-rec-s1,0,7,sfp,none,36.438,19.412,-2.248,47.682,0.05,,0,False,False
+rec,dsrl-xvla-b1.5-rec-s1,0,8,sfp,none,37.082,12.231,-2.27,45.216,0.05,,0,False,False
+rec,dsrl-xvla-b1.5-rec-s1,0,9,sfp,none,22.29,36.552,-153.817,114.034,0.12,,0,False,False
+rec,dsrl-xvla-b1.5-rec-s1,0,10,sfp,none,24.504,73.336,-2.263,85.286,0.09,,0,False,False
+rec,dsrl-xvla-b1.5-rec-s1,0,11,sfp,none,35.995,21.346,-0.054,50.481,0.05,,0,False,False
+rec,dsrl-xvla-b1.5-rec-s1,0,12,sc,none,26.245,59.538,-20.372,59.726,0.06,,0,False,False
+rec,dsrl-xvla-b1.5-rec-s1,1,1,sc,none,28.182,72.51,-1.955,73.79,0.07,,0,False,False
+rec,dsrl-xvla-b1.5-rec-s1,1,2,sfp,none,35.835,21.717,-56.12,24.045,0.02,wrist force changed 32.6 N (limit 30 N),1,False,False
+rec,dsrl-xvla-b1.5-rec-s1,1,3,sfp,none,34.805,24.219,-91.533,51.75,0.05,,0,False,False
+rec,dsrl-xvla-b1.5-rec-s1,1,4,sc,none,-11.0,142.793,206.893,264.407,0.3,wrist force changed 30.6 N (limit 30 N),2,True,False
+rec,dsrl-xvla-b1.5-rec-s1,1,5,sc,none,1.0,211.54,218.85,315.807,0.37,wrist force changed 34.2 N (limit 30 N),2,False,False
+rec,dsrl-xvla-b1.5-rec-s1,1,6,sfp,none,36.765,15.322,-0.034,48.262,0.05,,0,False,False
+rec,dsrl-xvla-b1.5-rec-s1,1,7,sfp,none,36.367,19.193,-2.249,47.593,0.05,,0,False,False
+rec,dsrl-xvla-b1.5-rec-s1,1,8,sfp,none,37.03,6.181,-0.044,46.172,0.05,,0,False,False
+rec,dsrl-xvla-b1.5-rec-s1,1,9,sfp,none,38.53,38.109,-62.658,41.671,0.04,wrist force changed 32.9 N (limit 30 N),2,False,False
+rec,dsrl-xvla-b1.5-rec-s1,1,10,sfp,none,24.513,73.188,-2.253,85.163,0.09,,0,False,False
+rec,dsrl-xvla-b1.5-rec-s1,1,11,sfp,none,35.925,21.285,-0.023,50.484,0.05,,0,False,False
+rec,dsrl-xvla-b1.5-rec-s1,1,12,sc,none,33.411,58.865,-30.934,60.819,0.06,wrist force changed 155.6 N (limit 30 N),1,False,False
+rec,dsrl-xvla-b1.5-rec-s1,2,1,sc,none,28.135,73.451,-2.063,74.695,0.07,,0,False,False
+rec,dsrl-xvla-b1.5-rec-s1,2,2,sfp,none,20.366,39.625,-86.404,56.735,0.06,wrist force changed 35.3 N (limit 30 N),2,True,False
+rec,dsrl-xvla-b1.5-rec-s1,2,3,sfp,wrong,-11.0,23.363,-46.753,23.382,,,0,False,False
+rec,dsrl-xvla-b1.5-rec-s1,2,4,sc,none,31.357,50.508,-18.029,50.564,0.05,,17,False,False
+rec,dsrl-xvla-b1.5-rec-s1,2,5,sc,none,36.113,48.366,50.23,81.72,0.08,TCP drifted 400 mm (limit 400 mm),0,False,False
+rec,dsrl-xvla-b1.5-rec-s1,2,6,sfp,none,37.087,13.941,-2.197,45.778,0.05,,0,False,False
+rec,dsrl-xvla-b1.5-rec-s1,2,7,sfp,none,36.536,18.151,-2.245,47.186,0.05,,0,False,False
+rec,dsrl-xvla-b1.5-rec-s1,2,8,sfp,none,37.102,11.823,-2.271,45.106,0.05,,0,False,False
+rec,dsrl-xvla-b1.5-rec-s1,2,9,sfp,none,30.915,26.827,-98.675,59.291,0.06,,4,False,False
+rec,dsrl-xvla-b1.5-rec-s1,2,10,sfp,none,24.406,73.518,-2.251,85.449,0.09,,0,False,False
+rec,dsrl-xvla-b1.5-rec-s1,2,11,sfp,none,36.072,19.914,0.012,49.953,0.05,,0,False,False
+rec,dsrl-xvla-b1.5-rec-s1,2,12,sc,none,28.909,56.21,-30.815,58.222,0.06,,0,False,False
+rec,dsrl-xvla-b1.5-rec-s2,0,1,sc,none,26.28,85.935,-17.459,85.954,0.09,,0,False,False
+rec,dsrl-xvla-b1.5-rec-s2,0,2,sfp,none,23.604,31.597,-121.376,81.915,0.08,wrist force changed 35.1 N (limit 30 N),2,False,False
+rec,dsrl-xvla-b1.5-rec-s2,0,3,sfp,none,35.521,31.944,-84.38,50.088,0.05,,0,False,False
+rec,dsrl-xvla-b1.5-rec-s2,0,4,sc,none,31.856,44.945,-30.8,47.433,0.05,,0,False,False
+rec,dsrl-xvla-b1.5-rec-s2,0,5,sc,none,38.124,50.124,31.681,68.933,0.07,TCP drifted 401 mm (limit 400 mm),0,False,False
+rec,dsrl-xvla-b1.5-rec-s2,0,6,sfp,correct,93.104,0.179,-46.718,0.936,,,0,False,False
+rec,dsrl-xvla-b1.5-rec-s2,0,7,sfp,none,32.559,37.468,-0.111,59.087,0.06,,0,False,False
+rec,dsrl-xvla-b1.5-rec-s2,0,8,sfp,none,36.737,14.649,0.081,48.163,0.05,,0,False,False
+rec,dsrl-xvla-b1.5-rec-s2,0,9,sfp,none,36.415,26.354,-2.361,50.808,0.05,,0,False,False
+rec,dsrl-xvla-b1.5-rec-s2,0,10,sfp,none,18.772,93.126,-0.001,103.779,0.1,,0,False,False
+rec,dsrl-xvla-b1.5-rec-s2,0,11,sfp,none,31.79,48.957,-2.227,65.539,0.07,,0,False,False
+rec,dsrl-xvla-b1.5-rec-s2,0,12,sc,none,32.669,59.98,0.926,62.226,0.06,wrist force changed 50.8 N (limit 30 N),1,False,False
+rec,dsrl-xvla-b1.5-rec-s2,1,1,sc,none,26.539,84.242,-17.332,84.259,0.08,,0,False,False
+rec,dsrl-xvla-b1.5-rec-s2,1,2,sfp,none,1.0,117.27,-163.297,166.006,0.18,wrist force changed 65.1 N (limit 30 N),1,False,False
+rec,dsrl-xvla-b1.5-rec-s2,1,3,sfp,none,34.378,35.863,-84.693,52.904,0.05,,0,False,False
+rec,dsrl-xvla-b1.5-rec-s2,1,4,sc,none,32.135,45.711,-21.504,46.086,0.05,,0,False,False
+rec,dsrl-xvla-b1.5-rec-s2,1,5,sc,none,38.125,49.063,34.783,70.354,0.07,TCP drifted 401 mm (limit 400 mm),0,False,False
+rec,dsrl-xvla-b1.5-rec-s2,1,6,sfp,correct,92.994,0.344,-46.723,0.985,,,0,False,False
+rec,dsrl-xvla-b1.5-rec-s2,1,7,sfp,none,32.523,37.189,0.01,59.005,0.06,,0,False,False
+rec,dsrl-xvla-b1.5-rec-s2,1,8,sfp,none,36.716,15.796,-0.033,48.416,0.05,,0,False,False
+rec,dsrl-xvla-b1.5-rec-s2,1,9,sfp,none,36.243,25.951,-2.425,50.546,0.05,,0,False,False
+rec,dsrl-xvla-b1.5-rec-s2,1,10,sfp,none,19.637,90.157,0.028,101.136,0.1,,0,False,False
+rec,dsrl-xvla-b1.5-rec-s2,1,11,sfp,none,31.821,48.858,-2.196,65.486,0.07,,0,False,False
+rec,dsrl-xvla-b1.5-rec-s2,1,12,sc,none,17.463,48.559,-16.459,48.566,0.05,wrist force changed 40.5 N (limit 30 N),2,True,False
+rec,dsrl-xvla-b1.5-rec-s2,2,1,sc,none,25.874,88.705,-18.245,88.743,0.09,,0,False,False
+rec,dsrl-xvla-b1.5-rec-s2,2,2,sfp,none,1.0,122.184,-163.016,169.318,0.18,wrist force changed 149.4 N (limit 30 N),1,False,False
+rec,dsrl-xvla-b1.5-rec-s2,2,3,sfp,none,35.743,32.213,-84.153,50.086,0.05,,0,False,False
+rec,dsrl-xvla-b1.5-rec-s2,2,4,sc,none,1.0,468.07,8.254,468.68,0.47,TCP drifted 404 mm (limit 400 mm),0,False,False
+rec,dsrl-xvla-b1.5-rec-s2,2,5,sc,none,37.565,55.235,33.665,74.04,0.07,TCP drifted 400 mm (limit 400 mm),0,False,False
+rec,dsrl-xvla-b1.5-rec-s2,2,6,sfp,none,36.782,15.011,-0.045,48.155,0.05,,0,False,False
+rec,dsrl-xvla-b1.5-rec-s2,2,7,sfp,none,32.52,37.291,-0.003,59.059,0.06,,0,False,False
+rec,dsrl-xvla-b1.5-rec-s2,2,8,sfp,none,36.698,16.108,-0.699,47.892,0.05,,0,False,False
+rec,dsrl-xvla-b1.5-rec-s2,2,9,sfp,none,36.126,26.175,-2.27,50.793,0.05,,0,False,False
+rec,dsrl-xvla-b1.5-rec-s2,2,10,sfp,none,18.623,93.451,-0.009,104.066,0.1,,0,False,False
+rec,dsrl-xvla-b1.5-rec-s2,2,11,sfp,none,33.595,37.999,0.687,60.041,0.06,,0,False,False
+rec,dsrl-xvla-b1.5-rec-s2,2,12,sc,none,28.846,49.69,-17.689,49.732,0.05,,0,False,False
+rec,dsrl-xvla-b1.5-rec-s3,0,1,sc,none,24.379,97.825,-18.329,97.862,0.1,,0,False,False
+rec,dsrl-xvla-b1.5-rec-s3,0,2,sfp,none,12.359,51.115,-68.767,56.037,0.08,wrist force changed 49.2 N (limit 30 N),12,True,False
+rec,dsrl-xvla-b1.5-rec-s3,0,3,sfp,none,35.885,32.377,-80.709,47.612,0.05,,0,False,False
+rec,dsrl-xvla-b1.5-rec-s3,0,4,sc,none,1.0,160.611,185.892,257.703,0.26,wrist force changed 30.2 N (limit 30 N),2,False,False
+rec,dsrl-xvla-b1.5-rec-s3,0,5,sc,none,-11.0,274.097,199.462,348.422,0.35,wrist force changed 31.3 N (limit 30 N),2,True,False
+rec,dsrl-xvla-b1.5-rec-s3,0,6,sfp,none,36.98,14.108,-2.255,45.773,0.05,,0,False,False
+rec,dsrl-xvla-b1.5-rec-s3,0,7,sfp,none,1.0,304.935,4.572,309.067,0.31,TCP drifted 401 mm (limit 400 mm),0,False,False
+rec,dsrl-xvla-b1.5-rec-s3,0,8,sfp,none,36.784,9.289,0.004,46.737,0.05,,0,False,False
+rec,dsrl-xvla-b1.5-rec-s3,0,9,sfp,correct,90.463,0.327,-46.751,1.006,,,0,False,False
+rec,dsrl-xvla-b1.5-rec-s3,0,10,sfp,none,1.0,168.467,-147.447,196.757,0.2,,0,False,False
+rec,dsrl-xvla-b1.5-rec-s3,0,11,sfp,none,32.74,45.003,-2.258,62.619,0.06,,10,False,False
+rec,dsrl-xvla-b1.5-rec-s3,0,12,sc,none,26.279,76.087,-2.198,77.265,0.08,,0,False,False
+rec,dsrl-xvla-b1.5-rec-s3,1,1,sc,none,23.622,102.571,-18.119,102.601,0.1,,0,False,False
+rec,dsrl-xvla-b1.5-rec-s3,1,2,sfp,none,3.366,47.421,-166.159,129.364,0.13,,0,True,False
+rec,dsrl-xvla-b1.5-rec-s3,1,3,sfp,none,32.316,63.445,-49.413,63.547,0.06,,0,False,False
+rec,dsrl-xvla-b1.5-rec-s3,1,4,sc,none,32.3,42.02,-30.887,44.701,0.04,,0,False,False
+rec,dsrl-xvla-b1.5-rec-s3,1,5,sc,none,32.327,82.487,55.792,109.118,0.11,TCP drifted 400 mm (limit 400 mm),0,False,False
+rec,dsrl-xvla-b1.5-rec-s3,1,6,sfp,none,36.255,23.212,-2.233,49.365,0.05,,5,False,False
+rec,dsrl-xvla-b1.5-rec-s3,1,7,sfp,none,32.704,38.964,-2.152,58.509,0.06,,0,False,False
+rec,dsrl-xvla-b1.5-rec-s3,1,8,sfp,none,36.465,15.275,-2.158,46.238,0.05,,11,False,False
+rec,dsrl-xvla-b1.5-rec-s3,1,9,sfp,correct,89.288,0.396,-46.74,1.02,,,0,False,False
+rec,dsrl-xvla-b1.5-rec-s3,1,10,sfp,none,1.0,151.605,-131.162,173.985,0.17,,0,False,False
+rec,dsrl-xvla-b1.5-rec-s3,1,11,sfp,none,32.93,44.39,-2.248,62.187,0.06,,0,False,False
+rec,dsrl-xvla-b1.5-rec-s3,1,12,sc,none,24.999,84.102,-19.26,84.179,0.08,,0,False,False
+rec,dsrl-xvla-b1.5-rec-s3,2,1,sc,none,24.276,98.831,-18.216,98.864,0.1,,0,False,False
+rec,dsrl-xvla-b1.5-rec-s3,2,2,sfp,none,24.733,31.188,-28.453,35.688,0.08,wrist force changed 62.7 N (limit 30 N),16,False,False
+rec,dsrl-xvla-b1.5-rec-s3,2,3,sfp,none,34.726,44.587,-74.372,52.956,0.05,,2,False,False
+rec,dsrl-xvla-b1.5-rec-s3,2,4,sc,none,32.756,39.007,-30.926,41.895,0.04,,0,False,False
+rec,dsrl-xvla-b1.5-rec-s3,2,5,sc,none,33.373,77.657,50.565,102.048,0.1,TCP drifted 400 mm (limit 400 mm),0,False,False
+rec,dsrl-xvla-b1.5-rec-s3,2,6,sfp,correct,89.58,0.21,-46.729,0.953,,,0,False,False
+rec,dsrl-xvla-b1.5-rec-s3,2,7,sfp,none,32.673,38.928,-2.142,58.493,0.06,,0,False,False
+rec,dsrl-xvla-b1.5-rec-s3,2,8,sfp,none,37.708,17.489,-2.288,46.895,0.05,wrist force changed 69.9 N (limit 30 N),1,False,False
+rec,dsrl-xvla-b1.5-rec-s3,2,9,sfp,none,36.253,11.502,-2.264,45.03,0.05,,9,False,False
+rec,dsrl-xvla-b1.5-rec-s3,2,10,sfp,none,1.0,273.06,50.965,289.698,0.29,,0,False,False
+rec,dsrl-xvla-b1.5-rec-s3,2,11,sfp,none,32.806,44.976,-2.284,62.581,0.06,,0,False,False
+rec,dsrl-xvla-b1.5-rec-s3,2,12,sc,none,20.736,76.405,-1.718,77.663,0.08,,1,False,False
+rec,dsrl-xvla-b1.5-rec-s4,0,1,sc,none,28.83,67.313,-20.422,67.483,0.07,,0,False,False
+rec,dsrl-xvla-b1.5-rec-s4,0,2,sfp,none,31.838,49.335,-0.135,67.226,0.07,,15,False,False
+rec,dsrl-xvla-b1.5-rec-s4,0,3,sfp,none,17.939,75.87,41.646,115.771,0.12,,0,False,False
+rec,dsrl-xvla-b1.5-rec-s4,0,4,sc,none,13.444,51.6,134.227,158.502,0.16,,0,False,False
+rec,dsrl-xvla-b1.5-rec-s4,0,5,sc,none,35.282,53.255,54.652,88.188,0.09,TCP drifted 400 mm (limit 400 mm),0,False,False
+rec,dsrl-xvla-b1.5-rec-s4,0,6,sfp,none,33.782,25.235,-99.033,58.911,0.06,,0,False,False
+rec,dsrl-xvla-b1.5-rec-s4,0,7,sfp,none,29.948,28.173,-84.385,47.776,0.07,wrist force changed 53.2 N (limit 30 N),1,False,False
+rec,dsrl-xvla-b1.5-rec-s4,0,8,sfp,none,24.255,41.631,-125.002,89.477,0.09,,0,False,False
+rec,dsrl-xvla-b1.5-rec-s4,0,9,sfp,none,34.104,36.201,-61.582,39.491,0.04,,0,False,False
+rec,dsrl-xvla-b1.5-rec-s4,0,10,sfp,none,25.892,72.336,-78.664,79.451,0.08,,0,False,False
+rec,dsrl-xvla-b1.5-rec-s4,0,11,sfp,none,30.253,42.119,-99.614,68.337,0.07,,0,False,False
+rec,dsrl-xvla-b1.5-rec-s4,0,12,sc,none,-11.0,60.463,158.609,184.441,0.22,wrist force changed 31.3 N (limit 30 N),1,True,False
+rec,dsrl-xvla-b1.5-rec-s4,1,1,sc,none,27.958,74.154,-2.112,75.377,0.08,,0,False,False
+rec,dsrl-xvla-b1.5-rec-s4,1,2,sfp,none,1.0,495.854,112.528,520.518,0.52,TCP drifted 400 mm (limit 400 mm),0,False,False
+rec,dsrl-xvla-b1.5-rec-s4,1,3,sfp,none,23.116,74.363,15.194,96.178,0.1,,0,False,False
+rec,dsrl-xvla-b1.5-rec-s4,1,4,sc,none,12.99,49.347,138.225,161.584,0.16,,0,False,False
+rec,dsrl-xvla-b1.5-rec-s4,1,5,sc,none,34.136,57.758,63.17,97.709,0.1,TCP drifted 400 mm (limit 400 mm),0,False,False
+rec,dsrl-xvla-b1.5-rec-s4,1,6,sfp,none,36.677,22.977,-62.404,28.349,0.03,,0,False,False
+rec,dsrl-xvla-b1.5-rec-s4,1,7,sfp,none,14.046,48.073,-129.798,96.782,0.1,,6,False,False
+rec,dsrl-xvla-b1.5-rec-s4,1,8,sfp,none,33.063,24.505,-99.242,58.792,0.06,,0,False,False
+rec,dsrl-xvla-b1.5-rec-s4,1,9,sfp,none,34.085,33.639,-60.47,36.699,0.04,,0,False,False
+rec,dsrl-xvla-b1.5-rec-s4,1,10,sfp,none,24.734,75.14,-74.664,80.493,0.08,,0,False,False
+rec,dsrl-xvla-b1.5-rec-s4,1,11,sfp,none,36.482,33.557,-63.27,37.833,0.04,,0,False,False
+rec,dsrl-xvla-b1.5-rec-s4,1,12,sc,none,21.794,71.385,-17.162,71.402,0.07,,0,False,False
+rec,dsrl-xvla-b1.5-rec-s4,2,1,sc,none,28.795,68.116,-20.479,68.288,0.07,,0,False,False
+rec,dsrl-xvla-b1.5-rec-s4,2,2,sfp,none,1.0,107.414,83.263,167.914,0.17,,0,False,False
+rec,dsrl-xvla-b1.5-rec-s4,2,3,sfp,none,22.848,73.875,17.415,97.23,0.1,,0,False,False
+rec,dsrl-xvla-b1.5-rec-s4,2,4,sc,none,28.521,64.094,4.275,67.117,0.07,,0,False,False
+rec,dsrl-xvla-b1.5-rec-s4,2,5,sc,none,34.644,56.569,57.989,92.851,0.09,TCP drifted 401 mm (limit 400 mm),0,False,False
+rec,dsrl-xvla-b1.5-rec-s4,2,6,sfp,none,36.635,22.981,-62.485,28.399,0.03,,0,False,False
+rec,dsrl-xvla-b1.5-rec-s4,2,7,sfp,none,36.577,18.735,-2.256,47.403,0.05,,0,False,False
+rec,dsrl-xvla-b1.5-rec-s4,2,8,sfp,none,33.343,21.666,-99.165,57.595,0.06,,0,False,False
+rec,dsrl-xvla-b1.5-rec-s4,2,9,sfp,none,32.055,46.09,-59.587,48.108,0.05,,9,False,False
+rec,dsrl-xvla-b1.5-rec-s4,2,10,sfp,none,24.374,75.909,-74.787,81.256,0.08,,0,False,False
+rec,dsrl-xvla-b1.5-rec-s4,2,11,sfp,none,30.57,36.424,-102.773,67.621,0.07,,0,False,False
+rec,dsrl-xvla-b1.5-rec-s4,2,12,sc,none,-11.0,71.9,203.303,230.446,0.25,wrist force changed 39.2 N (limit 30 N),2,True,False
+rec,dsrl-xvla-b1.5-rec-s5,0,1,sc,none,30.509,58.087,-18.246,58.145,0.06,,0,False,False
+rec,dsrl-xvla-b1.5-rec-s5,0,2,sfp,none,1.0,326.937,104.858,359.98,0.36,TCP drifted 400 mm (limit 400 mm),0,False,False
+rec,dsrl-xvla-b1.5-rec-s5,0,3,sfp,none,23.301,80.571,-91.36,92.561,0.09,,16,False,False
+rec,dsrl-xvla-b1.5-rec-s5,0,4,sc,none,-11.0,132.957,191.633,246.251,0.27,wrist force changed 31.0 N (limit 30 N),1,True,False
+rec,dsrl-xvla-b1.5-rec-s5,0,5,sc,none,38.811,27.114,31.857,54.691,0.05,TCP drifted 400 mm (limit 400 mm),0,False,False
+rec,dsrl-xvla-b1.5-rec-s5,0,6,sfp,none,22.383,41.547,-2.283,60.165,0.06,,13,True,False
+rec,dsrl-xvla-b1.5-rec-s5,0,7,sfp,none,36.817,6.75,-0.089,46.207,0.05,,0,False,False
+rec,dsrl-xvla-b1.5-rec-s5,0,8,sfp,none,32.384,19.671,-102.259,59.787,0.06,,0,False,False
+rec,dsrl-xvla-b1.5-rec-s5,0,9,sfp,none,38.143,59.998,-64.184,62.752,0.06,wrist force changed 36.9 N (limit 30 N),1,False,False
+rec,dsrl-xvla-b1.5-rec-s5,0,10,sfp,none,36.667,26.359,-55.97,28.253,0.03,,0,False,False
+rec,dsrl-xvla-b1.5-rec-s5,0,11,sfp,none,36.232,19.143,-2.025,47.778,0.05,,0,False,False
+rec,dsrl-xvla-b1.5-rec-s5,0,12,sc,none,34.015,29.937,-18.613,30.084,0.03,,0,False,False
+rec,dsrl-xvla-b1.5-rec-s5,1,1,sc,none,30.489,57.902,-18.235,57.96,0.06,,0,False,False
+rec,dsrl-xvla-b1.5-rec-s5,1,2,sfp,none,1.0,253.908,-16.03,255.647,0.26,wrist force changed 33.4 N (limit 30 N),2,False,False
+rec,dsrl-xvla-b1.5-rec-s5,1,3,sfp,none,30.544,50.581,-59.716,52.46,0.06,wrist force changed 37.0 N (limit 30 N),15,False,False
+rec,dsrl-xvla-b1.5-rec-s5,1,4,sc,none,26.215,80.188,-18.092,80.225,0.08,,18,False,False
+rec,dsrl-xvla-b1.5-rec-s5,1,5,sc,none,37.526,32.619,43.168,67.248,0.07,TCP drifted 400 mm (limit 400 mm),0,False,False
+rec,dsrl-xvla-b1.5-rec-s5,1,6,sfp,none,34.516,40.915,-2.203,59.789,0.06,,4,False,False
+rec,dsrl-xvla-b1.5-rec-s5,1,7,sfp,none,35.941,17.038,-0.276,48.608,0.05,,0,False,False
+rec,dsrl-xvla-b1.5-rec-s5,1,8,sfp,none,36.344,27.95,-79.845,44.048,0.04,,0,False,False
+rec,dsrl-xvla-b1.5-rec-s5,1,9,sfp,none,34.045,53.434,-57.795,54.764,0.05,,0,False,False
+rec,dsrl-xvla-b1.5-rec-s5,1,10,sfp,none,32.098,41.738,-88.741,59.883,0.06,,0,False,False
+rec,dsrl-xvla-b1.5-rec-s5,1,11,sfp,none,36.729,9.732,-0.15,46.676,0.05,,0,False,False
+rec,dsrl-xvla-b1.5-rec-s5,1,12,sc,none,28.856,61.884,-17.944,61.927,0.06,,0,False,False
+rec,dsrl-xvla-b1.5-rec-s5,2,1,sc,none,30.831,56.666,-18.116,56.72,0.06,,0,False,False
+rec,dsrl-xvla-b1.5-rec-s5,2,2,sfp,none,1.0,299.422,-65.908,300.097,0.32,TCP drifted 408 mm (limit 400 mm),6,False,False
+rec,dsrl-xvla-b1.5-rec-s5,2,3,sfp,none,15.844,55.444,-88.914,70.234,0.07,,2,True,False
+rec,dsrl-xvla-b1.5-rec-s5,2,4,sc,none,1.0,222.374,123.18,262.147,0.26,,0,False,False
+rec,dsrl-xvla-b1.5-rec-s5,2,5,sc,none,38.78,29.096,34.038,57.571,0.06,TCP drifted 400 mm (limit 400 mm),0,False,False
+rec,dsrl-xvla-b1.5-rec-s5,2,6,sfp,none,22.367,41.461,-2.328,60.073,0.06,,10,True,False
+rec,dsrl-xvla-b1.5-rec-s5,2,7,sfp,none,36.666,9.483,-0.147,46.627,0.05,,0,False,False
+rec,dsrl-xvla-b1.5-rec-s5,2,8,sfp,none,32.13,18.937,-104.753,61.92,0.06,,0,False,False
+rec,dsrl-xvla-b1.5-rec-s5,2,9,sfp,none,28.57,56.125,-111.086,86.094,0.09,,0,False,False
+rec,dsrl-xvla-b1.5-rec-s5,2,10,sfp,none,36.668,35.201,-74.216,45.239,0.05,,0,False,False
+rec,dsrl-xvla-b1.5-rec-s5,2,11,sfp,none,36.821,11.586,-0.189,47.059,0.05,,0,False,False
+rec,dsrl-xvla-b1.5-rec-s5,2,12,sc,none,28.497,63.644,-17.972,63.687,0.06,,0,False,False
+rec,dsrl-xvla-b1.5-s0,0,1,sc,none,29.209,64.561,-30.889,66.338,0.07,,0,False,False
+rec,dsrl-xvla-b1.5-s0,0,2,sfp,none,1.0,257.315,-26.002,258.075,0.3,wrist force changed 33.1 N (limit 30 N),7,False,False
+rec,dsrl-xvla-b1.5-s0,0,3,sfp,none,26.31,69.347,-90.596,82.557,0.08,,2,False,False
+rec,dsrl-xvla-b1.5-s0,0,4,sc,none,33.297,38.63,-18.159,38.712,0.04,,0,False,False
+rec,dsrl-xvla-b1.5-s0,0,5,sc,none,39.778,21.93,24.811,46.013,0.05,TCP drifted 401 mm (limit 400 mm),0,False,False
+rec,dsrl-xvla-b1.5-s0,0,6,sfp,none,29.858,77.582,-61.111,79.078,0.08,,0,False,False
+rec,dsrl-xvla-b1.5-s0,0,7,sfp,none,35.112,22.469,-0.133,50.895,0.05,,3,False,False
+rec,dsrl-xvla-b1.5-s0,0,8,sfp,none,21.163,63.948,41.966,108.592,0.11,,0,False,False
+rec,dsrl-xvla-b1.5-s0,0,9,sfp,none,24.462,95.431,6.593,108.868,0.11,,0,False,False
+rec,dsrl-xvla-b1.5-s0,0,10,sfp,none,35.409,22.908,-1.964,49.461,0.05,,0,False,False
+rec,dsrl-xvla-b1.5-s0,0,11,sfp,none,29.882,49.446,3.781,70.023,0.07,,0,False,False
+rec,dsrl-xvla-b1.5-s0,0,12,sc,none,31.194,49.961,-20.565,50.203,0.05,,0,False,False
+rec,dsrl-xvla-b1.5-s0,1,1,sc,none,3.47,77.913,-17.37,77.932,0.08,,0,False,True
+rec,dsrl-xvla-b1.5-s0,1,2,sfp,none,1.0,207.402,-57.213,207.716,0.21,wrist force changed 30.6 N (limit 30 N),9,False,False
+rec,dsrl-xvla-b1.5-s0,1,3,sfp,none,26.056,70.848,-91.713,84.424,0.08,,0,False,False
+rec,dsrl-xvla-b1.5-s0,1,4,sc,none,33.904,34.901,-18.157,34.991,0.04,,0,False,False
+rec,dsrl-xvla-b1.5-s0,1,5,sc,none,37.349,38.094,40.26,67.646,0.07,TCP drifted 400 mm (limit 400 mm),0,False,False
+rec,dsrl-xvla-b1.5-s0,1,6,sfp,none,31.899,68.566,-56.207,69.351,0.07,,0,False,False
+rec,dsrl-xvla-b1.5-s0,1,7,sfp,none,35.812,21.608,-2.158,48.698,0.05,,0,False,False
+rec,dsrl-xvla-b1.5-s0,1,8,sfp,none,21.197,66.557,40.044,108.623,0.11,,0,False,False
+rec,dsrl-xvla-b1.5-s0,1,9,sfp,none,22.724,88.367,33.78,118.919,0.12,,0,False,False
+rec,dsrl-xvla-b1.5-s0,1,10,sfp,none,36.414,26.37,-16.683,39.283,0.04,,0,False,False
+rec,dsrl-xvla-b1.5-s0,1,11,sfp,none,27.749,54.244,11.365,78.805,0.08,,0,False,False
+rec,dsrl-xvla-b1.5-s0,1,12,sc,none,32.538,39.963,-20.664,40.277,0.04,,0,False,False
+rec,dsrl-xvla-b1.5-s0,2,1,sc,none,3.281,70.929,-19.573,71.038,0.07,,0,False,True
+rec,dsrl-xvla-b1.5-s0,2,2,sfp,none,1.0,334.688,181.015,404.303,0.4,TCP drifted 401 mm (limit 400 mm),0,False,False
+rec,dsrl-xvla-b1.5-s0,2,3,sfp,none,27.039,66.576,-91.428,80.711,0.08,,0,False,False
+rec,dsrl-xvla-b1.5-s0,2,4,sc,none,33.059,39.762,-18.144,39.841,0.04,,0,False,False
+rec,dsrl-xvla-b1.5-s0,2,5,sc,none,40.312,17.465,21.676,41.2,0.04,TCP drifted 400 mm (limit 400 mm),0,False,False
+rec,dsrl-xvla-b1.5-s0,2,6,sfp,none,30.818,73.198,-60.988,74.757,0.07,,0,False,False
+rec,dsrl-xvla-b1.5-s0,2,7,sfp,none,35.797,21.714,-2.148,48.754,0.05,,0,False,False
+rec,dsrl-xvla-b1.5-s0,2,8,sfp,none,20.767,62.638,44.963,110.279,0.11,,0,False,False
+rec,dsrl-xvla-b1.5-s0,2,9,sfp,none,24.069,94.361,-97.721,107.703,0.11,,0,False,False
+rec,dsrl-xvla-b1.5-s0,2,10,sfp,none,36.386,41.515,-43.787,41.563,0.04,,0,False,False
+rec,dsrl-xvla-b1.5-s0,2,11,sfp,none,26.092,51.579,21.637,84.901,0.09,,0,False,False
+rec,dsrl-xvla-b1.5-s0,2,12,sc,none,30.282,50.284,-30.737,52.502,0.05,,0,False,False
+rec,dsrl-xvla-b1.5-s1,0,1,sc,none,31.8,44.973,-30.855,47.477,0.05,,0,False,False
+rec,dsrl-xvla-b1.5-s1,0,2,sfp,none,1.0,348.694,118.733,385.563,0.39,TCP drifted 400 mm (limit 400 mm),0,False,False
+rec,dsrl-xvla-b1.5-s1,0,3,sfp,none,30.701,52.58,-0.208,69.594,0.07,,24,False,False
+rec,dsrl-xvla-b1.5-s1,0,4,sc,none,1.0,339.624,91.314,356.067,0.36,,0,False,False
+rec,dsrl-xvla-b1.5-s1,0,5,sc,none,33.892,57.817,66.999,100.857,0.1,TCP drifted 400 mm (limit 400 mm),0,False,False
+rec,dsrl-xvla-b1.5-s1,0,6,sfp,none,34.115,41.59,-2.259,60.213,0.06,,0,False,False
+rec,dsrl-xvla-b1.5-s1,0,7,sfp,none,36.865,10.822,-2.229,44.895,0.04,,0,False,False
+rec,dsrl-xvla-b1.5-s1,0,8,sfp,none,28.35,66.513,-2.159,79.552,0.08,,0,False,False
+rec,dsrl-xvla-b1.5-s1,0,9,sfp,none,18.765,100.772,-17.844,104.577,0.11,,3,False,False
+rec,dsrl-xvla-b1.5-s1,0,10,sfp,none,35.618,47.687,-53.514,48.307,0.05,,0,False,False
+rec,dsrl-xvla-b1.5-s1,0,11,sfp,none,31.898,45.845,-2.199,63.268,0.06,,0,False,False
+rec,dsrl-xvla-b1.5-s1,0,12,sc,none,28.756,51.4,-30.527,53.512,0.05,,0,False,False
+rec,dsrl-xvla-b1.5-s1,1,1,sc,none,31.081,53.62,-20.31,53.823,0.05,,0,False,False
+rec,dsrl-xvla-b1.5-s1,1,2,sfp,none,1.0,310.071,-7.98,312.369,0.33,TCP drifted 404 mm (limit 400 mm),3,False,False
+rec,dsrl-xvla-b1.5-s1,1,3,sfp,none,31.291,49.745,-0.281,67.428,0.07,,16,False,False
+rec,dsrl-xvla-b1.5-s1,1,4,sc,none,1.0,334.142,89.102,350.174,0.35,,0,False,False
+rec,dsrl-xvla-b1.5-s1,1,5,sc,none,30.936,70.59,93.482,129.963,0.13,TCP drifted 400 mm (limit 400 mm),0,False,False
+rec,dsrl-xvla-b1.5-s1,1,6,sfp,none,27.283,82.574,-88.651,93.031,0.09,,7,False,False
+rec,dsrl-xvla-b1.5-s1,1,7,sfp,none,36.932,11.588,-2.231,45.084,0.05,,0,False,False
+rec,dsrl-xvla-b1.5-s1,1,8,sfp,none,18.964,53.587,-0.238,70.338,0.07,,18,True,False
+rec,dsrl-xvla-b1.5-s1,1,9,sfp,none,21.644,84.494,45.351,124.289,0.12,,0,False,False
+rec,dsrl-xvla-b1.5-s1,1,10,sfp,none,21.863,63.098,21.635,92.352,0.09,,0,False,False
+rec,dsrl-xvla-b1.5-s1,1,11,sfp,none,35.127,25.959,-0.084,52.572,0.05,,5,False,False
+rec,dsrl-xvla-b1.5-s1,1,12,sc,none,21.732,68.772,-17.666,68.802,0.07,,0,False,False
+rec,dsrl-xvla-b1.5-s1,2,1,sc,none,31.444,51.274,-21.287,51.584,0.05,,0,False,False
+rec,dsrl-xvla-b1.5-s1,2,2,sfp,none,1.0,224.167,-39.884,224.245,0.22,wrist force changed 30.6 N (limit 30 N),10,False,False
+rec,dsrl-xvla-b1.5-s1,2,3,sfp,none,17.054,97.427,19.312,117.182,0.12,,0,False,False
+rec,dsrl-xvla-b1.5-s1,2,4,sc,none,1.0,350.093,74.854,361.599,0.36,,0,False,False
+rec,dsrl-xvla-b1.5-s1,2,5,sc,none,33.78,58.608,69.587,103.433,0.1,TCP drifted 400 mm (limit 400 mm),0,False,False
+rec,dsrl-xvla-b1.5-s1,2,6,sfp,none,34.157,41.616,-2.254,60.234,0.06,,1,False,False
+rec,dsrl-xvla-b1.5-s1,2,7,sfp,none,13.13,49.061,-167.063,130.811,0.13,,0,False,False
+rec,dsrl-xvla-b1.5-s1,2,8,sfp,none,21.366,41.903,-2.483,60.269,0.06,,6,True,False
+rec,dsrl-xvla-b1.5-s1,2,9,sfp,none,25.566,84.539,9.137,100.821,0.1,,0,False,False
+rec,dsrl-xvla-b1.5-s1,2,10,sfp,none,31.964,52.766,-18.799,59.273,0.06,,0,False,False
+rec,dsrl-xvla-b1.5-s1,2,11,sfp,none,31.851,54.077,-12.037,63.751,0.06,,0,False,False
+rec,dsrl-xvla-b1.5-s1,2,12,sc,none,23.014,62.523,-19.824,62.662,0.06,,0,False,False
+rec,dsrl-xvla-b1.5-s2,0,1,sc,none,19.674,126.193,-18.005,126.215,0.13,,0,False,False
+rec,dsrl-xvla-b1.5-s2,0,2,sfp,none,35.668,19.972,-58.498,23.667,0.02,,0,False,False
+rec,dsrl-xvla-b1.5-s2,0,3,sfp,wrong,-11.0,87.003,-46.759,87.009,,,0,False,False
+rec,dsrl-xvla-b1.5-s2,0,4,sc,none,29.441,60.722,-18.081,60.771,0.06,,0,False,False
+rec,dsrl-xvla-b1.5-s2,0,5,sc,none,22.474,130.966,142.616,205.42,0.21,TCP drifted 402 mm (limit 400 mm),0,False,False
+rec,dsrl-xvla-b1.5-s2,0,6,sfp,none,36.226,26.141,-2.234,50.807,0.05,,0,False,False
+rec,dsrl-xvla-b1.5-s2,0,7,sfp,none,1.0,113.745,-179.971,175.897,0.18,,0,False,False
+rec,dsrl-xvla-b1.5-s2,0,8,sfp,none,15.926,97.454,-126.33,126.422,0.13,,0,False,False
+rec,dsrl-xvla-b1.5-s2,0,9,sfp,none,32.014,48.073,12.014,75.189,0.08,,0,False,False
+rec,dsrl-xvla-b1.5-s2,0,10,sfp,none,1.0,180.629,89.14,225.468,0.23,,0,False,False
+rec,dsrl-xvla-b1.5-s2,0,11,sfp,none,1.0,180.335,25.724,194.001,0.19,,0,False,False
+rec,dsrl-xvla-b1.5-s2,0,12,sc,none,5.823,116.951,-23.081,117.187,0.12,,0,True,False
+rec,dsrl-xvla-b1.5-s2,1,1,sc,none,18.258,132.718,-30.681,133.567,0.13,,0,False,False
+rec,dsrl-xvla-b1.5-s2,1,2,sfp,none,36.639,34.834,-37.999,35.697,0.03,,0,False,False
+rec,dsrl-xvla-b1.5-s2,1,3,sfp,none,21.557,92.238,-0.142,102.92,0.1,,0,False,False
+rec,dsrl-xvla-b1.5-s2,1,4,sc,none,29.453,60.726,-18.118,60.777,0.06,,0,False,False
+rec,dsrl-xvla-b1.5-s2,1,5,sc,none,22.956,128.348,143.653,204.567,0.2,TCP drifted 401 mm (limit 400 mm),0,False,False
+rec,dsrl-xvla-b1.5-s2,1,6,sfp,none,36.325,26.035,-2.217,50.767,0.05,,0,False,False
+rec,dsrl-xvla-b1.5-s2,1,7,sfp,none,1.0,105.036,-167.158,160.5,0.16,,0,False,False
+rec,dsrl-xvla-b1.5-s2,1,8,sfp,none,1.0,162.979,13.265,173.352,0.17,,0,False,False
+rec,dsrl-xvla-b1.5-s2,1,9,sfp,none,32.224,45.815,11.936,73.705,0.07,,0,False,False
+rec,dsrl-xvla-b1.5-s2,1,10,sfp,none,1.0,215.266,100.498,260.274,0.26,,0,False,False
+rec,dsrl-xvla-b1.5-s2,1,11,sfp,none,1.0,180.152,24.382,193.34,0.19,,0,False,False
+rec,dsrl-xvla-b1.5-s2,1,12,sc,none,16.093,118.572,-17.935,118.595,0.12,,0,False,False
+rec,dsrl-xvla-b1.5-s2,2,1,sc,none,20.024,125.001,-17.993,125.023,0.13,,0,False,False
+rec,dsrl-xvla-b1.5-s2,2,2,sfp,none,36.414,15.949,-61.089,22.093,0.02,,0,False,False
+rec,dsrl-xvla-b1.5-s2,2,3,sfp,none,26.416,74.2,-2.132,86.096,0.09,,0,False,False
+rec,dsrl-xvla-b1.5-s2,2,4,sc,none,29.659,59.415,-18.034,59.463,0.06,,0,False,False
+rec,dsrl-xvla-b1.5-s2,2,5,sc,none,22.336,135.576,139.853,206.298,0.21,TCP drifted 403 mm (limit 400 mm),0,False,False
+rec,dsrl-xvla-b1.5-s2,2,6,sfp,none,33.729,28.728,11.991,64.537,0.06,,0,False,False
+rec,dsrl-xvla-b1.5-s2,2,7,sfp,none,1.0,95.559,-129.65,127.131,0.13,,0,False,False
+rec,dsrl-xvla-b1.5-s2,2,8,sfp,none,31.565,62.867,-47.395,62.887,0.06,,1,False,False
+rec,dsrl-xvla-b1.5-s2,2,9,sfp,none,32.921,40.218,11.831,70.277,0.07,,0,False,False
+rec,dsrl-xvla-b1.5-s2,2,10,sfp,none,1.0,112.055,94.891,179.862,0.18,,0,False,False
+rec,dsrl-xvla-b1.5-s2,2,11,sfp,none,1.0,167.327,15.32,178.14,0.18,,0,False,False
+rec,dsrl-xvla-b1.5-s2,2,12,sc,none,16.004,123.151,-17.955,123.173,0.12,,0,False,False
+rec,dsrl-xvla-b1.5-s3,0,1,sc,none,27.358,78.824,-2.064,79.984,0.08,,0,False,False
+rec,dsrl-xvla-b1.5-s3,0,2,sfp,none,-11.0,149.093,-178.459,199.568,0.2,wrist force changed 56.5 N (limit 30 N),2,True,False
+rec,dsrl-xvla-b1.5-s3,0,3,sfp,none,35.156,46.266,-80.899,58.074,0.06,wrist force changed 31.6 N (limit 30 N),7,False,False
+rec,dsrl-xvla-b1.5-s3,0,4,sc,none,33.994,30.971,-30.93,34.54,0.03,,0,False,False
+rec,dsrl-xvla-b1.5-s3,0,5,sc,none,40.466,35.701,8.609,43.158,0.04,TCP drifted 400 mm (limit 400 mm),0,False,False
+rec,dsrl-xvla-b1.5-s3,0,6,sfp,wrong,-11.0,23.061,-46.68,23.078,,,0,False,False
+rec,dsrl-xvla-b1.5-s3,0,7,sfp,none,36.106,17.029,-0.005,48.858,0.05,,0,False,False
+rec,dsrl-xvla-b1.5-s3,0,8,sfp,wrong,-11.0,22.93,-46.637,22.945,,,0,False,False
+rec,dsrl-xvla-b1.5-s3,0,9,sfp,none,21.949,50.155,-59.051,51.876,0.05,wrist force changed 30.2 N (limit 30 N),27,True,False
+rec,dsrl-xvla-b1.5-s3,0,10,sfp,none,1.0,419.896,-57.364,420.056,0.42,TCP drifted 404 mm (limit 400 mm),0,False,False
+rec,dsrl-xvla-b1.5-s3,0,11,sfp,none,45.442,12.482,-2.296,45.259,0.05,wrist force changed 53.4 N (limit 30 N),1,False,False
+rec,dsrl-xvla-b1.5-s3,0,12,sc,none,1.0,8.46,205.493,221.295,0.22,wrist force changed 31.0 N (limit 30 N),1,False,False
+rec,dsrl-xvla-b1.5-s3,1,1,sc,none,27.233,79.621,-2.055,80.772,0.08,,0,False,False
+rec,dsrl-xvla-b1.5-s3,1,2,sfp,none,-11.0,193.691,-175.83,233.29,0.25,TCP drifted 401 mm (limit 400 mm),3,True,False
+rec,dsrl-xvla-b1.5-s3,1,3,sfp,none,36.538,20.262,-2.074,48.192,0.05,,24,False,False
+rec,dsrl-xvla-b1.5-s3,1,4,sc,none,35.279,22.267,-30.917,27.004,0.03,,0,False,False
+rec,dsrl-xvla-b1.5-s3,1,5,sc,none,40.028,40.223,10.633,48.043,0.05,TCP drifted 400 mm (limit 400 mm),0,False,False
+rec,dsrl-xvla-b1.5-s3,1,6,sfp,wrong,-11.0,23.056,-46.682,23.072,,,0,False,False
+rec,dsrl-xvla-b1.5-s3,1,7,sfp,none,36.058,18.191,-0.038,49.245,0.05,,0,False,False
+rec,dsrl-xvla-b1.5-s3,1,8,sfp,wrong,-11.0,22.901,-46.657,22.917,,,0,False,False
+rec,dsrl-xvla-b1.5-s3,1,9,sfp,none,33.532,43.247,-60.144,45.563,0.05,,20,False,False
+rec,dsrl-xvla-b1.5-s3,1,10,sfp,none,19.709,90.984,-2.149,100.913,0.1,,31,False,False
+rec,dsrl-xvla-b1.5-s3,1,11,sfp,none,37.066,13.474,-2.269,45.569,0.05,,0,False,False
+rec,dsrl-xvla-b1.5-s3,1,12,sc,none,-11.0,96.591,182.857,220.751,0.23,wrist force changed 30.8 N (limit 30 N),1,True,False
+rec,dsrl-xvla-b1.5-s3,2,1,sc,none,27.623,76.801,-2.146,77.977,0.08,,0,False,False
+rec,dsrl-xvla-b1.5-s3,2,2,sfp,none,24.464,85.442,-107.371,105.315,0.11,wrist force changed 31.7 N (limit 30 N),2,False,False
+rec,dsrl-xvla-b1.5-s3,2,3,sfp,none,36.751,18.616,-2.097,47.502,0.05,,26,False,False
+rec,dsrl-xvla-b1.5-s3,2,4,sc,none,34.685,26.051,-30.909,30.196,0.03,,0,False,False
+rec,dsrl-xvla-b1.5-s3,2,5,sc,none,40.679,30.044,13.209,41.652,0.04,TCP drifted 400 mm (limit 400 mm),0,False,False
+rec,dsrl-xvla-b1.5-s3,2,6,sfp,wrong,-11.0,23.109,-46.66,23.125,,,0,False,False
+rec,dsrl-xvla-b1.5-s3,2,7,sfp,none,35.984,17.783,0.019,49.149,0.05,,0,False,False
+rec,dsrl-xvla-b1.5-s3,2,8,sfp,wrong,-11.0,22.906,-46.621,22.92,,,0,False,False
+rec,dsrl-xvla-b1.5-s3,2,9,sfp,none,29.229,35.544,-107.485,71.193,0.07,,19,False,False
+rec,dsrl-xvla-b1.5-s3,2,10,sfp,none,18.481,95.253,-2.227,104.746,0.1,,29,False,False
+rec,dsrl-xvla-b1.5-s3,2,11,sfp,none,37.046,11.741,-2.249,45.106,0.05,,0,False,False
+rec,dsrl-xvla-b1.5-s3,2,12,sc,none,31.702,45.379,-18.128,45.447,0.05,,0,False,False
+rec,dsrl-xvla-b1.5-s4,0,1,sc,none,25.564,90.519,-20.454,90.647,0.09,,0,False,False
+rec,dsrl-xvla-b1.5-s4,0,2,sfp,none,44.831,25.715,-3.128,49.821,0.05,wrist force changed 89.1 N (limit 30 N),1,False,False
+rec,dsrl-xvla-b1.5-s4,0,3,sfp,none,19.106,67.755,-41.064,67.92,0.07,,0,True,False
+rec,dsrl-xvla-b1.5-s4,0,4,sc,none,26.707,78.612,-17.806,78.641,0.08,,0,False,False
+rec,dsrl-xvla-b1.5-s4,0,5,sc,none,35.001,70.884,61.732,104.933,0.11,TCP drifted 400 mm (limit 400 mm),0,False,False
+rec,dsrl-xvla-b1.5-s4,0,6,sfp,none,36.111,27.964,-2.261,51.746,0.05,,0,False,False
+rec,dsrl-xvla-b1.5-s4,0,7,sfp,none,26.048,52.541,-99.827,75.362,0.08,,0,False,False
+rec,dsrl-xvla-b1.5-s4,0,8,sfp,none,35.821,27.969,-2.235,51.77,0.05,,0,False,False
+rec,dsrl-xvla-b1.5-s4,0,9,sfp,none,1.0,243.436,-178.087,277.058,0.28,TCP drifted 400 mm (limit 400 mm),0,False,False
+rec,dsrl-xvla-b1.5-s4,0,10,sfp,none,24.884,75.132,-80.663,82.826,0.08,,0,False,False
+rec,dsrl-xvla-b1.5-s4,0,11,sfp,none,26.583,61.416,-101.413,82.854,0.08,,0,False,False
+rec,dsrl-xvla-b1.5-s4,0,12,sc,none,15.223,70.387,-1.731,71.748,0.07,wrist force changed 36.1 N (limit 30 N),2,True,False
+rec,dsrl-xvla-b1.5-s4,1,1,sc,none,25.477,91.218,-20.468,91.346,0.09,,0,False,False
+rec,dsrl-xvla-b1.5-s4,1,2,sfp,none,30.055,26.89,-107.641,67.434,0.07,,0,False,False
+rec,dsrl-xvla-b1.5-s4,1,3,sfp,none,22.599,86.594,0.429,98.162,0.1,,0,False,False
+rec,dsrl-xvla-b1.5-s4,1,4,sc,none,-11.0,90.109,219.81,252.104,0.26,wrist force changed 31.2 N (limit 30 N),1,True,False
+rec,dsrl-xvla-b1.5-s4,1,5,sc,none,33.362,74.258,79.101,120.375,0.12,TCP drifted 401 mm (limit 400 mm),0,False,False
+rec,dsrl-xvla-b1.5-s4,1,6,sfp,none,36.08,27.259,-2.205,51.416,0.05,,1,False,False
+rec,dsrl-xvla-b1.5-s4,1,7,sfp,none,25.552,53.448,-100.919,76.777,0.08,,0,False,False
+rec,dsrl-xvla-b1.5-s4,1,8,sfp,none,35.944,26.615,-2.233,51.054,0.05,,0,False,False
+rec,dsrl-xvla-b1.5-s4,1,9,sfp,none,34.001,30.16,11.37,64.638,0.06,,0,False,False
+rec,dsrl-xvla-b1.5-s4,1,10,sfp,none,24.132,78.427,-79.346,85.3,0.09,,0,False,False
+rec,dsrl-xvla-b1.5-s4,1,11,sfp,none,26.157,61.589,-100.592,82.434,0.08,,0,False,False
+rec,dsrl-xvla-b1.5-s4,1,12,sc,none,20.193,101.529,-17.919,101.554,0.1,,0,False,False
+rec,dsrl-xvla-b1.5-s4,2,1,sc,none,26.071,87.311,-20.435,87.443,0.09,,0,False,False
+rec,dsrl-xvla-b1.5-s4,2,2,sfp,none,3.074,35.807,-166.794,126.181,0.13,,9,True,False
+rec,dsrl-xvla-b1.5-s4,2,3,sfp,none,23.815,84.007,0.363,95.855,0.1,,0,False,False
+rec,dsrl-xvla-b1.5-s4,2,4,sc,none,8.979,65.851,107.009,139.209,0.16,wrist force changed 30.8 N (limit 30 N),2,True,False
+rec,dsrl-xvla-b1.5-s4,2,5,sc,none,-11.0,283.8,108.948,309.943,0.31,wrist force changed 30.0 N (limit 30 N),1,True,False
+rec,dsrl-xvla-b1.5-s4,2,6,sfp,none,36.086,27.781,-2.26,51.648,0.05,,0,False,False
+rec,dsrl-xvla-b1.5-s4,2,7,sfp,none,24.618,56.168,-101.385,79.022,0.08,,0,False,False
+rec,dsrl-xvla-b1.5-s4,2,8,sfp,none,35.849,27.577,-2.222,51.571,0.05,,0,False,False
+rec,dsrl-xvla-b1.5-s4,2,9,sfp,none,30.724,50.954,-100.368,74.659,0.07,,0,False,False
+rec,dsrl-xvla-b1.5-s4,2,10,sfp,none,23.601,79.803,-79.986,86.817,0.09,,0,False,False
+rec,dsrl-xvla-b1.5-s4,2,11,sfp,none,25.286,66.928,-101.107,86.823,0.09,,0,False,False
+rec,dsrl-xvla-b1.5-s4,2,12,sc,none,21.524,88.229,-17.808,88.256,0.09,,0,False,False
+rec,dsrl-xvla-b1.5-s5,0,1,sc,none,28.31,72.127,-18.199,72.173,0.07,,0,False,False
+rec,dsrl-xvla-b1.5-s5,0,2,sfp,none,1.0,150.66,140.61,239.682,0.24,,0,False,False
+rec,dsrl-xvla-b1.5-s5,0,3,sfp,none,24.157,74.164,-90.354,86.518,0.09,,3,False,False
+rec,dsrl-xvla-b1.5-s5,0,4,sc,none,19.014,90.205,73.25,126.642,0.12,,0,False,False
+rec,dsrl-xvla-b1.5-s5,0,5,sc,none,33.499,64.135,72.775,109.227,0.11,TCP drifted 401 mm (limit 400 mm),0,False,False
+rec,dsrl-xvla-b1.5-s5,0,6,sfp,none,36.794,20.901,-61.838,26.345,0.03,,10,False,False
+rec,dsrl-xvla-b1.5-s5,0,7,sfp,none,30.752,39.143,2.947,62.518,0.06,,0,False,False
+rec,dsrl-xvla-b1.5-s5,0,8,sfp,none,32.726,50.677,-77.611,59.834,0.06,,0,False,False
+rec,dsrl-xvla-b1.5-s5,0,9,sfp,none,33.229,47.129,-0.339,65.482,0.07,,0,False,False
+rec,dsrl-xvla-b1.5-s5,0,10,sfp,none,25.853,64.193,-93.198,79.795,0.08,,0,False,False
+rec,dsrl-xvla-b1.5-s5,0,11,sfp,none,49.874,5.111,-0.047,46.037,,,0,False,False
+rec,dsrl-xvla-b1.5-s5,0,12,sc,none,-11.0,71.889,154.058,184.297,0.3,wrist force changed 33.7 N (limit 30 N),1,True,False
+rec,dsrl-xvla-b1.5-s5,1,1,sc,none,28.338,71.945,-20.506,72.109,0.07,,0,False,False
+rec,dsrl-xvla-b1.5-s5,1,2,sfp,none,1.0,155.341,101.693,214.208,0.21,,0,False,False
+rec,dsrl-xvla-b1.5-s5,1,3,sfp,none,30.137,55.811,-0.188,72.079,0.07,,21,False,False
+rec,dsrl-xvla-b1.5-s5,1,4,sc,none,18.455,92.684,71.751,127.387,0.13,,0,False,False
+rec,dsrl-xvla-b1.5-s5,1,5,sc,none,32.667,67.423,81.668,118.384,0.12,TCP drifted 400 mm (limit 400 mm),0,False,False
+rec,dsrl-xvla-b1.5-s5,1,6,sfp,none,1.0,213.917,-179.869,252.458,0.25,,21,False,False
+rec,dsrl-xvla-b1.5-s5,1,7,sfp,none,31.026,52.94,-14.269,61.619,0.06,,0,False,False
+rec,dsrl-xvla-b1.5-s5,1,8,sfp,none,25.706,46.083,-121.149,88.324,0.09,,0,False,False
+rec,dsrl-xvla-b1.5-s5,1,9,sfp,none,24.546,90.842,-95.081,103.349,0.1,,6,False,False
+rec,dsrl-xvla-b1.5-s5,1,10,sfp,none,25.779,64.032,-93.413,79.794,0.08,,0,False,False
+rec,dsrl-xvla-b1.5-s5,1,11,sfp,none,49.832,4.61,-0.011,46.02,,,0,False,False
+rec,dsrl-xvla-b1.5-s5,1,12,sc,none,21.351,96.059,-17.967,96.087,0.1,,0,False,False
+rec,dsrl-xvla-b1.5-s5,2,1,sc,none,28.036,72.24,-30.891,73.832,0.07,,0,False,False
+rec,dsrl-xvla-b1.5-s5,2,2,sfp,none,1.0,164.099,110.156,226.386,0.23,,0,False,False
+rec,dsrl-xvla-b1.5-s5,2,3,sfp,none,31.939,46.903,-2.234,64.015,0.06,,17,False,False
+rec,dsrl-xvla-b1.5-s5,2,4,sc,none,18.793,78.212,83.237,126.07,0.13,,0,False,False
+rec,dsrl-xvla-b1.5-s5,2,5,sc,none,33.025,66.318,77.123,114.031,0.11,TCP drifted 400 mm (limit 400 mm),0,False,False
+rec,dsrl-xvla-b1.5-s5,2,6,sfp,none,43.3,14.813,-60.121,20.604,0.02,wrist force changed 31.7 N (limit 30 N),1,False,False
+rec,dsrl-xvla-b1.5-s5,2,7,sfp,none,33.622,49.613,-24.562,53.968,0.05,,0,False,False
+rec,dsrl-xvla-b1.5-s5,2,8,sfp,none,36.481,35.893,-47.715,35.944,0.04,,0,False,False
+rec,dsrl-xvla-b1.5-s5,2,9,sfp,none,24.684,94.67,-68.194,97.283,0.1,wrist force changed 31.2 N (limit 30 N),7,False,False
+rec,dsrl-xvla-b1.5-s5,2,10,sfp,none,25.887,63.905,-93.202,79.566,0.08,,0,False,False
+rec,dsrl-xvla-b1.5-s5,2,11,sfp,none,49.795,5.11,-0.036,46.048,,,0,False,False
+rec,dsrl-xvla-b1.5-s5,2,12,sc,none,10.022,79.707,-16.027,79.708,0.08,wrist force changed 30.2 N (limit 30 N),3,True,False
+rec,xvla-aic-v4,0,1,sc,none,27.409,78.264,-2.127,79.422,0.08,,0,False,False
+rec,xvla-aic-v4,0,2,sfp,none,31.847,47.474,-89.573,64.575,0.06,,0,False,False
+rec,xvla-aic-v4,0,3,sfp,none,36.936,14.373,-2.233,45.877,0.05,,12,False,False
+rec,xvla-aic-v4,0,4,sc,none,29.972,57.851,-18.025,57.9,0.06,,12,False,False
+rec,xvla-aic-v4,0,5,sc,none,1.0,228.39,44.991,236.301,0.24,,0,False,False
+rec,xvla-aic-v4,0,6,sfp,none,36.415,23.851,-2.258,49.646,0.05,,0,False,False
+rec,xvla-aic-v4,0,7,sfp,none,36.031,16.22,-0.028,48.561,0.05,,0,False,False
+rec,xvla-aic-v4,0,8,sfp,none,37.039,2.314,0.059,45.918,0.05,,0,False,False
+rec,xvla-aic-v4,0,9,sfp,none,36.429,43.901,-2.203,61.871,0.05,wrist force changed 30.1 N (limit 30 N),12,False,False
+rec,xvla-aic-v4,0,10,sfp,none,19.937,88.094,0.045,99.309,0.1,,0,False,False
+rec,xvla-aic-v4,0,11,sfp,none,36.102,18.661,-0.009,49.447,0.05,,0,False,False
+rec,xvla-aic-v4,0,12,sc,none,31.933,41.798,-17.625,41.845,0.04,,0,False,False
+rec,xvla-aic-v4,1,1,sc,none,28.235,72.473,-2.126,73.723,0.07,,0,False,False
+rec,xvla-aic-v4,1,2,sfp,none,1.0,403.068,62.553,417.377,0.42,,2,False,False
+rec,xvla-aic-v4,1,3,sfp,none,36.716,60.917,-52.367,61.27,0.06,wrist force changed 30.4 N (limit 30 N),1,False,False
+rec,xvla-aic-v4,1,4,sc,none,-11.0,67.311,223.158,248.103,0.26,wrist force changed 34.4 N (limit 30 N),2,True,False
+rec,xvla-aic-v4,1,5,sc,none,35.972,53.773,49.125,84.179,0.08,TCP drifted 400 mm (limit 400 mm),0,False,False
+rec,xvla-aic-v4,1,6,sfp,none,36.617,22.425,-2.249,48.985,0.05,,0,False,False
+rec,xvla-aic-v4,1,7,sfp,none,35.94,18.519,-0.108,49.302,0.05,,0,False,False
+rec,xvla-aic-v4,1,8,sfp,none,36.981,5.376,0.02,46.134,0.05,,0,False,False
+rec,xvla-aic-v4,1,9,sfp,none,34.706,36.445,-62.875,40.247,0.04,,2,False,False
+rec,xvla-aic-v4,1,10,sfp,none,21.096,84.557,-0.037,96.147,0.1,,0,False,False
+rec,xvla-aic-v4,1,11,sfp,correct,90.315,0.434,-46.723,1.02,,,0,False,False
+rec,xvla-aic-v4,1,12,sc,none,-11.0,147.053,188.457,251.555,0.34,wrist force changed 31.2 N (limit 30 N),1,True,False
+rec,xvla-aic-v4,2,1,sc,none,27.463,77.647,-2.098,78.819,0.08,,0,False,False
+rec,xvla-aic-v4,2,2,sfp,none,44.743,35.727,-49.83,35.953,0.04,wrist force changed 30.4 N (limit 30 N),1,False,False
+rec,xvla-aic-v4,2,3,sfp,none,35.747,42.329,-70.067,48.792,0.05,,0,False,False
+rec,xvla-aic-v4,2,4,sc,none,33.649,36.203,-20.236,36.494,0.04,,0,False,False
+rec,xvla-aic-v4,2,5,sc,none,36.316,52.464,46.376,81.231,0.08,TCP drifted 400 mm (limit 400 mm),0,False,False
+rec,xvla-aic-v4,2,6,sfp,none,36.591,16.743,0.044,48.806,0.05,,0,False,False
+rec,xvla-aic-v4,2,7,sfp,none,36.269,21.032,-2.261,48.353,0.05,,0,False,False
+rec,xvla-aic-v4,2,8,sfp,none,37.113,10.632,-2.237,44.842,0.04,,0,False,False
+rec,xvla-aic-v4,2,9,sfp,none,38.74,47.695,-7.218,61.346,0.06,wrist force changed 30.8 N (limit 30 N),1,False,False
+rec,xvla-aic-v4,2,10,sfp,none,24.27,73.856,-2.259,85.735,0.09,,0,False,False
+rec,xvla-aic-v4,2,11,sfp,none,36.506,17.099,-2.236,46.799,0.05,,0,False,False
+rec,xvla-aic-v4,2,12,sc,none,27.629,66.542,-19.287,66.642,0.07,,0,False,False
+ent,dsrl-xvla-b1.5-rec-ent-s0,0,1,sc,none,28.17,73.529,-1.675,74.844,0.07,,0,False,False
+ent,dsrl-xvla-b1.5-rec-ent-s0,0,2,sfp,none,22.232,39.02,-88.586,57.907,0.06,wrist force changed 30.6 N (limit 30 N),1,True,False
+ent,dsrl-xvla-b1.5-rec-ent-s0,0,3,sfp,none,36.783,13.765,0.059,47.881,0.05,,0,False,False
+ent,dsrl-xvla-b1.5-rec-ent-s0,0,4,sc,none,-11.0,142.432,132.077,205.201,0.24,wrist force changed 31.1 N (limit 30 N),3,True,False
+ent,dsrl-xvla-b1.5-rec-ent-s0,0,5,sc,none,39.967,41.186,17.878,53.101,0.05,TCP drifted 401 mm (limit 400 mm),0,False,False
+ent,dsrl-xvla-b1.5-rec-ent-s0,0,6,sfp,none,37.196,13.812,-2.203,45.733,0.05,,16,False,False
+ent,dsrl-xvla-b1.5-rec-ent-s0,0,7,sfp,none,32.489,37.821,-0.486,59.023,0.06,,0,False,False
+ent,dsrl-xvla-b1.5-rec-ent-s0,0,8,sfp,correct,94.834,0.775,-46.655,1.154,,,0,False,False
+ent,dsrl-xvla-b1.5-rec-ent-s0,0,9,sfp,correct,93.532,0.272,-46.747,0.985,,,0,False,False
+ent,dsrl-xvla-b1.5-rec-ent-s0,0,10,sfp,none,18.529,94.583,-2.265,104.121,0.1,,0,False,False
+ent,dsrl-xvla-b1.5-rec-ent-s0,0,11,sfp,none,35.348,28.693,-2.178,52.213,0.05,,0,False,False
+ent,dsrl-xvla-b1.5-rec-ent-s0,0,12,sc,none,30.394,38.228,-17.869,38.293,0.04,,0,False,False
+ent,dsrl-xvla-b1.5-rec-ent-s0,1,1,sc,none,28.372,72.296,-2.018,73.568,0.07,,0,False,False
+ent,dsrl-xvla-b1.5-rec-ent-s0,1,2,sfp,none,27.908,64.336,-84.964,75.318,0.08,,8,False,False
+ent,dsrl-xvla-b1.5-rec-ent-s0,1,3,sfp,none,35.2,20.452,-92.507,50.989,0.05,,0,False,False
+ent,dsrl-xvla-b1.5-rec-ent-s0,1,4,sc,none,34.476,32.294,-18.088,32.386,0.03,,4,False,False
+ent,dsrl-xvla-b1.5-rec-ent-s0,1,5,sc,none,38.65,43.97,35.254,67.257,0.07,TCP drifted 400 mm (limit 400 mm),0,False,False
+ent,dsrl-xvla-b1.5-rec-ent-s0,1,6,sfp,none,36.506,23.355,-2.154,49.502,0.05,,0,False,False
+ent,dsrl-xvla-b1.5-rec-ent-s0,1,7,sfp,none,35.233,23.756,-0.005,51.59,0.05,,0,False,False
+ent,dsrl-xvla-b1.5-rec-ent-s0,1,8,sfp,correct,95.621,0.771,-46.635,1.137,,,0,False,False
+ent,dsrl-xvla-b1.5-rec-ent-s0,1,9,sfp,none,37.117,13.77,-2.235,45.689,0.05,,0,False,False
+ent,dsrl-xvla-b1.5-rec-ent-s0,1,10,sfp,wrong,-11.0,84.98,-46.751,84.985,,,0,False,False
+ent,dsrl-xvla-b1.5-rec-ent-s0,1,11,sfp,none,42.807,23.104,-3.284,48.388,0.05,wrist force changed 33.1 N (limit 30 N),1,False,False
+ent,dsrl-xvla-b1.5-rec-ent-s0,1,12,sc,none,15.275,35.273,-17.635,35.329,0.04,,2,True,False
+ent,dsrl-xvla-b1.5-rec-ent-s0,2,1,sc,none,27.91,75.371,-2.018,76.592,0.08,,0,False,False
+ent,dsrl-xvla-b1.5-rec-ent-s0,2,2,sfp,none,33.04,40.595,-88.815,59.146,0.06,,0,False,False
+ent,dsrl-xvla-b1.5-rec-ent-s0,2,3,sfp,none,36.604,14.587,0.091,48.153,0.05,,0,False,False
+ent,dsrl-xvla-b1.5-rec-ent-s0,2,4,sc,none,1.0,69.825,219.187,244.988,0.27,wrist force changed 41.2 N (limit 30 N),1,False,False
+ent,dsrl-xvla-b1.5-rec-ent-s0,2,5,sc,none,-11.0,116.421,216.18,259.412,0.24,wrist force changed 36.5 N (limit 30 N),1,True,False
+ent,dsrl-xvla-b1.5-rec-ent-s0,2,6,sfp,none,36.821,20.733,-2.209,48.27,0.05,,1,False,False
+ent,dsrl-xvla-b1.5-rec-ent-s0,2,7,sfp,none,34.865,25.49,0.041,52.451,0.05,,0,False,False
+ent,dsrl-xvla-b1.5-rec-ent-s0,2,8,sfp,correct,95.442,0.814,-46.657,1.182,,,0,False,False
+ent,dsrl-xvla-b1.5-rec-ent-s0,2,9,sfp,none,1.0,223.786,-179.449,260.657,0.26,,0,False,False
+ent,dsrl-xvla-b1.5-rec-ent-s0,2,10,sfp,wrong,-11.0,84.865,-46.746,84.871,,,0,False,False
+ent,dsrl-xvla-b1.5-rec-ent-s0,2,11,sfp,none,35.636,27.554,-2.18,51.594,0.05,,3,False,False
+ent,dsrl-xvla-b1.5-rec-ent-s0,2,12,sc,none,32.285,43.169,-18.15,43.242,0.04,,0,False,False
+ent,dsrl-xvla-b1.5-rec-ent-s1,0,1,sc,none,23.668,102.286,-18.094,102.315,0.1,,0,False,False
+ent,dsrl-xvla-b1.5-rec-ent-s1,0,2,sfp,none,1.0,372.903,-157.418,389.25,0.39,,0,False,False
+ent,dsrl-xvla-b1.5-rec-ent-s1,0,3,sfp,none,-11.0,237.935,-164.538,265.917,0.27,,0,True,False
+ent,dsrl-xvla-b1.5-rec-ent-s1,0,4,sc,none,27.088,73.392,-17.854,73.426,0.07,,0,False,False
+ent,dsrl-xvla-b1.5-rec-ent-s1,0,5,sc,none,26.743,115.107,125.091,181.81,0.18,TCP drifted 400 mm (limit 400 mm),0,False,False
+ent,dsrl-xvla-b1.5-rec-ent-s1,0,6,sfp,none,36.575,24.538,-60.123,28.413,0.03,,0,False,False
+ent,dsrl-xvla-b1.5-rec-ent-s1,0,7,sfp,none,25.646,51.907,-100.491,75.402,0.08,,0,False,False
+ent,dsrl-xvla-b1.5-rec-ent-s1,0,8,sfp,none,32.251,29.139,-100.826,62.266,0.06,,0,False,False
+ent,dsrl-xvla-b1.5-rec-ent-s1,0,9,sfp,none,33.283,44.849,-0.33,63.867,0.06,,0,False,False
+ent,dsrl-xvla-b1.5-rec-ent-s1,0,10,sfp,none,22.483,80.673,-81.778,88.332,0.09,,0,False,False
+ent,dsrl-xvla-b1.5-rec-ent-s1,0,11,sfp,none,31.286,13.209,18.238,65.386,0.07,,0,False,False
+ent,dsrl-xvla-b1.5-rec-ent-s1,0,12,sc,none,1.0,142.454,170.731,234.579,0.3,wrist force changed 31.3 N (limit 30 N),1,False,False
+ent,dsrl-xvla-b1.5-rec-ent-s1,1,1,sc,none,23.45,103.49,-18.121,103.52,0.1,,0,False,False
+ent,dsrl-xvla-b1.5-rec-ent-s1,1,2,sfp,none,30.821,55.303,-0.207,71.674,0.07,,0,False,False
+ent,dsrl-xvla-b1.5-rec-ent-s1,1,3,sfp,none,18.61,104.493,0.614,114.338,0.11,,0,False,False
+ent,dsrl-xvla-b1.5-rec-ent-s1,1,4,sc,none,6.286,120.325,-15.675,120.325,0.12,,1,True,False
+ent,dsrl-xvla-b1.5-rec-ent-s1,1,5,sc,none,26.878,119.771,122.579,182.892,0.18,TCP drifted 400 mm (limit 400 mm),0,False,False
+ent,dsrl-xvla-b1.5-rec-ent-s1,1,6,sfp,none,36.438,19.046,-61.358,24.593,0.02,,0,False,False
+ent,dsrl-xvla-b1.5-rec-ent-s1,1,7,sfp,none,25.871,50.88,-88.987,66.737,0.06,wrist force changed 32.4 N (limit 30 N),1,False,False
+ent,dsrl-xvla-b1.5-rec-ent-s1,1,8,sfp,none,33.069,29.321,6.516,59.973,0.06,,0,False,False
+ent,dsrl-xvla-b1.5-rec-ent-s1,1,9,sfp,none,33.392,43.57,-0.319,62.983,0.06,,0,False,False
+ent,dsrl-xvla-b1.5-rec-ent-s1,1,10,sfp,none,17.234,102.0,-79.701,107.486,0.1,,0,False,False
+ent,dsrl-xvla-b1.5-rec-ent-s1,1,11,sfp,none,31.523,9.934,18.476,65.04,0.07,,0,False,False
+ent,dsrl-xvla-b1.5-rec-ent-s1,1,12,sc,none,27.195,99.688,36.952,112.711,0.11,wrist force changed 39.0 N (limit 30 N),1,False,False
+ent,dsrl-xvla-b1.5-rec-ent-s1,2,1,sc,none,24.126,99.441,-18.041,99.47,0.1,,0,False,False
+ent,dsrl-xvla-b1.5-rec-ent-s1,2,2,sfp,none,35.406,21.902,-55.359,23.898,0.02,,0,False,False
+ent,dsrl-xvla-b1.5-rec-ent-s1,2,3,sfp,none,1.0,202.184,-164.713,234.561,0.25,wrist force changed 40.6 N (limit 30 N),1,False,False
+ent,dsrl-xvla-b1.5-rec-ent-s1,2,4,sc,none,23.565,91.871,-17.131,91.883,0.09,,0,False,False
+ent,dsrl-xvla-b1.5-rec-ent-s1,2,5,sc,none,26.76,121.3,119.445,181.554,0.18,TCP drifted 400 mm (limit 400 mm),0,False,False
+ent,dsrl-xvla-b1.5-rec-ent-s1,2,6,sfp,none,36.529,19.239,-17.84,33.939,0.03,,0,False,False
+ent,dsrl-xvla-b1.5-rec-ent-s1,2,7,sfp,none,30.678,46.362,-2.19,63.65,0.06,,0,False,False
+ent,dsrl-xvla-b1.5-rec-ent-s1,2,8,sfp,none,28.52,41.899,-106.6,73.839,0.08,,0,False,False
+ent,dsrl-xvla-b1.5-rec-ent-s1,2,9,sfp,none,31.277,50.176,-0.176,67.817,0.07,,0,False,False
+ent,dsrl-xvla-b1.5-rec-ent-s1,2,10,sfp,none,16.663,90.715,-74.379,95.11,0.1,,0,False,False
+ent,dsrl-xvla-b1.5-rec-ent-s1,2,11,sfp,none,30.975,13.568,19.941,67.127,0.07,,0,False,False
+ent,dsrl-xvla-b1.5-rec-ent-s1,2,12,sc,none,17.59,99.369,-17.923,99.395,0.1,,0,False,False
+ent,dsrl-xvla-b1.5-rec-ent-s2,0,1,sc,none,27.899,75.725,-2.09,76.928,0.08,,0,False,False
+ent,dsrl-xvla-b1.5-rec-ent-s2,0,2,sfp,none,22.297,84.841,-98.313,99.778,0.1,,0,False,False
+ent,dsrl-xvla-b1.5-rec-ent-s2,0,3,sfp,none,1.0,108.988,49.667,144.887,0.14,,0,False,False
+ent,dsrl-xvla-b1.5-rec-ent-s2,0,4,sc,none,27.541,71.795,-17.915,71.831,0.07,,6,False,False
+ent,dsrl-xvla-b1.5-rec-ent-s2,0,5,sc,none,34.831,68.768,58.543,101.154,0.1,TCP drifted 400 mm (limit 400 mm),0,False,False
+ent,dsrl-xvla-b1.5-rec-ent-s2,0,6,sfp,none,1.0,491.461,-125.914,497.948,0.5,wrist force changed 48.3 N (limit 30 N),1,False,False
+ent,dsrl-xvla-b1.5-rec-ent-s2,0,7,sfp,none,35.616,20.422,-0.094,50.061,0.05,,0,False,False
+ent,dsrl-xvla-b1.5-rec-ent-s2,0,8,sfp,none,36.42,13.245,-0.006,47.67,0.05,,0,False,False
+ent,dsrl-xvla-b1.5-rec-ent-s2,0,9,sfp,none,29.337,54.584,-0.272,71.078,0.07,,13,False,False
+ent,dsrl-xvla-b1.5-rec-ent-s2,0,10,sfp,none,25.4,65.24,-92.955,80.497,0.08,,0,False,False
+ent,dsrl-xvla-b1.5-rec-ent-s2,0,11,sfp,none,36.46,8.315,-0.058,46.491,0.05,,0,False,False
+ent,dsrl-xvla-b1.5-rec-ent-s2,0,12,sc,none,-11.0,12.503,205.306,221.3,0.29,wrist force changed 36.1 N (limit 30 N),1,True,False
+ent,dsrl-xvla-b1.5-rec-ent-s2,1,1,sc,none,27.077,80.496,0.014,82.004,0.08,,0,False,False
+ent,dsrl-xvla-b1.5-rec-ent-s2,1,2,sfp,none,35.654,24.478,-2.072,50.113,0.05,,0,False,False
+ent,dsrl-xvla-b1.5-rec-ent-s2,1,3,sfp,none,14.886,85.995,47.631,126.982,0.13,,0,False,False
+ent,dsrl-xvla-b1.5-rec-ent-s2,1,4,sc,none,29.146,62.015,-17.935,62.057,0.06,,4,False,False
+ent,dsrl-xvla-b1.5-rec-ent-s2,1,5,sc,none,33.79,71.756,65.672,108.446,0.11,TCP drifted 400 mm (limit 400 mm),0,False,False
+ent,dsrl-xvla-b1.5-rec-ent-s2,1,6,sfp,none,36.478,22.285,-2.267,48.905,0.05,,0,False,False
+ent,dsrl-xvla-b1.5-rec-ent-s2,1,7,sfp,none,32.686,38.846,-2.266,58.345,0.06,,1,False,False
+ent,dsrl-xvla-b1.5-rec-ent-s2,1,8,sfp,none,49.954,2.651,-0.005,45.872,,,0,False,False
+ent,dsrl-xvla-b1.5-rec-ent-s2,1,9,sfp,none,28.494,63.029,-2.227,76.624,0.08,,0,False,False
+ent,dsrl-xvla-b1.5-rec-ent-s2,1,10,sfp,none,25.262,65.791,-92.972,80.955,0.08,,0,False,False
+ent,dsrl-xvla-b1.5-rec-ent-s2,1,11,sfp,none,36.627,7.873,-0.043,46.43,0.05,,0,False,False
+ent,dsrl-xvla-b1.5-rec-ent-s2,1,12,sc,none,20.48,78.289,-2.237,79.428,0.08,,0,False,False
+ent,dsrl-xvla-b1.5-rec-ent-s2,2,1,sc,none,27.638,77.143,-2.147,78.315,0.08,,0,False,False
+ent,dsrl-xvla-b1.5-rec-ent-s2,2,2,sfp,none,32.251,15.105,-99.619,55.898,0.06,,6,False,False
+ent,dsrl-xvla-b1.5-rec-ent-s2,2,3,sfp,wrong,-11.0,23.512,-46.724,23.531,,,0,False,False
+ent,dsrl-xvla-b1.5-rec-ent-s2,2,4,sc,none,28.822,63.641,-17.89,63.681,0.06,,0,False,False
+ent,dsrl-xvla-b1.5-rec-ent-s2,2,5,sc,none,34.534,67.595,59.746,101.253,0.1,TCP drifted 400 mm (limit 400 mm),0,False,False
+ent,dsrl-xvla-b1.5-rec-ent-s2,2,6,sfp,none,36.608,12.16,-2.25,45.216,0.05,,0,False,False
+ent,dsrl-xvla-b1.5-rec-ent-s2,2,7,sfp,none,1.0,294.992,-2.576,298.142,0.3,TCP drifted 401 mm (limit 400 mm),0,False,False
+ent,dsrl-xvla-b1.5-rec-ent-s2,2,8,sfp,none,1.0,456.58,-64.335,456.956,0.44,,0,False,False
+ent,dsrl-xvla-b1.5-rec-ent-s2,2,9,sfp,none,30.833,58.437,-0.142,74.159,0.07,,0,False,False
+ent,dsrl-xvla-b1.5-rec-ent-s2,2,10,sfp,none,25.233,66.125,-92.772,81.11,0.08,,0,False,False
+ent,dsrl-xvla-b1.5-rec-ent-s2,2,11,sfp,none,36.603,6.806,-0.03,46.273,0.05,,0,False,False
+ent,dsrl-xvla-b1.5-rec-ent-s2,2,12,sc,none,28.54,63.039,-16.091,63.041,0.06,,0,False,False
+ent,dsrl-xvla-b1.5-rec-s0,0,1,sc,none,-8.055,91.516,-31.045,92.804,0.09,wrist force changed 34.1 N (limit 30 N),3,True,True
+ent,dsrl-xvla-b1.5-rec-s0,0,2,sfp,none,27.91,73.209,-89.32,85.167,0.09,wrist force changed 31.2 N (limit 30 N),2,False,False
+ent,dsrl-xvla-b1.5-rec-s0,0,3,sfp,none,36.421,63.042,-41.685,63.176,0.06,wrist force changed 67.4 N (limit 30 N),1,False,False
+ent,dsrl-xvla-b1.5-rec-s0,0,4,sc,none,36.407,20.206,-16.611,20.229,0.02,,0,False,False
+ent,dsrl-xvla-b1.5-rec-s0,0,5,sc,none,30.888,94.11,74.14,130.066,0.13,TCP drifted 401 mm (limit 400 mm),0,False,False
+ent,dsrl-xvla-b1.5-rec-s0,0,6,sfp,none,33.879,43.182,-0.174,62.82,0.06,,0,False,False
+ent,dsrl-xvla-b1.5-rec-s0,0,7,sfp,none,32.631,38.965,-2.228,58.454,0.06,,0,False,False
+ent,dsrl-xvla-b1.5-rec-s0,0,8,sfp,none,49.929,1.624,-0.083,45.746,,,0,False,False
+ent,dsrl-xvla-b1.5-rec-s0,0,9,sfp,none,28.169,25.839,-109.035,68.311,0.07,,3,False,False
+ent,dsrl-xvla-b1.5-rec-s0,0,10,sfp,wrong,-11.0,79.97,-46.701,79.975,,,0,False,False
+ent,dsrl-xvla-b1.5-rec-s0,0,11,sfp,correct,90.234,0.218,-46.732,0.957,,,0,False,False
+ent,dsrl-xvla-b1.5-rec-s0,0,12,sc,none,1.0,76.707,159.42,191.128,0.25,wrist force changed 54.0 N (limit 30 N),2,False,False
+ent,dsrl-xvla-b1.5-rec-s0,1,1,sc,none,0.95,94.245,-15.86,94.245,0.09,,0,False,True
+ent,dsrl-xvla-b1.5-rec-s0,1,2,sfp,none,37.422,50.36,-81.488,61.723,0.06,wrist force changed 30.4 N (limit 30 N),1,False,False
+ent,dsrl-xvla-b1.5-rec-s0,1,3,sfp,none,36.945,16.75,-1.695,47.179,0.05,,0,False,False
+ent,dsrl-xvla-b1.5-rec-s0,1,4,sc,none,34.796,28.413,-18.116,28.52,0.03,,0,False,False
+ent,dsrl-xvla-b1.5-rec-s0,1,5,sc,none,32.963,87.042,51.185,109.735,0.11,TCP drifted 400 mm (limit 400 mm),0,False,False
+ent,dsrl-xvla-b1.5-rec-s0,1,6,sfp,none,34.646,38.556,-2.159,58.233,0.06,,0,False,False
+ent,dsrl-xvla-b1.5-rec-s0,1,7,sfp,none,32.598,37.201,-0.023,58.987,0.06,,0,False,False
+ent,dsrl-xvla-b1.5-rec-s0,1,8,sfp,correct,86.834,0.603,-46.742,1.118,,,0,False,False
+ent,dsrl-xvla-b1.5-rec-s0,1,9,sfp,none,32.818,31.732,-63.863,36.512,0.04,,0,False,False
+ent,dsrl-xvla-b1.5-rec-s0,1,10,sfp,none,20.163,87.078,0.037,98.405,0.1,,0,False,False
+ent,dsrl-xvla-b1.5-rec-s0,1,11,sfp,correct,91.413,0.329,-46.737,0.993,,,0,False,False
+ent,dsrl-xvla-b1.5-rec-s0,1,12,sc,none,34.709,28.676,-18.149,28.785,0.03,,0,False,False
+ent,dsrl-xvla-b1.5-rec-s0,2,1,sc,none,-10.34,92.551,-31.536,93.906,0.09,wrist force changed 33.3 N (limit 30 N),1,True,True
+ent,dsrl-xvla-b1.5-rec-s0,2,2,sfp,none,27.167,78.484,-103.887,97.642,0.1,wrist force changed 43.6 N (limit 30 N),1,False,False
+ent,dsrl-xvla-b1.5-rec-s0,2,3,sfp,none,8.457,55.769,-63.203,58.421,0.1,wrist force changed 31.2 N (limit 30 N),6,True,False
+ent,dsrl-xvla-b1.5-rec-s0,2,4,sc,none,33.809,34.832,-18.121,34.92,0.03,,0,False,False
+ent,dsrl-xvla-b1.5-rec-s0,2,5,sc,none,32.404,81.299,64.928,114.459,0.11,TCP drifted 400 mm (limit 400 mm),0,False,False
+ent,dsrl-xvla-b1.5-rec-s0,2,6,sfp,none,34.821,38.555,-2.251,58.164,0.06,,0,False,False
+ent,dsrl-xvla-b1.5-rec-s0,2,7,sfp,none,32.285,39.555,-2.195,58.873,0.06,,0,False,False
+ent,dsrl-xvla-b1.5-rec-s0,2,8,sfp,none,23.923,70.653,22.191,98.054,0.1,,0,False,False
+ent,dsrl-xvla-b1.5-rec-s0,2,9,sfp,none,33.966,39.403,-2.131,58.818,0.06,,0,False,False
+ent,dsrl-xvla-b1.5-rec-s0,2,10,sfp,none,21.05,83.795,-0.003,95.493,0.1,,0,False,False
+ent,dsrl-xvla-b1.5-rec-s0,2,11,sfp,correct,92.31,0.381,-46.734,1.009,,,0,False,False
+ent,dsrl-xvla-b1.5-rec-s0,2,12,sc,none,34.711,28.086,-18.114,28.195,0.03,,0,False,False
+ent,dsrl-xvla-b1.5-rec-s1,0,1,sc,none,28.83,68.915,-2.119,70.229,0.07,,0,False,False
+ent,dsrl-xvla-b1.5-rec-s1,0,2,sfp,none,31.209,44.193,-89.094,61.866,0.06,,0,False,False
+ent,dsrl-xvla-b1.5-rec-s1,0,3,sfp,none,34.912,20.074,-92.044,50.413,0.05,,0,False,False
+ent,dsrl-xvla-b1.5-rec-s1,0,4,sc,none,-11.0,107.692,178.708,222.191,0.24,wrist force changed 42.3 N (limit 30 N),1,True,False
+ent,dsrl-xvla-b1.5-rec-s1,0,5,sc,none,37.45,40.374,39.784,68.57,0.07,TCP drifted 401 mm (limit 400 mm),0,False,False
+ent,dsrl-xvla-b1.5-rec-s1,0,6,sfp,none,36.734,17.216,0.015,48.943,0.05,,0,False,False
+ent,dsrl-xvla-b1.5-rec-s1,0,7,sfp,none,36.652,17.935,-2.249,47.1,0.05,,0,False,False
+ent,dsrl-xvla-b1.5-rec-s1,0,8,sfp,none,37.111,12.423,-2.27,45.268,0.05,,0,False,False
+ent,dsrl-xvla-b1.5-rec-s1,0,9,sfp,none,39.095,41.538,-52.581,42.088,0.04,wrist force changed 30.9 N (limit 30 N),2,False,False
+ent,dsrl-xvla-b1.5-rec-s1,0,10,sfp,none,24.539,73.455,-2.253,85.393,0.09,,0,False,False
+ent,dsrl-xvla-b1.5-rec-s1,0,11,sfp,none,36.125,20.178,-0.035,50.016,0.05,,0,False,False
+ent,dsrl-xvla-b1.5-rec-s1,0,12,sc,none,19.795,26.832,-17.977,26.934,0.03,wrist force changed 34.6 N (limit 30 N),2,True,False
+ent,dsrl-xvla-b1.5-rec-s1,1,1,sc,none,28.659,70.253,-2.087,71.549,0.07,,0,False,False
+ent,dsrl-xvla-b1.5-rec-s1,1,2,sfp,none,34.03,44.206,-69.682,50.245,0.07,wrist force changed 34.2 N (limit 30 N),6,False,False
+ent,dsrl-xvla-b1.5-rec-s1,1,3,sfp,wrong,-11.0,23.437,-46.739,23.455,,,0,False,False
+ent,dsrl-xvla-b1.5-rec-s1,1,4,sc,none,31.703,48.715,-18.01,48.773,0.05,,17,False,False
+ent,dsrl-xvla-b1.5-rec-s1,1,5,sc,none,35.116,51.84,56.225,88.611,0.09,TCP drifted 401 mm (limit 400 mm),0,False,False
+ent,dsrl-xvla-b1.5-rec-s1,1,6,sfp,none,37.228,12.359,-2.253,45.266,0.05,,0,False,False
+ent,dsrl-xvla-b1.5-rec-s1,1,7,sfp,none,36.45,19.822,-2.247,47.852,0.05,,0,False,False
+ent,dsrl-xvla-b1.5-rec-s1,1,8,sfp,none,37.149,11.191,-2.275,44.941,0.04,,0,False,False
+ent,dsrl-xvla-b1.5-rec-s1,1,9,sfp,none,37.153,13.204,-2.268,45.491,0.05,,0,False,False
+ent,dsrl-xvla-b1.5-rec-s1,1,10,sfp,none,24.648,73.06,-2.254,85.053,0.09,,0,False,False
+ent,dsrl-xvla-b1.5-rec-s1,1,11,sfp,none,36.046,20.958,-0.078,50.297,0.05,,0,False,False
+ent,dsrl-xvla-b1.5-rec-s1,1,12,sc,none,28.031,41.699,-17.877,41.758,0.04,,0,False,False
+ent,dsrl-xvla-b1.5-rec-s1,2,1,sc,none,28.981,69.008,-2.101,70.324,0.07,,0,False,False
+ent,dsrl-xvla-b1.5-rec-s1,2,2,sfp,none,34.953,31.573,-1.218,54.63,0.05,,0,False,False
+ent,dsrl-xvla-b1.5-rec-s1,2,3,sfp,none,32.833,36.096,-88.859,56.187,0.06,,0,False,False
+ent,dsrl-xvla-b1.5-rec-s1,2,4,sc,none,32.351,44.376,-19.31,44.527,0.04,,10,False,False
+ent,dsrl-xvla-b1.5-rec-s1,2,5,sc,none,36.122,47.853,50.81,81.887,0.08,TCP drifted 400 mm (limit 400 mm),0,False,False
+ent,dsrl-xvla-b1.5-rec-s1,2,6,sfp,none,37.262,12.412,-2.257,45.278,0.05,,0,False,False
+ent,dsrl-xvla-b1.5-rec-s1,2,7,sfp,none,36.601,18.773,-2.244,47.429,0.05,,0,False,False
+ent,dsrl-xvla-b1.5-rec-s1,2,8,sfp,none,1.0,327.143,20.803,333.854,0.33,,0,False,False
+ent,dsrl-xvla-b1.5-rec-s1,2,9,sfp,none,27.752,29.876,-113.016,73.557,0.07,,1,False,False
+ent,dsrl-xvla-b1.5-rec-s1,2,10,sfp,none,24.742,72.751,-2.27,84.78,0.08,,0,False,False
+ent,dsrl-xvla-b1.5-rec-s1,2,11,sfp,none,31.304,51.96,-76.317,60.258,0.06,,0,False,False
+ent,dsrl-xvla-b1.5-rec-s1,2,12,sc,none,-11.0,1.611,178.055,193.702,0.2,wrist force changed 32.0 N (limit 30 N),2,True,False
+ent,dsrl-xvla-b1.5-rec-s2,0,1,sc,none,26.951,81.253,-1.762,82.43,0.08,,0,False,False
+ent,dsrl-xvla-b1.5-rec-s2,0,2,sfp,none,-11.0,204.42,-163.747,236.006,0.25,TCP drifted 409 mm (limit 400 mm),9,True,False
+ent,dsrl-xvla-b1.5-rec-s2,0,3,sfp,none,31.48,35.916,-90.388,57.254,0.06,,0,False,False
+ent,dsrl-xvla-b1.5-rec-s2,0,4,sc,none,19.742,46.245,-25.366,47.257,0.05,,0,True,False
+ent,dsrl-xvla-b1.5-rec-s2,0,5,sc,none,39.05,45.711,23.533,60.2,0.06,TCP drifted 400 mm (limit 400 mm),0,False,False
+ent,dsrl-xvla-b1.5-rec-s2,0,6,sfp,correct,93.099,0.146,-46.733,0.944,,,1,False,False
+ent,dsrl-xvla-b1.5-rec-s2,0,7,sfp,none,32.611,37.217,0.011,59.023,0.06,,0,False,False
+ent,dsrl-xvla-b1.5-rec-s2,0,8,sfp,none,36.767,15.252,0.001,48.274,0.05,,0,False,False
+ent,dsrl-xvla-b1.5-rec-s2,0,9,sfp,none,36.486,26.241,-2.26,50.837,0.05,,0,False,False
+ent,dsrl-xvla-b1.5-rec-s2,0,10,sfp,none,19.306,91.473,0.046,102.319,0.1,,0,False,False
+ent,dsrl-xvla-b1.5-rec-s2,0,11,sfp,none,33.754,39.632,-2.179,58.936,0.06,,0,False,False
+ent,dsrl-xvla-b1.5-rec-s2,0,12,sc,none,20.761,87.946,-17.652,87.969,0.09,,0,False,False
+ent,dsrl-xvla-b1.5-rec-s2,1,1,sc,none,26.032,87.715,-18.25,87.754,0.09,,0,False,False
+ent,dsrl-xvla-b1.5-rec-s2,1,2,sfp,none,29.537,14.32,-100.605,56.645,0.06,,0,False,False
+ent,dsrl-xvla-b1.5-rec-s2,1,3,sfp,none,36.866,26.314,-82.567,45.213,0.05,,0,False,False
+ent,dsrl-xvla-b1.5-rec-s2,1,4,sc,none,28.578,63.422,-17.873,63.461,0.06,,1,False,False
+ent,dsrl-xvla-b1.5-rec-s2,1,5,sc,none,38.844,44.94,27.905,62.576,0.06,TCP drifted 400 mm (limit 400 mm),0,False,False
+ent,dsrl-xvla-b1.5-rec-s2,1,6,sfp,none,36.917,14.348,-0.078,47.92,0.05,,0,False,False
+ent,dsrl-xvla-b1.5-rec-s2,1,7,sfp,none,31.838,41.765,-2.19,60.383,0.06,,0,False,False
+ent,dsrl-xvla-b1.5-rec-s2,1,8,sfp,none,36.773,14.8,0.053,48.183,0.05,,0,False,False
+ent,dsrl-xvla-b1.5-rec-s2,1,9,sfp,none,36.293,26.101,-2.251,50.772,0.05,,0,False,False
+ent,dsrl-xvla-b1.5-rec-s2,1,10,sfp,none,1.0,330.991,53.079,345.445,0.35,TCP drifted 401 mm (limit 400 mm),0,False,False
+ent,dsrl-xvla-b1.5-rec-s2,1,11,sfp,none,33.916,37.11,0.053,58.989,0.06,,0,False,False
+ent,dsrl-xvla-b1.5-rec-s2,1,12,sc,none,27.865,52.381,-19.787,52.545,0.05,wrist force changed 73.4 N (limit 30 N),1,False,False
+ent,dsrl-xvla-b1.5-rec-s2,2,1,sc,none,27.316,79.531,-2.121,80.672,0.08,,0,False,False
+ent,dsrl-xvla-b1.5-rec-s2,2,2,sfp,none,9.786,27.69,-140.066,98.249,0.1,,20,True,False
+ent,dsrl-xvla-b1.5-rec-s2,2,3,sfp,none,32.62,28.823,-81.04,45.526,0.05,,9,False,False
+ent,dsrl-xvla-b1.5-rec-s2,2,4,sc,none,32.693,39.992,-30.813,42.773,0.04,,0,False,False
+ent,dsrl-xvla-b1.5-rec-s2,2,5,sc,none,38.125,49.094,33.587,69.523,0.07,TCP drifted 400 mm (limit 400 mm),0,False,False
+ent,dsrl-xvla-b1.5-rec-s2,2,6,sfp,none,36.727,14.695,0.804,48.866,0.05,,0,False,False
+ent,dsrl-xvla-b1.5-rec-s2,2,7,sfp,none,32.653,37.253,-0.006,59.033,0.06,,0,False,False
+ent,dsrl-xvla-b1.5-rec-s2,2,8,sfp,none,36.76,15.143,0.018,48.256,0.05,,0,False,False
+ent,dsrl-xvla-b1.5-rec-s2,2,9,sfp,none,36.466,26.22,-2.284,50.804,0.05,,0,False,False
+ent,dsrl-xvla-b1.5-rec-s2,2,10,sfp,none,19.42,91.105,0.043,101.989,0.1,,0,False,False
+ent,dsrl-xvla-b1.5-rec-s2,2,11,sfp,none,33.783,37.701,0.416,59.643,0.06,,0,False,False
+ent,dsrl-xvla-b1.5-rec-s2,2,12,sc,none,23.301,67.644,-1.438,69.119,0.07,,1,False,False
+ent,dsrl-xvla-b1.5-rec-s3,0,1,sc,none,24.341,98.591,-18.183,98.624,0.1,,0,False,False
+ent,dsrl-xvla-b1.5-rec-s3,0,2,sfp,none,36.876,12.235,-2.19,45.294,0.05,,18,False,False
+ent,dsrl-xvla-b1.5-rec-s3,0,3,sfp,none,27.947,68.242,-2.21,80.976,0.08,,7,False,False
+ent,dsrl-xvla-b1.5-rec-s3,0,4,sc,none,31.776,48.414,-20.342,48.642,0.05,,1,False,False
+ent,dsrl-xvla-b1.5-rec-s3,0,5,sc,none,32.996,82.426,51.958,106.6,0.11,TCP drifted 400 mm (limit 400 mm),0,False,False
+ent,dsrl-xvla-b1.5-rec-s3,0,6,sfp,correct,92.929,0.256,-46.943,1.171,,,0,False,False
+ent,dsrl-xvla-b1.5-rec-s3,0,7,sfp,none,32.817,38.976,-2.146,58.522,0.06,,0,False,False
+ent,dsrl-xvla-b1.5-rec-s3,0,8,sfp,correct,88.522,0.408,-46.729,1.015,,,0,False,False
+ent,dsrl-xvla-b1.5-rec-s3,0,9,sfp,none,36.526,9.62,-2.273,44.577,0.04,,3,False,False
+ent,dsrl-xvla-b1.5-rec-s3,0,10,sfp,none,21.326,84.507,-2.236,95.075,0.1,,0,False,False
+ent,dsrl-xvla-b1.5-rec-s3,0,11,sfp,none,32.656,46.106,-2.226,63.438,0.06,,10,False,False
+ent,dsrl-xvla-b1.5-rec-s3,0,12,sc,none,22.639,71.445,-1.773,72.779,0.07,,0,False,False
+ent,dsrl-xvla-b1.5-rec-s3,1,1,sc,none,24.432,97.828,-18.124,97.86,0.1,,0,False,False
+ent,dsrl-xvla-b1.5-rec-s3,1,2,sfp,none,29.457,53.326,-82.663,64.827,0.06,,11,False,False
+ent,dsrl-xvla-b1.5-rec-s3,1,3,sfp,none,32.547,40.798,-88.75,59.239,0.06,,7,False,False
+ent,dsrl-xvla-b1.5-rec-s3,1,4,sc,none,31.744,48.788,-20.293,49.009,0.05,,0,False,False
+ent,dsrl-xvla-b1.5-rec-s3,1,5,sc,none,30.489,93.681,73.384,129.234,0.13,TCP drifted 400 mm (limit 400 mm),0,False,False
+ent,dsrl-xvla-b1.5-rec-s3,1,6,sfp,none,36.112,25.733,-2.26,50.576,0.05,,0,False,False
+ent,dsrl-xvla-b1.5-rec-s3,1,7,sfp,none,32.786,38.899,-2.155,58.464,0.06,,0,False,False
+ent,dsrl-xvla-b1.5-rec-s3,1,8,sfp,none,36.189,22.485,-2.257,49.005,0.05,,0,False,False
+ent,dsrl-xvla-b1.5-rec-s3,1,9,sfp,none,36.268,14.798,-1.635,46.579,0.05,,11,False,False
+ent,dsrl-xvla-b1.5-rec-s3,1,10,sfp,wrong,-11.0,84.721,-46.739,84.727,,,0,False,False
+ent,dsrl-xvla-b1.5-rec-s3,1,11,sfp,none,32.804,45.313,-2.262,62.84,0.06,,8,False,False
+ent,dsrl-xvla-b1.5-rec-s3,1,12,sc,none,25.856,77.75,-21.558,77.975,0.08,,0,False,False
+ent,dsrl-xvla-b1.5-rec-s3,2,1,sc,none,23.878,101.521,-18.086,101.55,0.1,,0,False,False
+ent,dsrl-xvla-b1.5-rec-s3,2,2,sfp,none,36.724,14.299,-2.196,45.889,0.05,,10,False,False
+ent,dsrl-xvla-b1.5-rec-s3,2,3,sfp,none,35.711,37.119,-82.696,52.337,0.05,wrist force changed 39.1 N (limit 30 N),1,False,False
+ent,dsrl-xvla-b1.5-rec-s3,2,4,sc,none,31.711,48.738,-20.357,48.966,0.05,,0,False,False
+ent,dsrl-xvla-b1.5-rec-s3,2,5,sc,none,30.835,88.198,74.955,126.438,0.13,TCP drifted 400 mm (limit 400 mm),0,False,False
+ent,dsrl-xvla-b1.5-rec-s3,2,6,sfp,correct,89.997,0.232,-46.726,0.955,,,0,False,False
+ent,dsrl-xvla-b1.5-rec-s3,2,7,sfp,none,32.707,38.991,-2.158,58.523,0.06,,0,False,False
+ent,dsrl-xvla-b1.5-rec-s3,2,8,sfp,none,36.708,18.248,-2.161,47.301,0.05,,2,False,False
+ent,dsrl-xvla-b1.5-rec-s3,2,9,sfp,none,36.645,9.616,-2.256,44.593,0.04,,5,False,False
+ent,dsrl-xvla-b1.5-rec-s3,2,10,sfp,none,19.903,88.631,0.049,99.787,0.1,,0,False,False
+ent,dsrl-xvla-b1.5-rec-s3,2,11,sfp,none,32.911,44.76,-2.273,62.434,0.06,,1,False,False
+ent,dsrl-xvla-b1.5-rec-s3,2,12,sc,none,9.629,71.993,-2.29,73.221,0.07,wrist force changed 32.2 N (limit 30 N),1,True,False
+ent,dsrl-xvla-b1.5-rec-s4,0,1,sc,none,29.873,69.348,-20.506,69.519,0.07,wrist force changed 52.5 N (limit 30 N),1,False,False
+ent,dsrl-xvla-b1.5-rec-s4,0,2,sfp,none,1.0,122.988,75.365,172.647,0.17,,0,False,False
+ent,dsrl-xvla-b1.5-rec-s4,0,3,sfp,none,22.711,72.467,20.787,98.414,0.1,,0,False,False
+ent,dsrl-xvla-b1.5-rec-s4,0,4,sc,none,28.622,65.521,-17.981,65.562,0.07,,0,False,False
+ent,dsrl-xvla-b1.5-rec-s4,0,5,sc,none,-11.0,296.18,13.842,297.643,0.76,wrist force changed 47.2 N (limit 30 N),1,True,False
+ent,dsrl-xvla-b1.5-rec-s4,0,6,sfp,none,36.861,17.481,-2.251,46.926,0.05,,0,False,False
+ent,dsrl-xvla-b1.5-rec-s4,0,7,sfp,none,34.429,46.536,-68.204,51.648,0.05,,0,False,False
+ent,dsrl-xvla-b1.5-rec-s4,0,8,sfp,none,36.672,30.218,-46.168,30.22,0.03,,0,False,False
+ent,dsrl-xvla-b1.5-rec-s4,0,9,sfp,none,29.573,39.264,-108.973,74.38,0.07,,0,False,False
+ent,dsrl-xvla-b1.5-rec-s4,0,10,sfp,none,12.685,83.819,37.134,117.914,0.12,,0,False,False
+ent,dsrl-xvla-b1.5-rec-s4,0,11,sfp,none,35.65,21.603,-0.121,50.53,0.05,,0,False,False
+ent,dsrl-xvla-b1.5-rec-s4,0,12,sc,none,20.505,89.856,-17.763,89.881,0.09,,0,False,False
+ent,dsrl-xvla-b1.5-rec-s4,1,1,sc,none,28.044,74.004,-2.133,75.227,0.08,,0,False,False
+ent,dsrl-xvla-b1.5-rec-s4,1,2,sfp,none,32.278,46.284,0.169,65.233,0.07,,0,False,False
+ent,dsrl-xvla-b1.5-rec-s4,1,3,sfp,none,29.867,55.533,-0.58,71.615,0.07,,0,False,False
+ent,dsrl-xvla-b1.5-rec-s4,1,4,sc,none,28.5,58.233,19.711,68.124,0.07,,0,False,False
+ent,dsrl-xvla-b1.5-rec-s4,1,5,sc,none,34.787,53.557,57.986,91.044,0.09,TCP drifted 400 mm (limit 400 mm),0,False,False
+ent,dsrl-xvla-b1.5-rec-s4,1,6,sfp,none,43.939,12.874,-59.586,18.863,0.02,wrist force changed 38.9 N (limit 30 N),1,False,False
+ent,dsrl-xvla-b1.5-rec-s4,1,7,sfp,none,1.0,290.241,71.779,313.153,0.31,TCP drifted 400 mm (limit 400 mm),0,False,False
+ent,dsrl-xvla-b1.5-rec-s4,1,8,sfp,none,22.771,49.619,-125.518,93.899,0.09,,1,False,False
+ent,dsrl-xvla-b1.5-rec-s4,1,9,sfp,none,28.853,44.563,-111.94,79.752,0.08,,0,False,False
+ent,dsrl-xvla-b1.5-rec-s4,1,10,sfp,none,24.561,76.925,-78.374,83.537,0.08,,0,False,False
+ent,dsrl-xvla-b1.5-rec-s4,1,11,sfp,none,29.963,43.919,-102.66,71.847,0.07,,0,False,False
+ent,dsrl-xvla-b1.5-rec-s4,1,12,sc,none,18.801,87.35,-17.613,87.372,0.09,,0,False,False
+ent,dsrl-xvla-b1.5-rec-s4,2,1,sc,none,28.235,73.107,-2.163,74.339,0.07,,0,False,False
+ent,dsrl-xvla-b1.5-rec-s4,2,2,sfp,none,31.92,48.799,-0.186,66.798,0.07,,16,False,False
+ent,dsrl-xvla-b1.5-rec-s4,2,3,sfp,none,8.956,84.489,-91.93,96.262,0.1,wrist force changed 46.5 N (limit 30 N),1,True,False
+ent,dsrl-xvla-b1.5-rec-s4,2,4,sc,none,12.747,53.169,139.259,163.77,0.16,,0,False,False
+ent,dsrl-xvla-b1.5-rec-s4,2,5,sc,none,34.221,57.543,60.636,95.547,0.1,TCP drifted 400 mm (limit 400 mm),0,False,False
+ent,dsrl-xvla-b1.5-rec-s4,2,6,sfp,none,33.836,24.097,-100.344,59.629,0.06,,0,False,False
+ent,dsrl-xvla-b1.5-rec-s4,2,7,sfp,none,33.425,52.231,-62.182,54.74,0.05,,0,False,False
+ent,dsrl-xvla-b1.5-rec-s4,2,8,sfp,none,28.265,54.128,-28.26,56.899,0.06,wrist force changed 33.1 N (limit 30 N),1,True,False
+ent,dsrl-xvla-b1.5-rec-s4,2,9,sfp,none,33.664,40.603,-45.346,40.606,0.04,,7,False,False
+ent,dsrl-xvla-b1.5-rec-s4,2,10,sfp,none,25.531,72.219,-80.837,80.269,0.08,,0,False,False
+ent,dsrl-xvla-b1.5-rec-s4,2,11,sfp,none,31.206,45.767,-92.746,65.563,0.07,,0,False,False
+ent,dsrl-xvla-b1.5-rec-s4,2,12,sc,none,21.12,90.045,-17.795,90.07,0.09,wrist force changed 72.9 N (limit 30 N),1,False,False
+ent,dsrl-xvla-b1.5-rec-s5,0,1,sc,none,31.426,51.71,-20.299,51.92,0.05,,0,False,False
+ent,dsrl-xvla-b1.5-rec-s5,0,2,sfp,none,1.0,227.736,-58.777,228.106,0.27,wrist force changed 32.6 N (limit 30 N),2,False,False
+ent,dsrl-xvla-b1.5-rec-s5,0,3,sfp,none,32.783,44.224,-2.121,62.158,0.06,,19,False,False
+ent,dsrl-xvla-b1.5-rec-s5,0,4,sc,none,26.674,78.281,-18.053,78.318,0.08,,17,False,False
+ent,dsrl-xvla-b1.5-rec-s5,0,5,sc,none,33.872,26.761,33.374,55.844,0.07,TCP drifted 402 mm (limit 400 mm),0,False,False
+ent,dsrl-xvla-b1.5-rec-s5,0,6,sfp,none,22.392,41.39,-2.273,60.065,0.06,,9,True,False
+ent,dsrl-xvla-b1.5-rec-s5,0,7,sfp,none,36.203,15.395,-0.297,48.036,0.05,,0,False,False
+ent,dsrl-xvla-b1.5-rec-s5,0,8,sfp,none,32.647,45.313,-0.285,64.226,0.06,,0,False,False
+ent,dsrl-xvla-b1.5-rec-s5,0,9,sfp,none,41.839,47.843,-29.822,50.441,0.05,wrist force changed 31.4 N (limit 30 N),1,False,False
+ent,dsrl-xvla-b1.5-rec-s5,0,10,sfp,none,32.111,41.996,-88.592,59.957,0.06,,0,False,False
+ent,dsrl-xvla-b1.5-rec-s5,0,11,sfp,none,36.274,19.437,-2.061,47.863,0.05,,0,False,False
+ent,dsrl-xvla-b1.5-rec-s5,0,12,sc,none,32.05,39.836,-30.636,42.565,0.04,,0,False,False
+ent,dsrl-xvla-b1.5-rec-s5,1,1,sc,none,30.848,55.628,-18.226,55.688,0.06,,0,False,False
+ent,dsrl-xvla-b1.5-rec-s5,1,2,sfp,none,17.611,142.346,-25.001,143.858,0.14,wrist force changed 30.9 N (limit 30 N),1,False,False
+ent,dsrl-xvla-b1.5-rec-s5,1,3,sfp,none,27.971,63.837,-87.024,75.991,0.08,,8,False,False
+ent,dsrl-xvla-b1.5-rec-s5,1,4,sc,none,-11.0,85.355,225.474,255.776,0.3,wrist force changed 32.9 N (limit 30 N),1,True,False
+ent,dsrl-xvla-b1.5-rec-s5,1,5,sc,none,39.125,26.548,30.657,53.368,0.05,TCP drifted 400 mm (limit 400 mm),0,False,False
+ent,dsrl-xvla-b1.5-rec-s5,1,6,sfp,none,30.439,44.235,-110.007,77.969,0.08,,0,False,False
+ent,dsrl-xvla-b1.5-rec-s5,1,7,sfp,none,36.087,16.547,-0.316,48.401,0.05,,0,False,False
+ent,dsrl-xvla-b1.5-rec-s5,1,8,sfp,none,28.575,27.076,-113.097,72.539,0.08,,0,False,False
+ent,dsrl-xvla-b1.5-rec-s5,1,9,sfp,none,18.396,75.677,-60.1,77.016,0.08,,15,True,False
+ent,dsrl-xvla-b1.5-rec-s5,1,10,sfp,none,31.338,42.884,-88.416,60.458,0.06,,0,False,False
+ent,dsrl-xvla-b1.5-rec-s5,1,11,sfp,none,36.275,19.259,-2.064,47.789,0.05,,0,False,False
+ent,dsrl-xvla-b1.5-rec-s5,1,12,sc,none,1.0,20.034,161.734,178.502,0.17,wrist force changed 39.9 N (limit 30 N),1,False,False
+ent,dsrl-xvla-b1.5-rec-s5,2,1,sc,none,30.008,61.011,-18.257,61.067,0.06,,0,False,False
+ent,dsrl-xvla-b1.5-rec-s5,2,2,sfp,none,1.0,275.091,-26.097,275.796,0.28,TCP drifted 401 mm (limit 400 mm),1,False,False
+ent,dsrl-xvla-b1.5-rec-s5,2,3,sfp,none,24.135,74.398,-91.534,87.331,0.09,,5,False,False
+ent,dsrl-xvla-b1.5-rec-s5,2,4,sc,none,26.622,138.925,70.922,163.686,0.13,wrist force changed 39.4 N (limit 30 N),1,False,False
+ent,dsrl-xvla-b1.5-rec-s5,2,5,sc,none,39.216,26.107,30.073,52.643,0.05,TCP drifted 400 mm (limit 400 mm),0,False,False
+ent,dsrl-xvla-b1.5-rec-s5,2,6,sfp,none,13.217,86.124,-91.506,97.501,0.1,,13,True,False
+ent,dsrl-xvla-b1.5-rec-s5,2,7,sfp,none,36.794,8.795,-0.189,46.451,0.05,,0,False,False
+ent,dsrl-xvla-b1.5-rec-s5,2,8,sfp,none,36.427,32.541,-67.334,39.021,0.04,,0,False,False
+ent,dsrl-xvla-b1.5-rec-s5,2,9,sfp,none,27.271,57.017,-112.25,87.559,0.09,,0,False,False
+ent,dsrl-xvla-b1.5-rec-s5,2,10,sfp,none,32.354,41.115,-88.344,59.164,0.06,,0,False,False
+ent,dsrl-xvla-b1.5-rec-s5,2,11,sfp,none,36.507,13.498,0.058,47.803,0.05,,0,False,False
+ent,dsrl-xvla-b1.5-rec-s5,2,12,sc,none,1.0,33.513,153.469,172.397,0.2,wrist force changed 33.4 N (limit 30 N),2,False,False
+ent,xvla-aic-v4,0,1,sc,none,28.073,73.989,-2.117,75.214,0.08,,0,False,False
+ent,xvla-aic-v4,0,2,sfp,none,17.242,55.34,-80.266,65.195,0.06,,2,True,False
+ent,xvla-aic-v4,0,3,sfp,none,33.662,35.647,-89.545,56.429,0.06,,0,False,False
+ent,xvla-aic-v4,0,4,sc,none,1.0,103.859,101.028,156.199,0.16,,0,False,False
+ent,xvla-aic-v4,0,5,sc,none,39.486,28.59,29.22,53.196,0.05,TCP drifted 400 mm (limit 400 mm),0,False,False
+ent,xvla-aic-v4,0,6,sfp,none,36.608,18.45,-2.25,47.297,0.05,,0,False,False
+ent,xvla-aic-v4,0,7,sfp,none,35.236,27.482,-2.25,51.496,0.05,,0,False,False
+ent,xvla-aic-v4,0,8,sfp,none,1.0,319.763,96.749,350.098,0.35,,0,False,False
+ent,xvla-aic-v4,0,9,sfp,none,33.821,44.381,-0.317,63.548,0.06,,9,False,False
+ent,xvla-aic-v4,0,10,sfp,none,24.233,74.571,-2.242,86.361,0.09,,0,False,False
+ent,xvla-aic-v4,0,11,sfp,none,49.879,4.864,-0.065,45.993,,,0,False,False
+ent,xvla-aic-v4,0,12,sc,none,27.997,63.299,-20.128,63.458,0.06,,0,False,False
+ent,xvla-aic-v4,1,1,sc,none,27.761,75.227,-2.054,76.444,0.08,,0,False,False
+ent,xvla-aic-v4,1,2,sfp,none,27.513,62.204,-91.829,77.382,0.08,,0,False,False
+ent,xvla-aic-v4,1,3,sfp,none,31.507,61.663,-38.918,62.046,0.06,wrist force changed 37.8 N (limit 30 N),8,False,False
+ent,xvla-aic-v4,1,4,sc,none,29.927,58.08,-18.001,58.128,0.06,,7,False,False
+ent,xvla-aic-v4,1,5,sc,none,34.5,57.432,65.959,99.784,0.1,TCP drifted 400 mm (limit 400 mm),0,False,False
+ent,xvla-aic-v4,1,6,sfp,none,36.512,23.167,-2.271,49.31,0.05,,0,False,False
+ent,xvla-aic-v4,1,7,sfp,none,35.531,25.93,-2.267,50.67,0.05,,0,False,False
+ent,xvla-aic-v4,1,8,sfp,none,36.833,9.372,-0.008,46.742,0.05,,0,False,False
+ent,xvla-aic-v4,1,9,sfp,none,33.682,46.724,-0.317,65.206,0.07,,0,False,False
+ent,xvla-aic-v4,1,10,sfp,none,29.739,51.485,-90.814,68.389,0.07,,0,False,False
+ent,xvla-aic-v4,1,11,sfp,none,35.678,24.086,-2.243,49.773,0.05,,0,False,False
+ent,xvla-aic-v4,1,12,sc,none,31.139,67.805,10.156,72.546,0.07,wrist force changed 33.1 N (limit 30 N),1,False,False
+ent,xvla-aic-v4,2,1,sc,none,27.252,79.024,-0.248,80.509,0.08,,0,False,False
+ent,xvla-aic-v4,2,2,sfp,none,14.151,57.16,-87.342,70.661,0.07,,1,True,False
+ent,xvla-aic-v4,2,3,sfp,none,32.785,34.981,-89.539,56.007,0.06,,0,False,False
+ent,xvla-aic-v4,2,4,sc,none,1.0,87.746,186.118,220.013,0.22,wrist force changed 30.5 N (limit 30 N),2,False,False
+ent,xvla-aic-v4,2,5,sc,none,38.082,52.039,25.895,66.583,0.07,TCP drifted 400 mm (limit 400 mm),0,False,False
+ent,xvla-aic-v4,2,6,sfp,none,36.843,16.716,0.018,48.772,0.05,,0,False,False
+ent,xvla-aic-v4,2,7,sfp,none,35.87,23.54,-2.272,49.486,0.05,,0,False,False
+ent,xvla-aic-v4,2,8,sfp,none,50.309,0.383,-0.047,45.755,,,0,False,False
+ent,xvla-aic-v4,2,9,sfp,none,19.031,54.897,-0.106,71.425,0.07,,23,True,False
+ent,xvla-aic-v4,2,10,sfp,none,24.454,73.608,-2.265,85.518,0.09,,0,False,False
+ent,xvla-aic-v4,2,11,sfp,none,37.005,2.021,0.008,45.853,0.05,,0,False,False
+ent,xvla-aic-v4,2,12,sc,none,28.125,40.96,-20.07,41.199,0.04,,0,False,False
