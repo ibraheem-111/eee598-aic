@@ -1,0 +1,3 @@
+base,policy,method,diff,ci_low,ci_high,base_mean,policy_mean,boards,n_base,n_policy
+xvla-recap-v2labels-ckpt,xvla-recap-fixed-r2-ckpt,paired (boards),-0.66,-2.27,1.15,27.19,26.53,12,36,36
+xvla-recap-v2labels-ckpt,xvla-recap-fixed-r2-ckpt,unpaired (runs within board),-0.66,-4.07,2.67,27.19,26.53,12,36,36

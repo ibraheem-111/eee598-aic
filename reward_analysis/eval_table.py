@@ -157,7 +157,7 @@ def plots(df, stem="eval_s100"):
     from scipy.stats import spearmanr
     df = df[~df.checkpoint.isin(DSRL)]
     fig, axs = plt.subplots(1, 2, figsize=(10, 4.2), sharex=True)
-    for ax, col, name in ((axs[0], "return_current", "current reward (100·Δd + 50 any insertion)"),
+    for ax, col, name in ((axs[0], "return_current", "original reward (100·Δd + 50 any insertion)"),
                           (axs[1], "return_recommended", "recommended reward (scorer potential + alignment)")):
         for kind, mk, sz in (("none", "o", 18), ("wrong", "X", 70), ("correct", "*", 140)):
             g = df[df.inserted == kind]
