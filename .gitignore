@@ -8,3 +8,6 @@ reward_analysis/results/chunks_rollouts.csv
 reward_analysis/results/recap_labels*.csv
 # per-frame noise-sweep rows; the summary CSV is committed
 reward_analysis/results/noise_sweep_*_frames.csv
+
+# slide clips: MP4s stay local; CAPTIONS.md and the PNG stills are committed
+deliverables/videos/*.mp4
