@@ -116,6 +116,12 @@ def main():
                         "force_steps_any": int((f.force_steps > 0).sum())})
     o, c = pd.DataFrame(offs), pd.DataFrame(cls)
     allep.round(3).to_csv(R / "e3_episodes.csv", index=False)
+    # Failure slide: base median lateral over ALL its episodes (insertions included), 4 batches pooled, board bootstrap
+    base = allep[allep.checkpoint == "xvla-aic-v4"]
+    lo, hi = boot_median(base, "lateral_mm")
+    pd.DataFrame([{"policy": "xvla-aic-v4", "batches": "+".join(sorted(base.batch.unique())), "n": len(base),
+                   "lateral_mm_median": round(base.lateral_mm.median(), 1), "lo": round(lo, 1), "hi": round(hi, 1),
+                   "d_final_mm_median": round(base.d_final_mm.median(), 1)}]).to_csv(R / "e3_base_lateral_all.csv", index=False)
     o.to_csv(R / "e3_offsets.csv", index=False)
     c.to_csv(R / "e3_failure_classes.csv", index=False)
     md = ["| policy | n | failed | median lateral mm [95% CI] | median depth above entrance mm [95% CI] | lateral > depth |",
