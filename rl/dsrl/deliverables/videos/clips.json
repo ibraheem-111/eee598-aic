@@ -1,0 +1,71 @@
+[
+ {
+  "clip": "slide22_base_board6",
+  "episode": "board6_base3/xvla-aic-v4/episodes/20261122_060212_smolvla_rl_sfp_port_1",
+  "trial": 2,
+  "outcome": "none",
+  "score": 36.7,
+  "motion_start_s": 0.25,
+  "episode_s": 60.05,
+  "clip_s": 63.8,
+  "frames": 639,
+  "lateral_mm": 16.9,
+  "depth_above_entrance_mm": -2.3,
+  "d_final_mm": 46.7,
+  "safety_stop": null,
+  "port_px": [
+   536,
+   440
+  ],
+  "plug_px": [
+   549,
+   411
+  ]
+ },
+ {
+  "clip": "slide22_dsrl_seed2_board6",
+  "episode": "board6/dsrl-xvla-b1.5-rec-s2/episodes/20261122_034957_smolvla_rl_sfp_port_1",
+  "trial": 2,
+  "outcome": "correct",
+  "score": 93.2,
+  "motion_start_s": 0.3,
+  "episode_s": 28.5,
+  "clip_s": 32.2,
+  "frames": 323,
+  "lateral_mm": 0.1,
+  "depth_above_entrance_mm": -46.9,
+  "d_final_mm": 1.1,
+  "safety_stop": "wrist force changed 278.1 N (limit 30 N)",
+  "port_px": [
+   536,
+   440
+  ],
+  "plug_px": [
+   536,
+   440
+  ]
+ },
+ {
+  "clip": "slide23_base_sideways_miss",
+  "episode": "eval_s100_n12/xvla-aic-v4/episodes/20261118_003909_smolvla_rl_sc_port_base",
+  "trial": 4,
+  "outcome": "none",
+  "score": 32.5,
+  "motion_start_s": 0.3,
+  "episode_s": 60.0,
+  "clip_s": 63.7,
+  "frames": 638,
+  "lateral_mm": 43.4,
+  "depth_above_entrance_mm": -18.1,
+  "d_final_mm": 43.5,
+  "safety_stop": null,
+  "port_px": [
+   503,
+   430
+  ],
+  "plug_px": [
+   478,
+   425
+  ]
+ }
+]

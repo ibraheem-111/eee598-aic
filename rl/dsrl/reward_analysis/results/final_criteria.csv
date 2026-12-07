@@ -1,0 +1,6 @@
+policy,batches,checkpoints,n,mean_score,correct,wrong,contact_episodes
+Base X-VLA v4 (4 batches),repro+b15+rec+ent,1,144,29.94,3,1,1
+"Recap v1 retrained, 3 seeds",repro,3,108,28.29,0,2,0
+"DSRL ±1.5, his reward, 6 seeds",b15,6,216,22.82,0,6,2
+"DSRL ±1.5, recommended reward, 6 seeds",rec,6,216,28.67,8,1,2
+"DSRL ±1.5, rec. reward, paper entropy, 3 seeds",ent,3,108,27.41,4,3,0

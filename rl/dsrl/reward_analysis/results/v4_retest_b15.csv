@@ -1,0 +1,3 @@
+base,policy,method,diff,ci_low,ci_high,base_mean,policy_mean,boards,n_base,n_policy
+old-xvla-aic-v4,xvla-aic-v4,paired (boards),2.55,-2.14,7.65,26.86,29.41,12,36,36
+old-xvla-aic-v4,xvla-aic-v4,unpaired (runs within board),2.55,-2.51,7.89,26.86,29.41,12,36,36

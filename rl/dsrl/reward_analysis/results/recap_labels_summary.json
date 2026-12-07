@@ -1,0 +1,14 @@
+{
+ "rollouts (value fn)": 380,
+ "chunks": 18649,
+ "dataset rollouts relabelled": 360,
+ "value corr old / new": "0.54 / 0.70",
+ "insertion chunks: correct / wrong": "5 / 10",
+ "old rule: insertion chunks forced positive": 15,
+ "positive chunks old (recomputed) / new": "5595 / 5595",
+ "dataset rollout frames positive old / new": "52976 / 52660 of 176833",
+ "wrong-port episodes' frames positive old / new": "3407 / 89 of 3609",
+ "frames whose label flipped": 61552,
+ "Spearman(episode return, d0) old / new": "0.50 / -0.01",
+ "median lateral offset of positive chunks old / new (cm)": "3.52 / 2.80"
+}
