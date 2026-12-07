@@ -119,7 +119,7 @@ expected (the hypothesis, H1 to H7), how we tested it, what happened and what fo
 </section>
 
 <section id="setup">
-<h2>2 Setup shared by all experiments</h2>
+<h2>2 Experimental setup and problem formulation</h2>
 <figure class="wide">
   <img src="img/fig_tasks.jpg" alt="The two settings: simulated UR5e with three wrist cameras, and the real arms' two wrist cameras over a bolt plate">
   <figcaption>The two settings. (a) Setting A in Gazebo: overview and side views (for illustration only) above the
@@ -174,11 +174,24 @@ to 12, full marks at 5&nbsp;s or less) and path length (up to 6), minus 12 for f
 sideways, by depth), or up to 25 for ending close to the port entrance. The base X-VLA averages about 30 a trial,
 mostly from Tier 2 and the proximity score, since it rarely inserts.</p>
 
-<h3>2.4 Behaviour cloning</h3>
-<p>Both base policies generate a chunk \(c\) by flow matching. Training mixes the demonstrated chunk with Gaussian noise
-\(\varepsilon\) at a random level \(\tau\in[0,1]\) and teaches the network \(\hat c_\theta\), with weights \(\theta\), to
-recover the clean chunk from the observation \(o\). This is X-VLA's target; \(\pi_{0.5}\) learns the equivalent velocity \(\varepsilon-c\):</p>
-$$x^{\tau}=\tau\,\varepsilon+(1-\tau)\,c,\qquad \mathcal{L}_{\mathrm{BC}}(\theta)=\mathbb{E}\,\big\lVert \hat c_\theta(x^{\tau},\tau,o)-c\big\rVert^{2}.$$
+<h3>2.4 Observation, action and policy</h3>
+<p>At step \(t\) the policy observes \(o_t=(I_t,q_t,\ell)\): wrist images \(I_t\), proprioception \(q_t\) and the task
+sentence \(\ell\). It outputs a chunk of \(H\) actions, of which the first \(k\) are executed before it is queried again:</p>
+$$c_t=(u_t,\dots,u_{t+H-1})=f_\theta(o_t,\varepsilon),\qquad \varepsilon\sim\mathcal{N}(0,\mathbf{I}),$$
+<p>which defines the policy \(\pi_\theta(c_t\mid o_t)\).</p>
+<table>
+<thead><tr><th></th><th>Images \(I_t\)</th><th>Proprioception \(q_t\)</th><th>Action \(u_t\)</th><th>\(H\)</th><th>\(k\)</th></tr></thead>
+<tbody>
+<tr><th>Setting A</th><td>3 &times; 288&times;256</td><td>\(\mathbb{R}^{19}\): tool pose, twist, wrist force/torque</td><td>\(\mathbb{R}^{6}\): tool twist, 10&nbsp;Hz</td><td>30</td><td>10</td></tr>
+<tr><th>Setting B</th><td>2 &times; 640&times;880</td><td>\(\mathbb{R}^{20}\): grip-point poses, jaw openings</td><td>\(\mathbb{R}^{20}\): same, 30&nbsp;Hz</td><td>50</td><td>&le;&nbsp;30</td></tr>
+</tbody>
+</table>
+<p><strong>Base policy.</strong> \(f_\theta\) is trained by flow matching: the demonstrated chunk \(c\) is mixed with noise
+at a random level \(\tau\in[0,1]\) and the network \(\hat c_\theta\) learns to recover it,</p>
+$$\mathcal{L}_{\mathrm{BC}}(\theta)=\mathbb{E}\,\big\lVert \hat c_\theta\big(\tau\varepsilon+(1-\tau)c,\,\tau,\,o\big)-c\big\rVert^{2}$$
+<p>(\(\pi_{0.5}\) learns the equivalent \(\varepsilon-c\)); at run time 10 denoising steps give \(f_\theta\).</p>
+<p><strong>Starting point.</strong> SmolVLA as released, \(\pi_{\theta_0}\), did not engage with the task: it drifted away
+from the board until a safety stop (29 of 600 on 6 trials; video in Section 3).</p>
 <figure class="wide diagram">
   <img src="img/diag_vla_inside.svg" alt="Inside a VLA: vision-language backbone and action expert">
   <figcaption>Inside the base policies. A pretrained vision-language backbone turns the images and the sentence into
@@ -196,15 +209,13 @@ $$x^{\tau}=\tau\,\varepsilon+(1-\tau)\,c,\qquad \mathcal{L}_{\mathrm{BC}}(\theta
 <tr><td>&pi;<sub>0.5</sub></td><td>PaliGemma, trained except the token embeddings</td><td>trained (95,000 steps)</td><td>Setting B base, H5&ndash;H7</td></tr>
 </tbody>
 </table>
-<p>At run time the network starts from noise and removes it in 10 steps, so the chunk is a fixed function of the
-observation and the starting noise, \(c=f_\theta(o,\varepsilon)\). DSRL relies on this.</p>
 
 <h3>2.5 The RL problem</h3>
-<p>One RL step is one chunk (about 1&nbsp;s); an episode is one trial. With the learner's input \(s_t\), its action
-\(a_t\), the reward \(r_{t+1}\) and a discount \(\gamma&lt;1\) per step, the return and the objective are</p>
-$$G_t=\sum_{k\ge 0}\gamma^{k}\,r_{t+k+1},\qquad J(\pi)=\mathbb{E}_{\pi}\big[G_0\big].$$
-<p>The methods differ in what the action \(a_t\) is: the sampler's noise (DSRL), a small correction (residual), the
-policy's own chunk (RECAP) or the number of actions executed (ExRL).</p>
+<p>One RL step is one chunk; an episode is one trial. The learner sees a state \(s_t\) built from \(o_t\), takes an
+action \(a_t\) and receives \(r_{t+1}\); with \(\gamma&lt;1\) it maximises</p>
+$$J=\mathbb{E}\big[G_0\big],\qquad G_t=\sum_{j\ge 0}\gamma^{j}\,r_{t+j+1}.$$
+<p>The methods differ only in \(a_t\): the noise \(\varepsilon\) (DSRL), a correction \(\delta_t\) added to each \(u\)
+(residual), the weights \(\theta\) through labelled chunks (RECAP), or \(k\) (ExRL).</p>
 <p><strong>Privileged state.</strong> A simulator knows quantities a real robot cannot measure, such as the exact poses
 of the plug and the port. We call these the privileged state. Only critics and value functions, which are needed during
 training alone, read it; policies never do, so a trained policy runs without it. We write \(\tilde s_t\) for the
@@ -321,8 +332,8 @@ every pass, and the paired effect \(\Delta\) per trial with its 95&nbsp;% interv
 <tr class="hl"><td>+ port estimate</td><td class="n">1177</td><td class="n">1154</td><td class="n">1084</td><td class="n">1138</td><td class="n">+1.0 (&minus;1.8, +3.8)</td></tr>
 <tr><td>+ RECAP round 2, 20k</td><td class="n">1114</td><td class="n">1104</td><td class="n">1028</td><td class="n">1082</td><td class="n">&minus;0.6 (&minus;5.2, +4.3)</td></tr>
 <tr><td>+ DSRL</td><td class="n">943</td><td class="n">1058</td><td class="n">1008</td><td class="n">1003</td><td class="n">&minus;2.8 (&minus;7.6, +2.4)</td></tr>
-<tr><td>+ RECAP round 2, 40k</td><td class="n">1016</td><td class="n">1012</td><td class="n">970</td><td class="n">999</td><td class="n">&minus;2.9 (&minus;6.2, +0.4)</td></tr>
-<tr><td>+ RECAP round 1</td><td class="n">1117</td><td class="n">933</td><td class="n">892</td><td class="n">981</td><td class="n">&minus;3.4 (&minus;7.3, +0.5)</td></tr>
+<tr><td>+ RECAP round 2, 40k</td><td class="n">1016</td><td class="n">1012</td><td class="n">970</td><td class="n">1000</td><td class="n">&minus;2.9 (&minus;6.2, +0.4)</td></tr>
+<tr><td>+ RECAP round 1</td><td class="n">1117</td><td class="n">933</td><td class="n">892</td><td class="n">980</td><td class="n">&minus;3.4 (&minus;7.3, +0.5)</td></tr>
 </tbody>
 </table>
 
@@ -478,7 +489,7 @@ supported for model A: on this task, with one prompt, the plan follows the robot
 <h3>H6: RL in a simulator improves the frozen policy</h3>
 <p><strong>Method.</strong> In an Isaac Sim model of the two arms we ran DSRL over &pi;<sub>0.5</sub>'s noise, as in
 Setting A, and a residual learner that adds a bounded correction \(\delta_t\) to the right hand's commanded pose,
-\(a_t=a^{\mathrm{base}}_t+\delta_t\), at most 12&nbsp;mm in translation and 8&deg; in rotation. Losing the bolt cost 8 and
+\(u_t=u^{\mathrm{base}}_t+\delta_t\), at most 12&nbsp;mm in translation and 8&deg; in rotation. Losing the bolt cost 8 and
 each quarter turn paid 4. <strong>Result.</strong> With DSRL the nut came off in 5 of 36 held-out starts, and in 5 of 36
 without it. The residual learner lost the bolt less often (34 against 43 of 46 starts) by nearly ceasing to turn the nut
 (0.008 against 0.107 turns an episode). The plain policy on the same starts gave 5 of 36 in one round and 1 of 34 in the
