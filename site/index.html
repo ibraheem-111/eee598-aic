@@ -56,6 +56,8 @@ real-arm frames and more figures. Every number here is the same as in the <a hre
   <a href="#simA">3 Setting A: simulation</a>
   <a href="#realB">4 Setting B: real arms</a>
   <a href="#discussion">5 Discussion</a>
+  <a href="#transfer">Transfer to a real robot</a>
+  <a href="#stack">Tech stack</a>
   <a href="#exrl">6 Extra credit: ExRL</a>
   <a href="#videos">All videos</a>
 </nav>
@@ -319,8 +321,8 @@ every pass, and the paired effect \(\Delta\) per trial with its 95&nbsp;% interv
 <tr class="hl"><td>+ port estimate</td><td class="n">1177</td><td class="n">1154</td><td class="n">1084</td><td class="n">1138</td><td class="n">+1.0 (&minus;1.8, +3.7)</td></tr>
 <tr><td>+ RECAP round 2, 20k</td><td class="n">1114</td><td class="n">1104</td><td class="n">1028</td><td class="n">1082</td><td class="n">&minus;0.6 (&minus;5.1, +4.1)</td></tr>
 <tr><td>+ DSRL</td><td class="n">943</td><td class="n">1058</td><td class="n">1008</td><td class="n">1003</td><td class="n">&minus;2.8 (&minus;7.7, +2.3)</td></tr>
-<tr><td>+ RECAP round 2, 40k</td><td class="n">1016</td><td class="n">1012</td><td class="n">970</td><td class="n">999</td><td class="n">&minus;2.9 (&minus;6.3, +0.3)</td></tr>
-<tr><td>+ RECAP round 1</td><td class="n">1117</td><td class="n">933</td><td class="n">892</td><td class="n">981</td><td class="n">&minus;3.4 (&minus;7.3, +0.5)</td></tr>
+<tr><td>+ RECAP round 2, 40k</td><td class="n">1016</td><td class="n">1012</td><td class="n">970</td><td class="n">1000</td><td class="n">&minus;2.9 (&minus;6.3, +0.3)</td></tr>
+<tr><td>+ RECAP round 1</td><td class="n">1117</td><td class="n">933</td><td class="n">892</td><td class="n">980</td><td class="n">&minus;3.4 (&minus;7.3, +0.5)</td></tr>
 </tbody>
 </table>
 
@@ -490,7 +492,8 @@ where the arms held it for 44 and 55&nbsp;s.</p>
 </figure>
 
 <h3>H7: a learned execution length raises the pick rate</h3>
-<p><strong>Why.</strong> &pi;<sub>0.5</sub> outputs a chunk of 30 actions (rows) but our controller executed a median of
+<p><strong>Why.</strong> &pi;<sub>0.5</sub> outputs a chunk of 50 actions, of which we offer the first 30 (rows, one second) for
+execution; our controller executed a median of
 2 to 4 of them before asking again, the regime in which ExRL reports that long-chunk policies fail.
 <strong>Method.</strong> The policy stays frozen; RL chooses \(k\), how many rows of each answer are executed, with
 offline Q-learning over decisions of different durations (<a href="#exrl">Section 6</a>). <strong>Result.</strong> With
@@ -530,6 +533,65 @@ that their rewards and labels did not single out. We recommend measuring that re
 against the task's own scorer, and comparing methods only with the base re-run beside them.</p>
 </section>
 
+<section id="transfer">
+<h2>Transfer to a real robot: what would need sensing</h2>
+<p>Setting A ran only in simulation. Three things the simulator hands the policy, the critics or the scorer would need
+real sensors on a robot.</p>
+
+<h3>Knowing that the plug is in</h3>
+<p>In the challenge's Gazebo world, each port carries a contact sensor (Gazebo's touch plugin). When the plug has touched
+it continuously for 1&nbsp;s, the port publishes a touch event; the cable plugin then fixes the plug to that port with a
+static joint and announces an insertion, and the scorer gives +75 if it was the named port and &minus;12 if not. Partial
+insertions are judged geometrically: the plug inside a box between the port's entrance and bottom, within 5&nbsp;mm
+sideways. There is no latch, no click and no retention force; "inserted" is a rule the simulator applies.</p>
+<p>A real SFP module or RJ45 plug locks with a latch that clicks. A person knows it is in from the click they feel and
+hear, and often from a light on the port. A robot needs a signal of its own, for example:</p>
+<ul>
+<li><strong>Force signature.</strong> The axial force rises as the latch is pushed over and drops sharply when it seats;
+a wrist force/torque sensor sampled fast enough can see that drop.</li>
+<li><strong>Pull test.</strong> After pushing, pull back gently: a seated plug resists, a loose one comes out.</li>
+<li><strong>Electrical check.</strong> A link light, or the host reading the module, confirms both insertion and the port.</li>
+<li><strong>Sound.</strong> A contact microphone can pick up the click, but is less reliable in a noisy cell.</li>
+<li><strong>Vision.</strong> A camera can confirm the plug's depth and which port it is in, which also catches the
+wrong-port insertions our policies made.</li>
+</ul>
+
+<h3>Measuring force</h3>
+<p>Our policy reads a 6-axis force/torque sensor at the wrist (the challenge simulates an ATI Axia80-M20), zeroed before
+each trial. A real sensor of this kind drifts with temperature and time and is loaded by the cable's weight and pull, so
+it needs re-zeroing and filtering, and its reading mixes contact force with the cable's drag. The wrist also sees only the
+sum of all contact forces: it cannot tell whether the plug is tilted in the port or slipping in the fingers. Fingertip
+tactile sensors (optical gel sensors or pressure arrays) would show that directly, and Setting B's jaws would benefit as
+much: there the jaws closed on nothing in 105 of 152 shuttings, which a touch sensor would report at once.</p>
+
+<h3>The privileged state</h3>
+<p>Our critics and value functions read the true poses of the plug and the port. A robot has no such signal: the port's
+position would come from the camera port estimate of H2 (1.1&nbsp;mm median error, but a look-alike port in about 1
+frame in 6) or from fiducial markers on the board, and the plug's pose in the gripper from the wrist cameras or tactile
+sensing.</p>
+</section>
+
+<section id="stack">
+<h2>Technology stack</h2>
+<table>
+<tbody>
+<tr><th>Simulation, Setting A</th><td>Intrinsic's AI for Industry Challenge: Gazebo (gz-sim) world with a UR5e, the
+challenge's ROS&nbsp;2 (Kilted) Cartesian impedance controller and its official scorer, run with Pixi in a Distrobox
+container.</td></tr>
+<tr><th>Simulation, Setting B</th><td>Isaac Lab on Isaac Sim, with a model of the two arms, bolt and nut.</td></tr>
+<tr><th>Policies</th><td>LeRobot (PyTorch) for SmolVLA, ACT, X-VLA and &pi;<sub>0.5</sub>: training and inference. In
+Setting A the policy runs in a separate GPU server that the robot-side node queries over a socket.</td></tr>
+<tr><th>RL and evaluation</th><td>Our own code: SAC for DSRL and the residual learner, the RECAP pipeline (rollouts,
+cross-fitted value, labels, fine-tune), the port detector and triangulation, the paired bootstrap, and the video
+renderer. The ExRL package is <a href="https://github.com/arjunsinghyadav2/exrl-execution-length">separate</a>.</td></tr>
+<tr><th>Hardware</th><td>Setting A: one RTX 5070 (12&nbsp;GB). &pi;<sub>0.5</sub> fine-tune: one RTX 4090. Setting B
+arms, grippers and demonstration rig: Newlithic Robotics.</td></tr>
+<tr><th>Artifacts</th><td>Models and datasets on <a href="https://huggingface.co/muhammad-ibraheem">Hugging Face</a>; code on
+<a href="https://github.com/ibraheem-111/eee598-aic">GitHub</a>.</td></tr>
+</tbody>
+</table>
+</section>
+
 <section id="exrl">
 <h2>6 Extra credit: learning the execution length on the real arms</h2>
 <figure class="wide">
@@ -543,8 +605,8 @@ Run <code>run.bat</code> (Windows) or <code>bash run.sh</code> (macOS, Linux): a
 card or robot. It writes <code>out/report.html</code> and prints seven PASS or FAIL checks.</p>
 
 <h3>Method as implemented</h3>
-<p>We wrote the method from the paper's description; none of its code is used. The frozen &pi;<sub>0.5</sub> outputs a
-chunk of 30 rows of 20 numbers. A decision picks \(k\in\{1,3,5,8,11,14,18,22,26,30\}\) rows to execute. Ten critics over
+<p>We wrote the method from the paper's description; none of its code is used. The frozen &pi;<sub>0.5</sub> outputs 50
+rows of 20 numbers, of which the first 30 are offered. A decision picks \(k\in\{1,3,5,8,11,14,18,22,26,30\}\) rows to execute. Ten critics over
 one encoder give \(Q(s,c,k)\) from both wrist views at 88&times;64 and 639 numbers (the hands' state \(s\), the answer
 \(c\), and how the controller will pace it). Decisions last different times, so the problem is a semi-Markov decision
 process. With a tick of 50&nbsp;ms, \(\gamma=0.997\) a tick, \(n\) the ticks a decision lasted and \(\ell\) the number of
