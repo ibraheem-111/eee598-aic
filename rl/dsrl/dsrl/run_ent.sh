@@ -1,18 +1,19 @@
 #!/usr/bin/env bash
-# DSRL ±1.5, recommended reward, DSRL paper entropy setting (dsrl/sac_fix/), 3 seeds; pre-registered in docs/STATUS.md
+# DSRL ±1.5, recommended reward, DSRL paper entropy setting (dsrl/sac_fix/), 3 seeds; pre-registered in README.md, Pre-registrations
 # (2026-11-21). Smoke test (2 boards, seed 30599): both episodes with the recommended reward AND the server must log
 # the patch; then 3 seeds in parallel (AIC_ENV 0-2), then one eval batch (dsrl/eval_plan_dsrl_b1.5_rec_ent.sh).
 # Hard stop: the whole run is killed at Sunday 2026-11-22 13:30 (presentation prep cut-off 14:00).
-#   setsid nohup sg docker -c "flock /tmp/eee598_gpu.lock dsrl/run_ent.sh" > logs/dsrl_b1.5_rec_ent.log 2>&1 &
+#   setsid nohup sg docker -c "flock $GPU_LOCK dsrl/run_ent.sh" > logs/dsrl_b1.5_rec_ent.log 2>&1 &
 set -uo pipefail
-HERE="$(cd "$(dirname "$0")/.." && pwd)"; AIC="$HOME/eee598-aic"; LOGS="$HOME/excavation/src/EEE598_RL/logs"
+. "$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)/paths.sh"   # AIC_ROOT, AIC_DATA, RUNS_DIR, LOGS_DIR, DSRL
+HERE="$(cd "$(dirname "$0")/.." && pwd)"; AIC="$AIC_ROOT"; LOGS="$LOGS_DIR"
 say() { echo "$(date '+%F %T') $*"; }
 left=$(( $(date -d '2026-11-22 13:30' +%s) - $(date +%s) )); [ "$left" -gt 0 ] || { say "past the cut-off, not started"; exit 1; }
 export SAC_FIX=paper
 S="$AIC/outputs/rl/dsrl_ent_smoke"; rm -rf "$S"
 ( export AIC_SAC_FIX=paper PYTHONPATH="$HERE/dsrl/sac_fix"
-  cd "$AIC" && AIC_ENV=0 RL_MODE=noise RL_NOISE_BOUND=1.5 RL_PORT_DETECTOR="$HOME/aic_data/hf_models/aic-port-detector" \
-    RL_POLICY=aic_dsrl.RunRecReward "$HOME/excavation/src/EEE598_RL/bin/aic-clean" "$HERE/dsrl/rl_train_bound.sh" \
+  cd "$AIC" && AIC_ENV=0 RL_MODE=noise RL_NOISE_BOUND=1.5 RL_PORT_DETECTOR="$AIC_DATA/hf_models/aic-port-detector" \
+    RL_POLICY=aic_dsrl.RunRecReward "$DSRL/bin/aic-clean" "$HERE/dsrl/rl_train_bound.sh" \
     dsrl_ent_smoke outputs/train/xvla-aic-v4 1 2 30599 ) > "$LOGS/dsrl_ent_smoke.log" 2>&1
 "$AIC/scripts/aic_env_stop.sh" 0 >/dev/null 2>&1
 n=$(grep -c '"recommended"' "$S/agent/episodes.jsonl" 2>/dev/null || echo 0)

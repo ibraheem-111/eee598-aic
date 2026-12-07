@@ -28,6 +28,7 @@ Sensitivity: the face threshold at 5 and 20 mm.
 
     .venv/bin/python reward_analysis/e3_offsets.py   # → results/e3_offsets.csv, e3_failure_classes.csv, e3_offsets.md
 """
+import os
 import json
 import re
 from pathlib import Path
@@ -37,11 +38,13 @@ import pandas as pd
 import yaml
 
 from reward_features import ENTRANCE_DEPTH, XY_TOL, geometry
+AIC_ROOT = Path(os.environ.get("AIC_ROOT", Path(__file__).resolve().parents[3]))
+RUNS_DIR = Path(os.environ.get("RUNS_DIR", AIC_ROOT / "outputs/runs"))
 
 HERE = Path(__file__).resolve().parent
 R = HERE / "results"
-RUNS = Path.home() / "excavation/src/EEE598_RL/runs"
-AIC = Path.home() / "eee598-aic"
+RUNS = RUNS_DIR
+AIC = AIC_ROOT
 FACE_MM, ALT_FACE = 10.0, (5.0, 20.0)
 ROWS = [("Base X-VLA v4 (4 batches)", ["repro", "b15", "rec", "ent"], r"^xvla-aic-v4$"),
         ("Recap v1 retrained, 3 seeds", ["repro"], r"^xvla-recap-v1-repro-s\d-ckpt$"),

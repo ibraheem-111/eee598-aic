@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Copy of ibraheem-111/eee598-aic scripts/rl_train.sh @ e83ad59 (his repo untouched). Two changes only:
-# ROOT points at ~/eee598-aic, and RL_NOISE_BOUND=<sd> is passed to the server as --rl-noise-bound (default 1.5).
+# ROOT points at $AIC_ROOT, and RL_NOISE_BOUND=<sd> is passed to the server as --rl-noise-bound (default 1.5).
 # Added 2026-11-18: RL_POLICY=<module.Class> picks the policy node (default aic_smolvla.RunResidualRL, his);
 # dsrl/policy (aic_dsrl.RunRecReward = the recommended reward) is put on PYTHONPATH for it.
 # Residual RL (policy/aic_smolvla/rl_agent.py) on top of a frozen checkpoint, in rounds of random boards.
@@ -17,10 +17,11 @@
 # instead of random boards (N must match its trial count). RL_PORT_DETECTOR=<dir> gives the actor the camera
 # port estimate (aic_smolvla.port_estimator). RL_MODE=noise runs DSRL (the actor picks the base policy's
 # flow-matching start noise) instead of a residual. Hold the GPU lock:
-#   flock /tmp/eee598_gpu.lock scripts/rl_train.sh ...
+#   flock "$GPU_LOCK" scripts/rl_train.sh ...
 # Parallel environments: scripts/rl_parallel.sh starts one rl_train.sh per AIC_ENV.
 set -uo pipefail
-ROOT="$HOME/eee598-aic"
+. "$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)/paths.sh"   # AIC_ROOT, AIC_DATA, RUNS_DIR, LOGS_DIR, DSRL
+ROOT="$AIC_ROOT"
 NAME="${1:?run name}"; CKPT="${2:?checkpoint}"; ROUNDS="${3:-10}"; N="${4:-20}"; SEED0="${5:-300}"
 RUN="$ROOT/outputs/rl/$NAME"; mkdir -p "$RUN/agent"
 # AIC_ENV=i: run in parallel environment i (own ports, ROS domain, Gazebo partition; scripts/aic_env.sh)

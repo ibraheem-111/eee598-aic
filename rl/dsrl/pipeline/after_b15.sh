@@ -1,13 +1,14 @@
 #!/usr/bin/env bash
 # GPU queue after the DSRL ±1.5 run (2026-11-19..20). Waits for the GPU lock that dsrl/run_b15.sh holds.
-#   setsid nohup sg docker -c "flock /tmp/eee598_gpu.lock pipeline/after_b15.sh" > logs/after_b15.log 2>&1 &
+#   setsid nohup sg docker -c "flock $GPU_LOCK pipeline/after_b15.sh" > logs/after_b15.log 2>&1 &
 # R: reproduction of Ibraheem's results table (recap_repro/PREREG.md): retrain Recap v1 (his recipe: aic-recap-v1,
 #    20k steps from xvla-aic-v4) with seeds 1-3, then one eval batch, 12 boards x 3 each: v4, his recap-v1, the 3
 #    retrained seeds, his residual SAC agent (Nov 12) and his X-VLA with the port estimate in its state.
 # D: DSRL ±1.5 with the recommended reward, 6 seeds (dsrl/PREREG_rec.md, dsrl/run_rec.sh).
 set -uo pipefail
-HERE="$(cd "$(dirname "$0")/.." && pwd)"; BASE="$HOME/excavation/src/EEE598_RL"; LOGS="$BASE/logs"
-AIC="$HOME/eee598-aic"; CLEAN="$BASE/bin/aic-clean"; STEPS=20000
+. "$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)/paths.sh"   # AIC_ROOT, AIC_DATA, RUNS_DIR, LOGS_DIR, DSRL
+HERE="$(cd "$(dirname "$0")/.." && pwd)"; LOGS="$LOGS_DIR"
+AIC="$AIC_ROOT"; CLEAN="$DSRL/bin/aic-clean"; STEPS=20000
 say() { echo "$(date '+%F %T') $*"; }
 grep -q "b1.5 all done" "$LOGS/dsrl_b1.5.log" || say "warning: ±1.5 log has no 'b1.5 all done'; going on"
 

@@ -16,8 +16,8 @@ Frames, actions, states and demo labels (all positive) are untouched: only each 
 ("<prompt> Advantage: positive|negative") changes, so the videos are reused as hard links.
 The value function also sees the 20 rollouts recorded without force/torque (no frames in the dataset), as before.
 
-    .venv/bin/python recap_fixed/relabel_recap.py --src ~/aic_data/hf/aic-recap-v2 \
-        --rollouts ~/aic_data/rollouts --out ~/aic_data/hf/aic-recap-fixed
+    .venv/bin/python recap_fixed/relabel_recap.py --src $AIC_DATA/hf/aic-recap-v2 \
+        --rollouts $AIC_DATA/rollouts --out $AIC_DATA/hf/aic-recap-fixed
 Writes reward_analysis/results/recap_labels<tag>.csv (per chunk, old vs new) and prints the label counts.
 
 Round 2 (2026-11-17): the raw demos aren't on the lab PC, so round-2 rollouts are built without demos

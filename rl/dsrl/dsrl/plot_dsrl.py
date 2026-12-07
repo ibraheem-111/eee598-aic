@@ -9,16 +9,19 @@ seeds 500-514) is a reference line, not a paired comparison.
     .venv/bin/python dsrl/plot_dsrl.py [--bound 5]
 Writes reward_analysis/results/dsrl_b<bound>_curves.png and dsrl_b<bound>_curves.csv.
 """
+import os
 import argparse
 import json
 from pathlib import Path
 
 import numpy as np
 import pandas as pd
+AIC_ROOT = Path(os.environ.get("AIC_ROOT", Path(__file__).resolve().parents[3]))
+AIC_DATA = Path(os.environ.get("AIC_DATA", AIC_ROOT / "data"))
 
-AIC = Path.home() / "eee598-aic"
+AIC = AIC_ROOT
 OUT = Path(__file__).resolve().parents[1] / "reward_analysis/results"
-NOV15 = Path.home() / "excavation/src/EEE598_RL/aic_data/rl_agents/dsrl_xvla/episodes.jsonl"
+NOV15 = AIC_DATA / "rl_agents/dsrl_xvla/episodes.jsonl"
 W = 20
 
 

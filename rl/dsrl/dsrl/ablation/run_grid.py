@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Run the pre-registered SAC ablation grid (docs/STATUS.md 2026-11-21): variants a-e then f1, f2, seeds 0-9, 300
+"""Run the pre-registered SAC ablation grid (README.md, Pre-registrations 2026-11-21): variants a-e then f1, f2, seeds 0-9, 300
 episodes each, CPU only at nice 19, 2 threads per run. While the fixed-entropy DSRL run (logs/dsrl_b1.5_rec_ent.log)
 is still going: at most 2 runs, pinned to CPUs 6,7,14,15 (2 physical cores), so the sims keep 12 logical CPUs
 (changed 2026-11-21 20:55 from 4 unpinned runs, which slowed the training rounds from ~23 to ~34 min); 10 unpinned after
@@ -11,10 +11,12 @@ Stops starting new runs after STOP (Sunday 10:00) and reports what was cut.
 import csv, os, re, subprocess, time
 from datetime import datetime
 from pathlib import Path
+AIC_ROOT = Path(os.environ.get("AIC_ROOT", Path(__file__).resolve().parents[4]))
+LOGS_DIR = Path(os.environ.get("LOGS_DIR", AIC_ROOT / "logs"))
 HOME = Path.home(); HERE = Path(__file__).resolve().parent
-PY = HOME / "eee598-aic/external/lerobot/.venv/bin/python"
-RUNLOG = HOME / "excavation/src/EEE598_RL/logs/dsrl_b1.5_rec_ent.log"
-LOGS = HOME / "excavation/src/EEE598_RL/logs/ablation"; LOGS.mkdir(parents=True, exist_ok=True)
+PY = AIC_ROOT / "external/lerobot/.venv/bin/python"
+RUNLOG = LOGS_DIR / "dsrl_b1.5_rec_ent.log"
+LOGS = LOGS_DIR / "ablation"; LOGS.mkdir(parents=True, exist_ok=True)
 STOP = datetime(2026, 11, 22, 10, 0)
 jobs = [(v, s) for v in ("a", "b", "c", "d", "e") for s in range(10)] + [(v, s) for v in ("f1", "f2") for s in range(10)]
 jobs.sort(key=lambda j: (0 if j[0] in "abcde" else 1, j[1], j[0]))  # interleave seeds so partial grids stay balanced
@@ -57,7 +59,7 @@ while queue or running or deferred:
                "--episodes", "300", "--threads", "2"]
         if not ent_done:
             cmd = ["taskset", "-c", PIN] + cmd
-        running[(v, s)] = subprocess.Popen(cmd, cwd=HOME / "eee598-aic/policy",
+        running[(v, s)] = subprocess.Popen(cmd, cwd=AIC_ROOT / "policy",
                                            stdout=open(LOGS / f"{v}_s{s}.log", "w"), stderr=subprocess.STDOUT)
         say(f"started {(v, s)} (cap {cap})")
     time.sleep(30)

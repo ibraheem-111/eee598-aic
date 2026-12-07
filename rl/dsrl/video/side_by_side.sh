@@ -3,8 +3,9 @@
 # frame, plus one reel of all boards.
 #   video/side_by_side.sh <label> <policy A> <policy B> [boards...]   (default: every board both have)
 set -uo pipefail
+. "$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)/paths.sh"   # AIC_ROOT, AIC_DATA, RUNS_DIR, LOGS_DIR, DSRL
 LABEL="${1:?label}"; A="${2:?policy A}"; B="${3:?policy B}"; shift 3
-MEDIA="${RUNS:-$HOME/excavation/src/EEE598_RL/runs}/videos/$LABEL/mp4"; OUT="$MEDIA/side_${A}_vs_${B}"; mkdir -p "$OUT"
+MEDIA="${RUNS:-$RUNS_DIR}/videos/$LABEL/mp4"; OUT="$MEDIA/side_${A}_vs_${B}"; mkdir -p "$OUT"
 boards=("$@")
 [ ${#boards[@]} -gt 0 ] || boards=($(ls "$MEDIA"/"${A}"_b*.mp4 | sed -E 's/.*_b([0-9]+)\.mp4/\1/'))
 list="$OUT/reel.txt"; : > "$list"

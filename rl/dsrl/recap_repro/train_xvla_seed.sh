@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Copy of ibraheem-111/eee598-aic scripts/train_xvla.sh @ e83ad59 (his repo untouched). Two changes only: ROOT points
-# at ~/eee598-aic, and SEED=<n> is passed to lerobot-train as --seed (his runs used the default, 1000).
-#   SEED=1 XVLA_BASE=~/eee598-aic/outputs/train/xvla-aic-v4 recap_repro/train_xvla_seed.sh <run_name> <dataset_dir> [steps]
+# at $AIC_ROOT, and SEED=<n> is passed to lerobot-train as --seed (his runs used the default, 1000).
+#   SEED=1 XVLA_BASE=$AIC_ROOT/outputs/train/xvla-aic-v4 recap_repro/train_xvla_seed.sh <run_name> <dataset_dir> [steps]
 # Fine-tune X-VLA (lerobot/xvla-base, 0.9B) on an AIC demo dataset (LeRobot venv, GPU).
 #   scripts/train_xvla.sh <run_name> <dataset_dir> [steps]
 # e.g.
@@ -14,7 +14,8 @@
 # camera port estimate (scripts/add_port_state.py) aic_context.json records the detector the server must use.
 # Checkpoint: outputs/train/<run_name>/checkpoints/last/pretrained_model
 set -euo pipefail
-ROOT="$HOME/eee598-aic"
+. "$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)/paths.sh"   # AIC_ROOT, AIC_DATA, RUNS_DIR, LOGS_DIR, DSRL
+ROOT="$AIC_ROOT"
 NAME="${1:?run name}"; DATA="$(realpath "${2:?dataset dir}")"; STEPS="${3:-60000}"
 source "$ROOT/external/lerobot/.venv/bin/activate"
 lerobot-train \

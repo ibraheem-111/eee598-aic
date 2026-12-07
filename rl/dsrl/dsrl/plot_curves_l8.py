@@ -12,6 +12,7 @@ seed's total); × marks where each seed stops. Seeds = independent processes (ag
 
     .venv/bin/python dsrl/plot_curves_l8.py     # → reward_analysis/results/dsrl_b1.5_curves_l8.png / .csv
 """
+import os
 import json
 from pathlib import Path
 
@@ -20,8 +21,9 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
+AIC_ROOT = Path(os.environ.get("AIC_ROOT", Path(__file__).resolve().parents[3]))
 
-AIC = Path.home() / "eee598-aic/outputs/rl"
+AIC = AIC_ROOT / "outputs/rl"
 OUT = Path(__file__).resolve().parents[1] / "reward_analysis/results"
 W = 20
 INK, MUTED, GRID = "#14213D", "#5B6472", "#E4E1D8"

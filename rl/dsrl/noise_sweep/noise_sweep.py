@@ -14,20 +14,22 @@ to 6 cm/s (contract.clip_twist), summed x 0.1 s -> displacement (mm). Ports inse
 axial = z. Spread across the 32 samples per frame: std per axis, lateral std sqrt(sx^2 + sy^2), and the lateral
 range (largest pairwise x/y distance).
 
-    external/lerobot/.venv/bin/python noise_sweep.py --ckpt ~/eee598-aic/outputs/train/xvla-aic-v4 \
-        --data ~/aic_data/hf/aic-cheatcode-v4-xvla --out reward_analysis/results/noise_sweep_xvla-aic-v4.csv
+    external/lerobot/.venv/bin/python noise_sweep.py --ckpt $AIC_ROOT/outputs/train/xvla-aic-v4 \
+        --data $AIC_DATA/hf/aic-cheatcode-v4-xvla --out reward_analysis/results/noise_sweep_xvla-aic-v4.csv
 """
 
+import os
 import argparse
 import json
 import sys
 import time
 from pathlib import Path
+AIC_ROOT = Path(os.environ.get("AIC_ROOT", Path(__file__).resolve().parents[3]))
 
 import numpy as np
 import torch
 
-AIC = Path.home() / "eee598-aic"
+AIC = AIC_ROOT
 sys.path.insert(0, str(AIC / "policy"))
 from aic_smolvla import contract  # noqa: E402
 from aic_smolvla.server import SmolVLAServer  # noqa: E402

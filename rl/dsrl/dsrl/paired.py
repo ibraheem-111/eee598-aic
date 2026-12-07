@@ -13,7 +13,7 @@ mean over boards of the per-board difference.
   two-way : boards resampled as in `paired` AND the seeds of each side resampled with replacement (when >= 2), so the
             CI also covers seed-to-seed variation. Added for the 6-seed run; reported, not part of the rule.
 Percentile 95% CIs, 10,000 reps, rng seed 0. With 12 clusters the percentile CI is approximate (tends to be narrow).
-Writes reward_analysis/results/<name>.csv.
+Writes reward_analysis/results/<name>.csv (or --out-dir/<name>.csv).
 """
 import argparse
 from pathlib import Path
@@ -31,6 +31,7 @@ def main():
     ap.add_argument("--base", nargs="+", required=True)
     ap.add_argument("--policy", nargs="+", required=True)
     ap.add_argument("--name", required=True)
+    ap.add_argument("--out-dir", type=Path, default=R, help="where <name>.csv goes (default reward_analysis/results)")
     a = ap.parse_args()
     d = pd.read_csv(a.episodes)
     bas = {c: d[d.checkpoint == c] for c in a.base}
@@ -73,7 +74,8 @@ def main():
     out.insert(0, "base", "+".join(a.base)); out.insert(1, "policy", "+".join(a.policy))
     out["base_mean"] = round(float(bmean.mean()), 2); out["policy_mean"] = round(float(smean.mean()), 2)
     out["boards"] = B; out["n_base"] = len(base); out["n_policy"] = sum(len(g) for g in pol.values())
-    out.to_csv(R / f"{a.name}.csv", index=False)
+    a.out_dir.mkdir(parents=True, exist_ok=True)
+    out.to_csv(a.out_dir / f"{a.name}.csv", index=False)
     print(out.to_string(index=False))
     if S > 1:
         per = {c: round(float(m.mean()), 2) for c, m in zip(pol, smean)}

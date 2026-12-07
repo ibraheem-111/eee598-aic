@@ -3,7 +3,7 @@
 
 - from the training log (episodes.jsonl): median critic loss over the first and last 20 episodes, entropy
   temperature alpha at the start and end;
-- from the saved agent (agent.pt + buffer.npz, ~/aic_data/dsrl_agents/<name>): on 512 states drawn from its own
+- from the saved agent (agent.pt + buffer.npz, $AIC_DATA/dsrl_agents/<name>): on 512 states drawn from its own
   replay buffer, the policy's log-probability (minus the entropy), alpha * logp (the entropy term in the critic
   target), the critic's Q value, and the per-step reward in the buffer.
 
@@ -15,10 +15,11 @@ If |alpha * logp| and Q are orders of magnitude larger than the reward, the crit
 the reward has almost no say in the actor's update. Ibraheem's agent code (eee598-aic policy/aic_smolvla/rl_agent.py
 @ e83ad59) uses target_entropy = -act_dim: -600 for DSRL (30 x 20 noise), -3 for the residual agent.
 
-Needs torch: run with the LeRobot venv, from ~/eee598-aic/policy (imports his Actor / mlp unchanged):
-    cd ~/eee598-aic/policy && ~/lerobot/.venv/bin/python ~/eee598-aic-dsrl/dsrl/sac_health.py
+Needs torch: run with the LeRobot venv, from $AIC_ROOT/policy (imports his Actor / mlp unchanged):
+    cd $AIC_ROOT/policy && $AIC_ROOT/external/lerobot/.venv/bin/python $AIC_ROOT/rl/dsrl/dsrl/sac_health.py
 Writes reward_analysis/results/sac_health.csv.
 """
+import os
 import csv
 import json
 import statistics as st
@@ -30,14 +31,15 @@ import torch
 
 sys.path.insert(0, str(Path.cwd()))
 from aic_smolvla.rl_agent import PRIV_DIM, Actor, mlp  # noqa: E402
+AIC_ROOT = Path(os.environ.get("AIC_ROOT", Path(__file__).resolve().parents[3]))
 
 HOME = Path.home()
 AGENTS = HOME / "aic_data/dsrl_agents"
-LOGS = {**{f"dsrl-xvla-b1.5-s{i}": HOME / f"eee598-aic/outputs/rl/dsrl_b1.5_s{i}/agent/episodes.jsonl" for i in range(6)},
-        **{f"dsrl-xvla-b1.5-rec-s{i}": HOME / f"eee598-aic/outputs/rl/dsrl_b1.5_rec_s{i}/agent/episodes.jsonl"
+LOGS = {**{f"dsrl-xvla-b1.5-s{i}": AIC_ROOT / f"outputs/rl/dsrl_b1.5_s{i}/agent/episodes.jsonl" for i in range(6)},
+        **{f"dsrl-xvla-b1.5-rec-s{i}": AIC_ROOT / f"outputs/rl/dsrl_b1.5_rec_s{i}/agent/episodes.jsonl"
            for i in range(6)},
-        **{f"dsrl-xvla-b5-s{i}": HOME / f"eee598-aic/outputs/rl/dsrl_b5_s{i}/agent/episodes.jsonl" for i in range(3)},
-        **{f"dsrl-xvla-b1.5-rec-ent-s{i}": HOME / f"eee598-aic/outputs/rl/dsrl_b1.5_rec_ent_s{i}/agent/episodes.jsonl"
+        **{f"dsrl-xvla-b5-s{i}": AIC_ROOT / f"outputs/rl/dsrl_b5_s{i}/agent/episodes.jsonl" for i in range(3)},
+        **{f"dsrl-xvla-b1.5-rec-ent-s{i}": AIC_ROOT / f"outputs/rl/dsrl_b1.5_rec_ent_s{i}/agent/episodes.jsonl"
            for i in range(3)},
         "dsrl-xvla-b1.5-nov15": HOME / "aic_data/rl_agents/dsrl_xvla/episodes.jsonl",
         "residual-xvla-nov12": HOME / "aic_data/rl_agents/residual_xvla/episodes.jsonl"}

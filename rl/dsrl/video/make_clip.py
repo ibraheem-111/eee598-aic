@@ -4,17 +4,18 @@ wrist cameras, using Ibraheem's scripts/make_video.py (imported, not changed). T
 board, task, time, and the outcome as the scorer sees it (correct port / WRONG port / no insertion, official score).
 Set CLIP_BOARD (e.g. "eval board 6") when every trial of the run is the same board: the caption then reads
 "<CLIP_BOARD>, recording <n> of <N>" instead of "board <n>" (file names unchanged). LeRobot venv:
-    ~/eee598-aic/external/lerobot/.venv/bin/python video/make_clip.py <run dir> <mp4 dir>
+    $AIC_ROOT/external/lerobot/.venv/bin/python video/make_clip.py <run dir> <mp4 dir>
 """
 import json
 import os
 import sys
 from pathlib import Path
+AIC_ROOT = Path(os.environ.get("AIC_ROOT", Path(__file__).resolve().parents[3]))
 
 import numpy as np
 import yaml
 
-sys.path.insert(0, str(Path.home() / "eee598-aic/scripts"))
+sys.path.insert(0, str(AIC_ROOT / "scripts"))
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "reward_analysis"))
 import make_video as mv  # noqa: E402
 from reward_features import insertion_kind  # noqa: E402

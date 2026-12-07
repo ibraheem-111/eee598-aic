@@ -13,12 +13,13 @@ Metrics on 512 states drawn from the agent's own replay buffer (torch seed 0):
   reward_mean, reward_abs mean reward and mean |reward| of the same transitions;  target_over_reward = target_abs / reward_abs
 
     # live, during dsrl/run_ent.sh: one row per finished training round (scoring.yaml present, agent.pt quiet ≥ 15 s)
-    cd ~/eee598-aic/policy && CUDA_VISIBLE_DEVICES= ~/eee598-aic/external/lerobot/.venv/bin/python \
-        ~/eee598-aic-dsrl/dsrl/sac_rounds.py watch     # → reward_analysis/results/sac_rounds_ent.csv
+    cd $AIC_ROOT/policy && CUDA_VISIBLE_DEVICES= $AIC_ROOT/external/lerobot/.venv/bin/python \
+        $AIC_ROOT/rl/dsrl/dsrl/sac_rounds.py watch     # → reward_analysis/results/sac_rounds_ent.csv
     # final agents of the earlier runs (his setting), same metrics
     ... sac_rounds.py final                            # → reward_analysis/results/sac_final_targets.csv
     ... sac_rounds.py bellman   # fixed-point check of his soft Bellman target → results/sac_bellman_check.csv
 """
+import os
 import csv
 import sys
 import time
@@ -29,11 +30,13 @@ import torch
 
 sys.path.insert(0, str(Path.cwd()))
 from aic_smolvla.rl_agent import PRIV_DIM, Actor, mlp  # noqa: E402
+AIC_ROOT = Path(os.environ.get("AIC_ROOT", Path(__file__).resolve().parents[3]))
+LOGS_DIR = Path(os.environ.get("LOGS_DIR", AIC_ROOT / "logs"))
 
 HOME = Path.home()
 RES = Path(__file__).resolve().parents[1] / "reward_analysis/results"
 GAMMA = 0.97  # his ResidualSAC default; server.py doesn't override it
-LOG = HOME / "excavation/src/EEE598_RL/logs/dsrl_b1.5_rec_ent.log"
+LOG = LOGS_DIR / "dsrl_b1.5_rec_ent.log"
 
 
 def metrics(agent_dir, backup_entropy):
@@ -93,7 +96,7 @@ def watch():
         done = {(r["seed"], r["round"]) for r in rows}
     while True:
         for s in range(3):
-            run = HOME / f"eee598-aic/outputs/rl/dsrl_b1.5_rec_ent_s{s}"
+            run = AIC_ROOT / f"outputs/rl/dsrl_b1.5_rec_ent_s{s}"
             for rd in sorted(run.glob("round_*")):
                 key = (str(s), rd.name)
                 ag = run / "agent/agent.pt"

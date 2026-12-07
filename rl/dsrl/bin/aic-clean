@@ -1,0 +1,8 @@
+#!/usr/bin/env bash
+# Run a command without the host's ROS 2 Jazzy (sourced in ~/.bashrc), with pixi on PATH, for the AIC (Kilted) stack.
+#   aic-clean scripts/record_demos.sh 1 30001
+strip() { tr ':' '\n' <<<"$1" | grep -v '/opt/ros/' | paste -sd:; }
+export PATH="$HOME/.pixi/bin:$HOME/.local/bin:$(strip "$PATH")" LD_LIBRARY_PATH="$(strip "${LD_LIBRARY_PATH:-}")" PYTHONPATH="$(strip "${PYTHONPATH:-}")"
+unset AMENT_PREFIX_PATH CMAKE_PREFIX_PATH COLCON_PREFIX_PATH ROS_DISTRO ROS_VERSION ROS_PYTHON_VERSION ROS_AUTOMATIC_DISCOVERY_RANGE
+export PIXI_FROZEN=true DBX_CONTAINER_MANAGER=docker DISPLAY="${DISPLAY:-:1}"   # :1 = this PC's X server (no :0)
+exec "$@"

@@ -4,7 +4,8 @@
 # run and lower the grid's cap by one (/tmp/eee598_ablation_cap), so the freed memory is not refilled. The grid
 # defers the killed run until the DSRL run ends. After a kill, wait 120 s before acting again. Kills nothing else.
 # Exits when the DSRL run's log says it is done.
-LOG=~/excavation/src/EEE598_RL/logs/dsrl_b1.5_rec_ent.log; CAP=/tmp/eee598_ablation_cap
+. "$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)/paths.sh"   # AIC_ROOT, AIC_DATA, RUNS_DIR, LOGS_DIR, DSRL
+LOG=$LOGS_DIR/dsrl_b1.5_rec_ent.log; CAP=/tmp/eee598_ablation_cap
 while ! grep -qE "ent all done|HARD STOP" "$LOG"; do
   a=$(awk '/MemAvailable/{print int($2/1024)}' /proc/meminfo)
   p=$(awk '/^some/{split($3,x,"="); print x[2]}' /proc/pressure/memory)

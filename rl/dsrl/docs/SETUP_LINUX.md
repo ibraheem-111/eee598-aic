@@ -2,19 +2,17 @@
 
 Target: Ubuntu 24.04 with an NVIDIA GPU (the lab PC has an RTX 5070 Ti; Ibraheem's dev machine is an RTX 5070,
 so his README applies directly). This page is the README of `eee598-aic` plus what we learned getting it to run
-on a fresh machine (`SETUP_WSL.md`). Tested on the lab PC on 2026-11-16 (numbers in `STATUS.md`); what differed from the steps below is at the end.
+on a fresh machine (`SETUP_WSL.md`). Tested on the lab PC on 2026-11-16; what differed from the steps below is at the end.
 
-On the lab PC these live in `~/excavation/src/EEE598_RL/` with symlinks at the `$HOME` paths below (setup logs
-in `~/excavation/src/EEE598_RL/logs`). Paths as used in the docs:
+Paths below use the variables from `rl/dsrl/paths.sh` (each can be overridden from the environment):
 
 | Path | What |
 |---|---|
-| `~/eee598-aic-dsrl` | this repo (reward analysis, status, agent guide) |
-| `~/eee598-aic` | Ibraheem's repo: simulator scripts, policy server, RL code (private; Chinmay is a collaborator) |
-| `~/ws_aic/src/aic` | AIC toolkit @ `e914548` (linked as `~/eee598-aic/external/aic`) |
-| `~/lerobot` | LeRobot @ `e0d5021` (linked as `~/eee598-aic/external/lerobot`) |
-| `~/dsrl_pi0` | DSRL for π₀ + `dsrl_custom` (optional here) |
-| `~/aic_data` | downloaded rollout logs (`scripts/fetch_rollouts.py`) |
+| `$AIC_ROOT` | this repo (`eee598-aic`): simulator scripts, policy server, RL code |
+| `$AIC_ROOT/rl/dsrl` | the DSRL, reward-analysis and seeded-evaluation code (`$DSRL`) |
+| `$AIC_ROOT/external/aic` | AIC toolkit @ `e914548` |
+| `$AIC_ROOT/external/lerobot` | LeRobot @ `e0d5021` |
+| `$AIC_DATA` | downloaded data: rollout logs (`scripts/fetch_rollouts.py`), port detector, DSRL agents |
 
 ## 0. Check what's there
 
@@ -56,8 +54,7 @@ export DBX_CONTAINER_MANAGER=docker
 export PIXI_FROZEN=true     # AIC's pixi.lock @ e914548 is stale vs pixi.toml: a re-solve fails (opencv 5.0 vs lerobot 0.5.1)
 X
 . ~/.bashrc
-git clone https://github.com/Chinmay-Prashanth/eee598-aic-dsrl.git ~/eee598-aic-dsrl
-git clone https://github.com/ibraheem-111/eee598-aic.git ~/eee598-aic && cd ~/eee598-aic
+git clone https://github.com/ibraheem-111/eee598-aic.git && cd eee598-aic && export AIC_ROOT="$PWD" && . rl/dsrl/paths.sh
 # AIC + LeRobot at the pinned commits, linked into external/ (scripts/setup.sh does this too, but also clones Isaac Lab,
 # several GB, only needed for teleop). Run setup.sh instead if Isaac Lab is wanted.
 grep -E '^(aic|lerobot) ' external.lock | while read -r name url commit path; do path="${path/#\~/$HOME}"
@@ -72,12 +69,12 @@ distrobox enter -r aic_eval -- true                                             
 uv pip install --python external/lerobot/.venv/bin/python mcap mcap-ros2-support       # needed by the bag-extraction scripts
 external/lerobot/.venv/bin/hf download muhammad-ibraheem/xvla-recap-v1 --local-dir outputs/train/xvla-recap-v1
 ```
-If `external.lock` in `eee598-aic` has moved past these commits, use its pins and note it in `STATUS.md`.
+If `external.lock` in `eee598-aic` has moved past these commits, use its pins and note it in the README.
 
 ## 3. Checks
 
 ```bash
-cd ~/eee598-aic
+cd $AIC_ROOT
 external/lerobot/.venv/bin/python -c "import torch; print(torch.cuda.get_device_name(0))"
 # simulator alone (Ctrl-C to stop); then in another terminal: nvidia-smi must list component_container
 # (eee598-aic notes: without the distrobox NVIDIA init, Gazebo CPU-renders at ~2% real time)
@@ -88,13 +85,13 @@ scripts/run_sim.sh gazebo_gui:=false launch_rviz:=false ground_truth:=true start
 ## 4. Smoke tests (repo scripts, unmodified)
 
 ```bash
-cd ~/eee598-aic
+cd $AIC_ROOT
 scripts/record_demos.sh 1 30001          # CheatCode: expect "inserted=True" and total ~90 (WSL: 93.17)
 AIC_RL_ZERO_RESIDUAL=1 AIC_RECORD_DIR=$HOME/smoke/xvla \
   scripts/rl_train.sh smoke_xvla outputs/train/xvla-recap-v1 1 1 30002          # X-VLA (WSL: 37.15)
-cd ~/eee598-aic-dsrl
+cd $DSRL
 python reward_analysis/compare_replica.py \
-  --scoring ~/eee598-aic/outputs/rl/smoke_xvla/round_000_s30002/scoring.yaml --episodes ~/smoke/xvla
+  --scoring $AIC_ROOT/outputs/rl/smoke_xvla/round_000_s30002/scoring.yaml --episodes ~/smoke/xvla
 ```
 `rl_train.sh` prints "Killed" for the server at the end of a round: that's its own cleanup (`kill -9` on the
 process group), not an OOM. "episodes.jsonl: No such file" is expected with `AIC_RL_ZERO_RESIDUAL=1`.
@@ -109,8 +106,8 @@ expects. The Pixi lock (`PIXI_FROZEN`) and `mcap` fixes apply everywhere.
 
 - **Driver**: 595.99 (newer than the README's 580) works; leave it. `nvidia-container-toolkit` 1.20.2, Docker 29.10.
 - **ROS 2 Jazzy in `~/.bashrc`** (`source /opt/ros/jazzy/setup.bash`, for other projects) leaks `AMENT_PREFIX_PATH`,
-  `PATH` and `LD_LIBRARY_PATH` into AIC's Kilted pixi env. Run AIC things through `~/excavation/src/EEE598_RL/bin/aic-clean <cmd>`
-  (strips `/opt/ros/*`, sets `PIXI_FROZEN`, `DBX_CONTAINER_MANAGER`, `DISPLAY`) or `bin/aic-pixi ros2 ...`.
+  `PATH` and `LD_LIBRARY_PATH` into AIC's Kilted pixi env. Run AIC things through `$DSRL/bin/aic-clean <cmd>`
+  (strips `/opt/ros/*`, sets `PIXI_FROZEN`, `DBX_CONTAINER_MANAGER`, `DISPLAY`).
 - **No `:0` display**: the X server is `:1` (login screen). `glxinfo -B` in the container on `:1` shows the RTX 5070 Ti,
   NVIDIA 595.99. `aic-clean` sets `DISPLAY=:1`.
 - **Docker group without logging out**: `sg docker -c "<cmd>"` (or `newgrp docker` in a terminal).

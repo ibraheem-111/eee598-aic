@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Summarise the SAC ablation (pre-registered, docs/STATUS.md 2026-11-21): per-run blow-up flags, per-variant counts
+"""Summarise the SAC ablation (pre-registered, README.md, Pre-registrations 2026-11-21): per-run blow-up flags, per-variant counts
 and the pre-registered verdicts, and the L8 figure.
 
 Blow-up (per run, at episode 300): α ≥ 10 (mean of the last 20 episodes) or mean |min Q(s, a~π)| ≥ 1e5 (last

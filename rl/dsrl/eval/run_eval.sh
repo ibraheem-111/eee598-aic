@@ -6,18 +6,19 @@
 # Jobs = checkpoint x repeat (each job = all boards in the config), dealt round-robin to n parallel sim
 # environments (AIC_ENV=i: own Zenoh port, ROS domain, Gazebo partition, server port; scripts/aic_env.sh).
 # Outputs: $RUNS/<config>/<ckpt>_r<k>/ (episodes + manifest.json); round logs + scoring.yaml in
-# ~/eee598-aic/outputs/rl/eval_<config>_<ckpt>_r<k>/. Valid finished jobs are skipped; invalid ones (eval/check_job.py)
+# $AIC_ROOT/outputs/rl/eval_<config>_<ckpt>_r<k>/. Valid finished jobs are skipped; invalid ones (eval/check_job.py)
 # are moved to $RUNS/failed/ and rerun, up to 3 attempts.
-# DSRL agents: a name with a folder $AGENTS/<name>/ (agent.pt, buffer.npz, bound) is run as the frozen
+# DSRL agents: a name with a folder $AGENTS/<name>/ (agent.pt, bound, optional buffer.npz) is run as the frozen
 # xvla-aic-v4 plus that agent's deterministic actor (AIC_RL_EVAL=1: nothing trained or stored), RL_MODE=noise at
 # the stored bound, camera port estimate on, through dsrl/rl_train_bound.sh (rl_train.sh + the bound flag).
 # A folder with a file `mode` containing `residual` is a residual SAC agent instead (RL_MODE=residual, no bound,
 # the server's default residual scale 0.02 m/s, as in Ibraheem's rl_train.sh).
 set -uo pipefail
+. "$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)/paths.sh"   # AIC_ROOT, AIC_DATA, RUNS_DIR, LOGS_DIR, DSRL
 N="${1:?n envs}"; REPS="${2:?repeats}"; CONFIG="$(realpath "${3:?config}")"; shift 3
-AIC="${AIC:-$HOME/eee598-aic}"; RUNS="${RUNS:-$HOME/excavation/src/EEE598_RL/runs}"
-CLEAN="$HOME/excavation/src/EEE598_RL/bin/aic-clean"; HERE="$(cd "$(dirname "$0")" && pwd)"
-AGENTS="${AGENTS:-$HOME/aic_data/dsrl_agents}"; DET="${DET:-$HOME/aic_data/hf_models/aic-port-detector}"
+AIC="${AIC:-$AIC_ROOT}"; RUNS="${RUNS:-$RUNS_DIR}"
+CLEAN="$DSRL/bin/aic-clean"; HERE="$(cd "$(dirname "$0")" && pwd)"
+AGENTS="${AGENTS:-$AIC_DATA/dsrl_agents}"; DET="${DET:-$AIC_DATA/hf_models/aic-port-detector}"
 CNAME="$(basename "$CONFIG" .yaml)"; NB=$(grep -cE '^  trial_[0-9]+:' "$CONFIG")
 jobs=(); for ck in "$@"; do for ((k = 0; k < REPS; k++)); do jobs+=("$ck:$k"); done; done
 echo "$(date '+%F %T') ${#jobs[@]} jobs x $NB boards on $N envs: ${jobs[*]}"
@@ -54,7 +55,11 @@ PY
         mv "$AIC/outputs/rl/$name" "$f/rl_round"; find "$rec" -mindepth 1 -maxdepth 1 ! -name manifest.json -exec mv {} "$f/" \;
       fi
       if [ -d "$AGENTS/$ck" ]; then
-        mkdir -p "$AIC/outputs/rl/$name/agent"; cp "$AGENTS/$ck/agent.pt" "$AGENTS/$ck/buffer.npz" "$AIC/outputs/rl/$name/agent/"
+        mkdir -p "$AIC/outputs/rl/$name/agent"; cp "$AGENTS/$ck/agent.pt" "$AIC/outputs/rl/$name/agent/"
+        # The agent loader (policy/aic_smolvla/rl_agent.py) always reads buffer.npz. The published agents come without
+        # their replay buffers; the deterministic eval (AIC_RL_EVAL=1) never samples it, so an empty one is enough.
+        if [ -f "$AGENTS/$ck/buffer.npz" ]; then cp "$AGENTS/$ck/buffer.npz" "$AIC/outputs/rl/$name/agent/"
+        else "$AIC/external/lerobot/.venv/bin/python" "$HERE/empty_buffer.py" "$AIC/outputs/rl/$name/agent"; fi
         mode="$(cat "$AGENTS/$ck/mode" 2>/dev/null || echo noise)"; bound=""
         [ "$mode" = noise ] && bound="$(cat "$AGENTS/$ck/bound")"
         ( cd "$AIC" && AIC_ENV=$i AIC_RL_EVAL=1 RL_MODE="$mode" RL_NOISE_BOUND="$bound" RL_PORT_DETECTOR="$DET" \

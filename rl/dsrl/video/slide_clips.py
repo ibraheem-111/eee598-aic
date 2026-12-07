@@ -13,18 +13,21 @@ observer views (overview, side) above the left / center / right wrist cameras, h
     target port on the overview pane, projected from the episode's final TF, with the measured lateral offset.
 Encoding: H.264, yuv420p, 1280 px wide, CRF 23, preset veryfast, +faststart, no audio. Also writes a PNG of the
 final clip frame.
-    ~/eee598-aic/external/lerobot/.venv/bin/python video/slide_clips.py   # → deliverables/videos/
+    $AIC_ROOT/external/lerobot/.venv/bin/python video/slide_clips.py   # → deliverables/videos/
 """
+import os
 import json
 import math
 import subprocess
 import sys
 from pathlib import Path
+AIC_ROOT = Path(os.environ.get("AIC_ROOT", Path(__file__).resolve().parents[3]))
+RUNS_DIR = Path(os.environ.get("RUNS_DIR", AIC_ROOT / "outputs/runs"))
 
 import numpy as np
 import yaml
 
-sys.path.insert(0, str(Path.home() / "eee598-aic/scripts"))
+sys.path.insert(0, str(AIC_ROOT / "scripts"))
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "reward_analysis"))
 import make_video as mv  # noqa: E402
 from reward_features import ENTRANCE_DEPTH, geometry  # noqa: E402
@@ -32,7 +35,7 @@ from reward_features import ENTRANCE_DEPTH, geometry  # noqa: E402
 cv2 = mv.cv2
 REPO = Path(__file__).resolve().parents[1]
 OUT = REPO / "deliverables/videos"
-V = Path.home() / "excavation/src/EEE598_RL/runs/videos"
+V = RUNS_DIR / "videos"
 FPS, PRE, POST, LABEL_S, MOVE_M = 10, 1.0, 3.0, 2.0, 0.002
 # observer_cameras.py (Ibraheem): overview camera eye / look-at in the world frame, 960x540, hfov 1.15 rad;
 # robot base_link at (-0.2, 0.2, 1.14), yaw pi (checked: the projected TCP and port land on the gripper and port)

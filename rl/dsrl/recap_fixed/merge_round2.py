@@ -5,8 +5,8 @@ Both inputs come from relabel_recap.py run with the SAME value function (fitted 
 rounds), so the advantage threshold is shared. Merged with LeRobot's aggregate_datasets (task indices remapped,
 stats aggregated). Run in the LeRobot venv:
 
-    ~/eee598-aic/external/lerobot/.venv/bin/python recap_fixed/merge_round2.py \
-        ~/aic_data/hf/aic-recap-fixed-r2a ~/aic_data/hf/aic-r2-fixed --out ~/aic_data/hf/aic-recap-fixed-r2
+    $AIC_ROOT/external/lerobot/.venv/bin/python recap_fixed/merge_round2.py \
+        $AIC_DATA/hf/aic-recap-fixed-r2a $AIC_DATA/hf/aic-r2-fixed --out $AIC_DATA/hf/aic-recap-fixed-r2
 """
 
 import argparse

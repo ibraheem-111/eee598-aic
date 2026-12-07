@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""CPU ablation: what drives the SAC α / critic blow-up seen in every DSRL agent? (pre-registered in docs/STATUS.md,
+"""CPU ablation: what drives the SAC α / critic blow-up seen in every DSRL agent? (pre-registered in README.md, Pre-registrations,
 2026-11-21, "SAC ablation").
 
 Agent: Ibraheem's ResidualSAC (eee598-aic policy/aic_smolvla/rl_agent.py @ e83ad59), imported unchanged and built
@@ -26,10 +26,11 @@ episode's action dims with |a| > 0.95 (within 5% of the ±1.5 bound); every 10 e
 mean |min Q(s, a~π)|, mean Q, r̄, E[log π], Bellman fixed point (r̄ − γ α E[log π])/(1 − γ) (r̄/(1 − γ) without
 entropy backup).
 
-    cd ~/eee598-aic/policy && nice -n 19 ~/eee598-aic/external/lerobot/.venv/bin/python \
-        ~/eee598-aic-dsrl/dsrl/ablation/sac_ablation.py run --variant a --seed 0 --episodes 300 --threads 2
+    cd $AIC_ROOT/policy && nice -n 19 $AIC_ROOT/external/lerobot/.venv/bin/python \
+        $AIC_ROOT/rl/dsrl/dsrl/ablation/sac_ablation.py run --variant a --seed 0 --episodes 300 --threads 2
     ... sac_ablation.py selftest
 """
+import os
 import argparse
 import csv
 import math
@@ -37,12 +38,13 @@ import sys
 import tempfile
 import time
 from pathlib import Path
+AIC_ROOT = Path(os.environ.get("AIC_ROOT", Path(__file__).resolve().parents[4]))
 
 import numpy as np
 import torch
 import torch.nn.functional as F
 
-sys.path.insert(0, str(Path.home() / "eee598-aic/policy"))
+sys.path.insert(0, str(AIC_ROOT / "policy"))
 from aic_smolvla.rl_agent import ResidualSAC  # noqa: E402
 
 OUT = Path(__file__).resolve().parent / "results"

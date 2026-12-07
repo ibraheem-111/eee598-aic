@@ -1,12 +1,13 @@
 #!/usr/bin/env bash
 # Overnight GPU queue (2026-11-16): baseline eval retries -> DSRL noise sweep -> Recap with fixed labels (train,
 # eval) -> label-only control (train, eval). Run under the GPU lock so it starts when the running eval batch ends:
-#   setsid nohup sg docker -c "flock /tmp/eee598_gpu.lock pipeline/overnight.sh" > logs/overnight.log 2>&1 &
-# Every stage logs to ~/excavation/src/EEE598_RL/logs/<stage>.log; a failed stage is reported and the queue goes on
+#   setsid nohup sg docker -c "flock $GPU_LOCK pipeline/overnight.sh" > logs/overnight.log 2>&1 &
+# Every stage logs to $LOGS_DIR/<stage>.log; a failed stage is reported and the queue goes on
 # to the next one that doesn't depend on it.
 set -uo pipefail
-HERE="$(cd "$(dirname "$0")/.." && pwd)"; BASE="$HOME/excavation/src/EEE598_RL"; LOGS="$BASE/logs"
-AIC="$HOME/eee598-aic"; PY="$AIC/external/lerobot/.venv/bin/python"; CLEAN="$BASE/bin/aic-clean"
+. "$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)/paths.sh"   # AIC_ROOT, AIC_DATA, RUNS_DIR, LOGS_DIR, DSRL
+HERE="$(cd "$(dirname "$0")/.." && pwd)"; LOGS="$LOGS_DIR"
+AIC="$AIC_ROOT"; PY="$AIC/external/lerobot/.venv/bin/python"; CLEAN="$DSRL/bin/aic-clean"
 CONFIG="$AIC/data/configs/eval_s100_n12.yaml"; STEPS="${STEPS:-20000}"
 say() { echo "$(date '+%F %T') $*"; }
 

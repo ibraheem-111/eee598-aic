@@ -2,7 +2,7 @@
 """Fixed-board eval results: one row per episode, one table per checkpoint, lateral-offset and reward plots.
 
 Reads eval/run_eval.sh outputs: episodes in RUNS/<config>/<ckpt>_r<k>/ (rl_steps.json, data.npz, meta.json,
-manifest.json) and the engine's scoring.yaml in ~/eee598-aic/outputs/rl/eval_<config>_<ckpt>_r<k>/round_000_s100/.
+manifest.json) and the engine's scoring.yaml in $AIC_ROOT/outputs/rl/eval_<config>_<ckpt>_r<k>/round_000_s100/.
 Only jobs that pass eval/check_job.py are used. Trials are matched to episodes by time order and checked against
 the task in meta.json.
 
@@ -10,10 +10,11 @@ Per checkpoint (n = valid episodes; 12 boards x repeats): correct-port and wrong
 insertion, mean official score, median final lateral / axial plug-port offset, and the three returns (current,
 scorer-mirrored, recommended). 95% CIs: percentile bootstrap resampling runs within each board, 10,000 reps.
 
-    .venv/bin/python reward_analysis/eval_table.py --runs ~/excavation/src/EEE598_RL/runs/eval_s100_n12
+    .venv/bin/python reward_analysis/eval_table.py --runs $RUNS_DIR/eval_s100_n12
 Writes results/eval_s100_episodes.csv, eval_s100_table.csv/.md, eval_s100_lateral.png, eval_s100_rewards.png.
 """
 
+import os
 import argparse
 import json
 import subprocess
@@ -27,9 +28,10 @@ import yaml
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 from reward_features import episode_features, geometry, insertion_kind, load_episode  # noqa: E402
+AIC_ROOT = Path(os.environ.get("AIC_ROOT", Path(__file__).resolve().parents[3]))
 
 OUT = HERE / "results"
-AIC = Path.home() / "eee598-aic"
+AIC = AIC_ROOT
 # Fixed checkpoint -> colour (reference palette slots 1-7, in order; never re-assigned when a series is missing).
 # The DSRL ±5 and ±1.5 seeds share one neutral grey: they are one method, and each panel names its seed.
 DSRL = (["dsrl-xvla-b1.5-nov15"] + [f"dsrl-xvla-b5-s{i}" for i in range(3)]

@@ -3,12 +3,13 @@
 # 3 parallel sims (s0-s2, s3-s5), then one eval batch (dsrl/eval_plan_dsrl_b1.5_rec.sh): v4, the 6 rec seeds and the
 # 6 his-reward ±1.5 seeds, 12 boards x 3 each. Called by pipeline/after_b15.sh under the GPU lock.
 set -uo pipefail
-HERE="$(cd "$(dirname "$0")/.." && pwd)"; AIC="$HOME/eee598-aic"; LOGS="$HOME/excavation/src/EEE598_RL/logs"
+. "$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)/paths.sh"   # AIC_ROOT, AIC_DATA, RUNS_DIR, LOGS_DIR, DSRL
+HERE="$(cd "$(dirname "$0")/.." && pwd)"; AIC="$AIC_ROOT"; LOGS="$LOGS_DIR"
 say() { echo "$(date '+%F %T') $*"; }
 # smoke test: 1 round x 2 boards (seed 30599, not a training board), the new node must finish both episodes
 S="$AIC/outputs/rl/dsrl_rec_smoke"; rm -rf "$S"
-( cd "$AIC" && AIC_ENV=0 RL_MODE=noise RL_NOISE_BOUND=1.5 RL_PORT_DETECTOR="$HOME/aic_data/hf_models/aic-port-detector" \
-    RL_POLICY=aic_dsrl.RunRecReward "$HOME/excavation/src/EEE598_RL/bin/aic-clean" "$HERE/dsrl/rl_train_bound.sh" \
+( cd "$AIC" && AIC_ENV=0 RL_MODE=noise RL_NOISE_BOUND=1.5 RL_PORT_DETECTOR="$AIC_DATA/hf_models/aic-port-detector" \
+    RL_POLICY=aic_dsrl.RunRecReward "$DSRL/bin/aic-clean" "$HERE/dsrl/rl_train_bound.sh" \
     dsrl_rec_smoke outputs/train/xvla-aic-v4 1 2 30599 ) > "$LOGS/dsrl_rec_smoke.log" 2>&1
 "$AIC/scripts/aic_env_stop.sh" 0 >/dev/null 2>&1
 n=$(grep -c '"recommended"' "$S/agent/episodes.jsonl" 2>/dev/null || echo 0)

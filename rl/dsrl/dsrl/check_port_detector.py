@@ -1,16 +1,18 @@
 #!/usr/bin/env python3
 """Check the port detector + rebuilt cameras.json on recorded episodes: final camera estimate of the target port
 (base_link) vs ground truth (tcp_pose + priv port-tcp from rl_steps.json). LeRobot venv:
-    ~/eee598-aic/external/lerobot/.venv/bin/python dsrl/check_port_detector.py <detector dir> <episode dir>...
+    $AIC_ROOT/external/lerobot/.venv/bin/python dsrl/check_port_detector.py <detector dir> <episode dir>...
 """
+import os
 import json
 import sys
 from pathlib import Path
+AIC_ROOT = Path(os.environ.get("AIC_ROOT", Path(__file__).resolve().parents[3]))
 
 import numpy as np
 from PIL import Image
 
-sys.path.insert(0, str(Path.home() / "eee598-aic/policy"))
+sys.path.insert(0, str(AIC_ROOT / "policy"))
 from aic_smolvla import contract  # noqa: E402
 from aic_smolvla.port_estimator import PortEstimator  # noqa: E402
 

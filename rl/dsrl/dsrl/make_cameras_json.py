@@ -4,13 +4,15 @@
 PortEstimator reads {"tcp_to_optical": [4x4 per camera, contract.CAMERAS order]}. The mounts are fixed, so this is
 exactly what scripts/train_port_detector.py's camera_rays() computes from any CheatCode recording's static TF.
 Run in the LeRobot venv:
-    ~/eee598-aic/external/lerobot/.venv/bin/python dsrl/make_cameras_json.py <detector dir> [<raw demos dir>]
+    $AIC_ROOT/external/lerobot/.venv/bin/python dsrl/make_cameras_json.py <detector dir> [<raw demos dir>]
 """
+import os
 import json
 import sys
 from pathlib import Path
+AIC_ROOT = Path(os.environ.get("AIC_ROOT", Path(__file__).resolve().parents[3]))
 
-AIC = Path.home() / "eee598-aic"
+AIC = AIC_ROOT
 sys.path[:0] = [str(AIC / "scripts"), str(AIC / "policy")]
 from train_port_detector import camera_rays  # noqa: E402
 

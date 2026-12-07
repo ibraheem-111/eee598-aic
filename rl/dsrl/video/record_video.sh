@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
 # Sim videos of one policy on a fixed board set: wrist cameras + two third-person observer views.
 #   video/record_video.sh <label> <policy> [config=eval_s100_n12.yaml]
-# <policy>: a checkpoint in ~/eee598-aic/outputs/train/ (run as in the eval: zero residual), or a DSRL agent folder
-# in ~/aic_data/dsrl_agents/ (frozen xvla-aic-v4 + the agent's deterministic actor at its stored bound, port estimate
+# <policy>: a checkpoint in $AIC_ROOT/outputs/train/ (run as in the eval: zero residual), or a DSRL agent folder
+# in $AIC_DATA/dsrl_agents/ (frozen xvla-aic-v4 + the agent's deterministic actor at its stored bound, port estimate
 # on), exactly as eval/run_eval.sh runs them: RunResidualRL, ground truth on (logging only), 60 s, 6 cm/s, 0.4 rad/s,
 # 30 N. Observer cameras: Ibraheem's scripts/observer_cameras.py + aic_smolvla.observer_recorder (static camera
 # models, no collision geometry, so they don't affect the run). His repo is only read; outputs go to
@@ -10,10 +10,11 @@
 #   $RUNS/videos/<label>/mp4/<policy>_b<NN>.mp4   (one clip per board, video/make_clip.py)
 # Single sim environment (AIC_ENV unset): the observer bridge doesn't join a parallel env's partition. Hold the GPU lock.
 set -uo pipefail
-LABEL="${1:?label}"; POL="${2:?policy}"; AIC="$HOME/eee598-aic"
+. "$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)/paths.sh"   # AIC_ROOT, AIC_DATA, RUNS_DIR, LOGS_DIR, DSRL
+LABEL="${1:?label}"; POL="${2:?policy}"; AIC="$AIC_ROOT"
 CONFIG="$(realpath "${3:-$AIC/data/configs/eval_s100_n12.yaml}")"
-HERE="$(cd "$(dirname "$0")/.." && pwd)"; BASE="$HOME/excavation/src/EEE598_RL"; RUNS="${RUNS:-$BASE/runs}"
-CLEAN="$BASE/bin/aic-clean"; AGENTS="$HOME/aic_data/dsrl_agents"; DET="$HOME/aic_data/hf_models/aic-port-detector"
+HERE="$(cd "$(dirname "$0")/.." && pwd)"; RUNS="${RUNS:-$RUNS_DIR}"
+CLEAN="$DSRL/bin/aic-clean"; AGENTS="$AIC_DATA/dsrl_agents"; DET="$AIC_DATA/hf_models/aic-port-detector"
 OUT="$RUNS/videos/$LABEL/$POL"; MEDIA="$RUNS/videos/$LABEL/mp4"; PY="$AIC/external/lerobot/.venv/bin/python"
 NB=$(grep -cE '^  trial_[0-9]+:' "$CONFIG")
 rm -rf "$OUT"; mkdir -p "$OUT/results" "$OUT/agent" "$MEDIA"; cp "$CONFIG" "$OUT/config.yaml"

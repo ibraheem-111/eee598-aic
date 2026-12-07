@@ -4,9 +4,9 @@
 The dataset is 19 tar files (~600 MB each, 20 episodes per tar), almost all JPEGs. This streams each tar and
 keeps only the small per-episode logs (rl_steps.json, data.npz, meta.json, rl_commands.npz): ~15 MB in total.
 
-    python scripts/fetch_rollouts.py --out ~/aic_data/rollouts                 # all 19 tars, logs only
-    python scripts/fetch_rollouts.py --out ~/aic_data/rollouts --tars aa ab    # some tars
-    python scripts/fetch_rollouts.py --out ~/aic_data/frames --tars af \\
+    python scripts/fetch_rollouts.py --out $AIC_DATA/rollouts                 # all 19 tars, logs only
+    python scripts/fetch_rollouts.py --out $AIC_DATA/rollouts --tars aa ab    # some tars
+    python scripts/fetch_rollouts.py --out $AIC_DATA/frames --tars af \\
         --frames-for 20261115_203543_smolvla_rl_sfp_port_1                      # camera JPEGs of named episodes
 
 Tars that already have a `.done` marker in --out are skipped, so an interrupted run resumes.

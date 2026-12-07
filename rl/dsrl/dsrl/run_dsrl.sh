@@ -2,12 +2,13 @@
 # DSRL on X-VLA at noise bound ±BOUND (dsrl/PREREG.md): SEEDS independent training runs in parallel sim environments
 # (one per AIC_ENV), each ROUNDS x TRIALS random boards from SEED0, then the deterministic eval of every seed's
 # final agent (and the Nov 15 ±1.5 agent) on the 12 fixed boards x 3 via eval/run_eval.sh.
-#   setsid nohup sg docker -c "flock /tmp/eee598_gpu.lock dsrl/run_dsrl.sh" > logs/dsrl_b5.log 2>&1 &
+#   setsid nohup sg docker -c "flock $GPU_LOCK dsrl/run_dsrl.sh" > logs/dsrl_b5.log 2>&1 &
 # Training resumes: rl_train.sh skips rounds with a scoring.yaml and the agent is saved after every episode, so
 # a seed whose round fails (timeout) is restarted, up to 3 attempts; every restart is logged.
 set -uo pipefail
-HERE="$(cd "$(dirname "$0")/.." && pwd)"; BASE="$HOME/excavation/src/EEE598_RL"; LOGS="$BASE/logs"
-AIC="$HOME/eee598-aic"; CLEAN="$BASE/bin/aic-clean"; DET="$HOME/aic_data/hf_models/aic-port-detector"
+. "$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)/paths.sh"   # AIC_ROOT, AIC_DATA, RUNS_DIR, LOGS_DIR, DSRL
+HERE="$(cd "$(dirname "$0")/.." && pwd)"; LOGS="$LOGS_DIR"
+AIC="$AIC_ROOT"; CLEAN="$DSRL/bin/aic-clean"; DET="$AIC_DATA/hf_models/aic-port-detector"
 # IDX0: first seed index (a second batch of seeds reuses AIC_ENV 0..SEEDS-1); NO_EVAL=1: train only;
 # EVAL_REF=0: leave the Nov 15 agent out of the eval (already evaluated).
 # SAC_FIX=paper: the DSRL paper's entropy setting (dsrl/sac_fix/); run tag gets _ent, agents -ent.
@@ -72,7 +73,7 @@ fi
 agents=()
 [ "$NO_EVAL" = 1 ] && { say "dsrl done (train only)"; exit 0; }
 for ((i = IDX0; i < IDX0 + SEEDS; i++)); do
-  src="$AIC/outputs/rl/${TAG}_s$i/agent"; dst="$HOME/aic_data/dsrl_agents/${AG}-s$i"
+  src="$AIC/outputs/rl/${TAG}_s$i/agent"; dst="$AIC_DATA/dsrl_agents/${AG}-s$i"
   if [ -f "$src/agent.pt" ]; then
     mkdir -p "$dst"; cp "$src/agent.pt" "$src/buffer.npz" "$dst/"; echo "$BOUND" > "$dst/bound"; agents+=("${AG}-s$i")
   else say "seed $i has no agent, not evaluated"; fi
