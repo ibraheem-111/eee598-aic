@@ -81,7 +81,7 @@ plug only a few millimetres where the miss was centimetres, and RECAP's labels m
 <h2>1 Introduction</h2>
 <p>A VLA policy maps camera views, a sentence and the robot's state to a <em>chunk</em>: about one second of future
 actions. Fine-tuned on demonstrations, such policies reproduce the gross motion of a task well. The tasks we study fail
-in the last centimetre, where a plug must enter a port with a 5&nbsp;mm tolerance or a gripper must close on a nut a few
+in the last centimetre, where a plug must be aligned with its port to within millimetres or a gripper must close on a nut a few
 millimetres from its fingertips. RL can, in principle, improve a policy from its own trials, but a VLA has hundreds of
 millions of weights and our hardware budget allowed only a few hundred trials.</p>
 <p><strong>Question.</strong> Given a behaviour-cloned VLA policy, a reward that scores the task and a budget of a few
@@ -97,8 +97,8 @@ before the policy is asked again. We tried all four, which lets us compare them 
 does.</p>
 <figure class="wide diagram">
   <img src="img/diag_where_rl_acts.svg" alt="Where each method acts in the control pipeline">
-  <figcaption>Where each change acts on the base policy's pipeline. Only RECAP changes the policy's weights; the others
-  keep the base frozen and act on its input, its sampling noise, its output or how much of the output is executed.</figcaption>
+  <figcaption>Where each change acts on the base policy's pipeline. H2 and RECAP fine-tune X-VLA; DSRL, the residual learner and ExRL
+  keep the base frozen and act on its sampling noise, its output or how much of the output is executed.</figcaption>
 </figure>
 <p><strong>Approach.</strong> We worked in steps, each prompted by the result before it. For each step we state what we
 expected (the hypothesis, H1 to H7), how we tested it, what happened and what follows.</p>
@@ -131,7 +131,7 @@ expected (the hypothesis, H1 to H7), how we tested it, what happened and what fo
 <p><strong>Setting A, simulation.</strong> A UR5e in Gazebo holds an SFP or SC plug and must insert it into the port
 named in a sentence, on a randomized board, within 60&nbsp;s (Intrinsic's AI for Industry Challenge, AIC). The policy
 sees three wrist cameras (288&times;256), the tool pose and velocity and the wrist force, and outputs a tool velocity at
-10&nbsp;Hz. A trial stops at 30&nbsp;N, 6&nbsp;cm/s or 40&nbsp;cm of drift. The official scorer gives up to 100 a trial;
+10&nbsp;Hz. Commands are clipped to 6&nbsp;cm/s; a trial stops at a 30&nbsp;N change in force or 40&nbsp;cm of drift. The official scorer gives up to 100 a trial;
 our test set has 36 trials (maximum 3600): 12 boards from each of two held-out generator seeds and 12 training boards.</p>
 <p><strong>Setting B, real hardware.</strong> Two table-top arms with parallel jaws and one wrist camera each must pick a
 bolt from a plate with the left hand, grip its nut with the right and unscrew it by repeated quarter turns. The policy
@@ -158,10 +158,10 @@ the force changes by more than 30&nbsp;N; the scorer penalizes more than 20&nbsp
 10&nbsp;Hz, clipped to 6&nbsp;cm/s and 0.4&nbsp;rad/s, then the policy is asked again. The controller interpolates them
 and turns them into joint torques by Cartesian impedance control.</td></tr>
 <tr><th>RL step</th><td>One chunk (about 1&nbsp;s of executed actions). The RL state \(s_t\) depends on the method:
-45 numbers for DSRL's actor (robot state, force, the base's action, port estimate, port type, time). Critics and value
+45 numbers for DSRL's actor (robot state, force, six unused zeros, port estimate and its validity, port type, time). Critics and value
 functions also read the privileged state.</td></tr>
 <tr><th>Reward</th><td>Per chunk; the two rewards are given in 2.5.</td></tr>
-<tr><th>Episode end</th><td>Insertion, 60&nbsp;s, a 30&nbsp;N force change, 6&nbsp;cm/s or 40&nbsp;cm of drift from the start.</td></tr>
+<tr><th>Episode end</th><td>Insertion, 60&nbsp;s, a 30&nbsp;N force change or 40&nbsp;cm of drift from the start.</td></tr>
 </tbody>
 </table>
 
@@ -177,7 +177,7 @@ mostly from Tier 2 and the proximity score, since it rarely inserts.</p>
 <h3>2.4 Behaviour cloning</h3>
 <p>Both base policies generate a chunk \(c\) by flow matching. Training mixes the demonstrated chunk with Gaussian noise
 \(\varepsilon\) at a random level \(\tau\in[0,1]\) and teaches the network \(\hat c_\theta\), with weights \(\theta\), to
-recover the clean chunk from the observation \(o\):</p>
+recover the clean chunk from the observation \(o\). This is X-VLA's target; \(\pi_{0.5}\) learns the equivalent velocity \(\varepsilon-c\):</p>
 $$x^{\tau}=\tau\,\varepsilon+(1-\tau)\,c,\qquad \mathcal{L}_{\mathrm{BC}}(\theta)=\mathbb{E}\,\big\lVert \hat c_\theta(x^{\tau},\tau,o)-c\big\rVert^{2}.$$
 <figure class="wide diagram">
   <img src="img/diag_vla_inside.svg" alt="Inside a VLA: vision-language backbone and action expert">
@@ -256,8 +256,8 @@ right port. X-VLA is the base for the rest of Setting A.</p>
 </figure>
 <figure class="wide diagram">
   <img src="img/diag_xvla.svg" alt="X-VLA architecture: Florence-2 encoder and soft-prompted policy transformer, all trained">
-  <figcaption>X-VLA as we fine-tuned it: every weight trains. The center view and the sentence pass through the
-  Florence-2 encoder; the other two views, the state and the noisy actions go straight to the policy transformer, whose
+  <figcaption>X-VLA as we fine-tuned it: every weight trains. The left view (X-VLA's primary view) and the sentence pass through the
+  Florence-2 encoder; the center and right views, the state and the noisy actions go straight to the policy transformer, whose
   soft prompts are learned tokens that tell it which robot it is driving. It outputs 20 action channels, of which our
   robot uses the first 6. DSRL's noise has the same 30 × 20 shape.</figcaption>
 </figure>
@@ -298,9 +298,9 @@ camera \(k\) defines a ray from the camera centre \(q_k\) along the unit directi
 \(\hat p\) is the point closest to all rays:</p>
 $$\hat p=\Big(\sum_k P_k\Big)^{-1}\sum_k P_k\,q_k,\qquad P_k=\mathbf{I}-u_k u_k^{\top},$$
 <p>where \(\mathbf{I}\) is the 3&times;3 identity and \(P_k\) removes the component along ray \(k\). On held-out boards
-the median error is 1.1&nbsp;mm. X-VLA was fine-tuned with \(\hat p\) added to its input.
+the median error is 1.1&nbsp;mm, over the 78&nbsp;% of frames where it triangulated (2,053 of 2,622, all more than 8&nbsp;cm from the port). X-VLA was fine-tuned with \(\hat p\), a running median of it relative to the tool and a validity flag in place of its angular-velocity input.
 <strong>Result.</strong> 896 in a single run, the lowest of the X-VLA variants. Repeated (table below), it scored above
-the base in all three passes, the highest mean of any variant: \(\Delta=+1.0\) a trial, interval &minus;1.8 to +3.7.
+the base in all three passes, the highest mean of any variant: \(\Delta=+1.0\) a trial, interval &minus;1.8 to +3.8.
 <strong>Conclusion.</strong> Not supported at our sample size, though it is the only change with a positive estimate.
 On unseen boards about 1 frame in 6 locks onto a look-alike port; this may have limited the benefit, but we did not
 isolate its effect. The gap between its single and repeated results shows how far one evaluation can mislead.</p>
@@ -318,28 +318,28 @@ every pass, and the paired effect \(\Delta\) per trial with its 95&nbsp;% interv
 <thead><tr><th>Policy</th><th class="n">Pass 1</th><th class="n">Pass 2</th><th class="n">Pass 3</th><th class="n">Mean</th><th class="n">\(\Delta\) (interval)</th></tr></thead>
 <tbody>
 <tr><td>X-VLA base</td><td class="n">1135</td><td class="n">1146</td><td class="n">1027</td><td class="n">1103</td><td class="n">&ndash;</td></tr>
-<tr class="hl"><td>+ port estimate</td><td class="n">1177</td><td class="n">1154</td><td class="n">1084</td><td class="n">1138</td><td class="n">+1.0 (&minus;1.8, +3.7)</td></tr>
-<tr><td>+ RECAP round 2, 20k</td><td class="n">1114</td><td class="n">1104</td><td class="n">1028</td><td class="n">1082</td><td class="n">&minus;0.6 (&minus;5.1, +4.1)</td></tr>
-<tr><td>+ DSRL</td><td class="n">943</td><td class="n">1058</td><td class="n">1008</td><td class="n">1003</td><td class="n">&minus;2.8 (&minus;7.7, +2.3)</td></tr>
-<tr><td>+ RECAP round 2, 40k</td><td class="n">1016</td><td class="n">1012</td><td class="n">970</td><td class="n">1000</td><td class="n">&minus;2.9 (&minus;6.3, +0.3)</td></tr>
-<tr><td>+ RECAP round 1</td><td class="n">1117</td><td class="n">933</td><td class="n">892</td><td class="n">980</td><td class="n">&minus;3.4 (&minus;7.3, +0.5)</td></tr>
+<tr class="hl"><td>+ port estimate</td><td class="n">1177</td><td class="n">1154</td><td class="n">1084</td><td class="n">1138</td><td class="n">+1.0 (&minus;1.8, +3.8)</td></tr>
+<tr><td>+ RECAP round 2, 20k</td><td class="n">1114</td><td class="n">1104</td><td class="n">1028</td><td class="n">1082</td><td class="n">&minus;0.6 (&minus;5.2, +4.3)</td></tr>
+<tr><td>+ DSRL</td><td class="n">943</td><td class="n">1058</td><td class="n">1008</td><td class="n">1003</td><td class="n">&minus;2.8 (&minus;7.6, +2.4)</td></tr>
+<tr><td>+ RECAP round 2, 40k</td><td class="n">1016</td><td class="n">1012</td><td class="n">970</td><td class="n">999</td><td class="n">&minus;2.9 (&minus;6.2, +0.4)</td></tr>
+<tr><td>+ RECAP round 1</td><td class="n">1117</td><td class="n">933</td><td class="n">892</td><td class="n">981</td><td class="n">&minus;3.4 (&minus;7.3, +0.5)</td></tr>
 </tbody>
 </table>
 
 <h3>H3: DSRL corrects the remaining error</h3>
-<p><strong>Why.</strong> DSRL keeps the policy frozen and lets RL choose the noise its sampler starts from. Every chunk
-it can produce is one the base could produce, so it stays close to the demonstrations. <strong>Method.</strong> The base
+<p><strong>Why.</strong> DSRL keeps the policy frozen and lets RL choose the noise its sampler starts from. RL thus
+changes what the base samples without changing its weights. <strong>Method.</strong> The base
 is the X-VLA of H1; the port estimate of H2 goes only to the RL actor. A soft actor-critic (SAC) agent with actor
 \(\pi_\eta\) picks the noise \(w_t\) once per chunk; the base's sampler receives it scaled by 1.5:</p>
 $$w_t\sim\pi_\eta(\cdot\mid s_t),\qquad c_t=f_\theta\big(o_t,\,1.5\,w_t\big),$$
 <p>with \(w_t\in[-1,1]^{30\times 20}\): one entry for each of the 30 time steps and 20 action dimensions of the chunk.
-The actor's input \(s_t\) is 45 numbers (robot state, force, the base's action, the port estimate, port type and time).
+The actor's input \(s_t\) is 45 numbers (robot state, force, six unused zeros, the port estimate and its validity, port type and time).
 Two critics \(Q_{\phi_1},Q_{\phi_2}\) also read the privileged state and learn from the target</p>
 $$y_t=r_{t+1}+\gamma\,(1-e_{t+1})\Big[\min_{i=1,2}Q_{\bar\phi_i}(\tilde s_{t+1},w')-\alpha\log\pi_\eta(w'\mid s_{t+1})\Big],$$
 <p>where \(e_{t+1}\) is 1 if the episode ended, \(w'\) is drawn from \(\pi_\eta(\cdot\mid s_{t+1})\), \(\bar\phi_i\) are
 slowly updated copies of the critics, \(\alpha\) weighs exploration and \(\gamma=0.97\). Training took 300 online
 episodes (two hidden layers of 512 units, batch 256, learning rate 3&times;10<sup>&minus;4</sup>).</p>
-<p><strong>Result.</strong> 1077 in a single run, against 1052. Repeated: \(\Delta=-2.8\) (&minus;7.7 to +2.3). Seeded,
+<p><strong>Result.</strong> 1077 in a single run, against 1052. Repeated: \(\Delta=-2.8\) (&minus;7.6 to +2.4). Seeded,
 six copies each: &minus;6.6 (&minus;12.5 to &minus;0.6) with the first reward, worse than the base, and &minus;2.2
 (&minus;6.2 to +1.6) with the second, which was 5.5 (1.6 to 9.9) above the first. With the second reward DSRL inserted
 into the named port in 8 of 216 episodes against 3 of 144 for the base, too few to separate.
@@ -355,8 +355,8 @@ every action, tried before DSRL, scored 1011 in one run and was not evaluated fu
 lies wholly above zero compares two rewards, not a method against the base: DSRL trained on the score-based reward did
 5.5 points a trial better (1.6 to 9.9) than DSRL trained on the distance-based one. The distance reward pays the same
 insertion bonus for any port, and its return ranks episodes poorly against the official score (rank correlation 0.35,
-against 0.86 for the score-based reward). The reward was enough to make DSRL worse than the base; fixing it brought DSRL
-back to the base's level, not above it.
+against 0.86 for the score-based reward). With the distance reward DSRL was worse than the base; with the score-based reward its difference from the base
+was within noise, not a gain.
 </div>
 
 <h3>H4: RECAP improves the policy</h3>
@@ -379,8 +379,8 @@ $$\pi(c\mid o,I{=}1)\ \propto\ \pi_{\mathrm{ref}}(c\mid o)\;p\big(I{=}1\mid\hat 
 function on simulator state rather than images, and no label dropout. Round 1 used 120 rollouts and 20,000 steps; round
 2 used 380 rollouts and continued from round 1.</p>
 <p><strong>Result.</strong> Single runs: 1163 after round 1, and after round 2 1229 at 20,000 steps (the highest single
-run) and 949 at 40,000. Repeated: round 1 \(\Delta=-3.4\) (&minus;7.3 to +0.5), round 2 at 20k &minus;0.6 (&minus;5.1 to
-+4.1), at 40k &minus;2.9 (&minus;6.3 to +0.3). Seeded, three copies of round 1: &minus;1.6 (&minus;5.6 to +2.2).
+run) and 949 at 40,000. Repeated: round 1 \(\Delta=-3.4\) (&minus;7.3 to +0.5), round 2 at 20k &minus;0.6 (&minus;5.2 to
++4.3), at 40k &minus;2.9 (&minus;6.2 to +0.4). Seeded, three copies of round 1: &minus;1.6 (&minus;5.6 to +2.2).
 <strong>Conclusion.</strong> Not supported. The single-run gain of 177 points is of the same order as the 119-point
 spread between three evaluations of the base, and the repeated comparison shows no gain. The value function correlated
 with returns at only 0.20 and 0.55 in the two rounds, and the rollouts held 4 and 15 inserting chunks, so the positive
@@ -436,8 +436,8 @@ succeeded every time; every stage with contact failed most of the time, and the 
 <tbody>
 <tr><td>Reaches the plate and shuts the left jaws</td><td class="n">61 of 61 tries</td></tr>
 <tr><td>Bolt held after that closing</td><td class="n">16 of 61</td></tr>
-<tr><td>Right jaws grip the nut</td><td class="n">14 of 152 shuttings</td></tr>
-<tr><td>Right jaws close on nothing</td><td class="n">105 of 152 shuttings</td></tr>
+<tr><td>Right jaws grip the nut</td><td class="n">14 of 152 closings</td></tr>
+<tr><td>Right jaws close on nothing</td><td class="n">105 of 152 closings</td></tr>
 <tr><td>Nut off the bolt</td><td class="n">0</td></tr>
 </tbody>
 </table>
@@ -452,8 +452,8 @@ succeeded every time; every stage with contact failed most of the time, and the 
 </div>
 
 <h3>H5: the policy uses its cameras to aim</h3>
-<p><strong>Why.</strong> If the plan does not depend on what the cameras see, RL that only perturbs it cannot make it aim
-better. <strong>Method.</strong> On 94 picks from demonstrations the model had not seen, we replaced one input at a time
+<p><strong>Why.</strong> If the plan depends little on what the cameras see, RL that only perturbs it may have little to aim
+with. <strong>Method.</strong> On 94 picks from demonstrations the model had not seen, we replaced one input at a time
 and measured how far the end of the plan fell from where the jaws then closed. Model A is the policy on the arms; model
 B is the same fine-tune with the state blanked in half of every batch, stopped at 65,000 steps.
 <strong>Result.</strong> Replacing the prompt had no effect beyond the 1&ndash;2&nbsp;mm spread of repeated queries.
@@ -500,7 +500,7 @@ offline Q-learning over decisions of different durations (<a href="#exrl">Sectio
 \(k\) drawn at random, the bolt was held after 4 of 15, 4 of 16 and 5 of 16 closings under short, middle and long
 lengths. Before use, the critic failed a held-out test fixed in advance: its ranking of lengths did not match what
 followed. With the critic choosing \(k\) in tries picked by a coin, the bolt was picked in 9 of 70 closings against 8 of
-66 with drawn lengths (Fisher's exact p = 1.00). <strong>Conclusion.</strong> Not supported. We detected no difference
+66 with drawn lengths (Fisher's exact p = 1.00, counting closings rather than tries, so only descriptive). <strong>Conclusion.</strong> Not supported. We detected no difference
 between lengths even when \(k\) was random, so the data held little for the critic to learn from. The motor records did
 show the left hand 6.9&nbsp;mm below its commanded target at the plate; a hand-written rule brought it to 2.2&nbsp;mm,
 but the pick rate, 6 and 7 of 20, did not change beyond chance.</p>
@@ -540,8 +540,8 @@ real sensors on a robot.</p>
 
 <h3>Knowing that the plug is in</h3>
 <p>In the challenge's Gazebo world, each port carries a contact sensor (Gazebo's touch plugin). When the plug has touched
-it continuously for 1&nbsp;s, the port publishes a touch event; the cable plugin then fixes the plug to that port with a
-static joint and announces an insertion, and the scorer gives +75 if it was the named port and &minus;12 if not. Partial
+it continuously for 1&nbsp;s, the port publishes a touch event; the cable plugin then makes the cable's connection links static, waits, makes the gripper static as well (to
+avoid jerky motion) and announces an insertion, and the scorer gives +75 if it was the named port and &minus;12 if not. Partial
 insertions are judged geometrically: the plug inside a box between the port's entrance and bottom, within 5&nbsp;mm
 sideways. There is no latch, no click and no retention force; "inserted" is a rule the simulator applies.</p>
 <p>A real SFP module or RJ45 plug locks with a latch that clicks. A person knows it is in from the click they feel and
@@ -562,7 +562,7 @@ each trial. A real sensor of this kind drifts with temperature and time and is l
 it needs re-zeroing and filtering, and its reading mixes contact force with the cable's drag. The wrist also sees only the
 sum of all contact forces: it cannot tell whether the plug is tilted in the port or slipping in the fingers. Fingertip
 tactile sensors (optical gel sensors or pressure arrays) would show that directly, and Setting B's jaws would benefit as
-much: there the jaws closed on nothing in 105 of 152 shuttings, which a touch sensor would report at once.</p>
+much: there the jaws closed on nothing in 105 of 152 closings, which a touch sensor would report at once.</p>
 
 <h3>The privileged state</h3>
 <p>Our critics and value functions read the true poses of the plug and the port. A robot has no such signal: the port's
@@ -622,10 +622,10 @@ $$L = \frac{1}{|S|}\sum_{k\in S}\Big[\big(Q(s,c,k)-y\big)^2 + 0.3\,\big(\log\tex
   <figure><img src="img/exrl_critic_net.png" alt="Critic network"><figcaption>The critic: two wrist views and 639 other numbers into ten critics, one score per length each.</figcaption></figure>
 </div>
 
-<h3>Our change: the lengths a hold stands for</h3>
-<p>In the paper \(S\) is the one length that was drawn. Our controller asks for rows twice a second, so a hold can only
-end at one of its questions: lengths that end at the same question are one action, and a hold given up early stands for
-every longer length too. \(S\) is the set of all such lengths. A hold stands for 3.6 lengths on average, and the ten
+<h3>Our change: equivalent execution lengths</h3>
+<p>In the paper \(S\) is the one length that was drawn. Our controller requests new rows every 0.5&nbsp;s, so several requested
+lengths produce the same executed sequence, and a hold cut short is equivalent to every longer length. \(S\) is the set
+of all such equivalent lengths; we train all of them on the transition. A hold is equivalent to 3.6 lengths on average, and the ten
 lengths are about three durations (0.5, 1.0 and 1.3 to 2.0&nbsp;s). Labelling by the drawn length teaches the critic
 differences between lengths that ran identically.</p>
 
@@ -637,12 +637,12 @@ to 80 over seeds); the best single length takes 110. <strong>(2) The robot's buf
 decisions of 225 tries; the package recomputes every reward, discount, set \(S\) and feature row and checks them against
 the laboratory's labels. <strong>(3) The offline test</strong>, fixed before it was run: five critics, each trained
 without a fifth of the 51 warm-up tries, are asked about the tries kept from them. The critic passes only if its ranking
-of lengths goes with what followed and the drawn length scores better among its three best than among its three worst,
+of lengths correlates with the observed return and the drawn length scores better among its three best than among its three worst,
 both with intervals above zero. <strong>(4) The arms.</strong> After the warm-up the critic was updated 16 times per new
 decision, and a coin gave each try the critic's lengths or drawn ones.</p>
 
 <h3>Results</h3>
-<p>The critic's value goes with the outcome of unseen tries (r = +0.44, +0.34 to +0.73), which reflects the stage a try
+<p>The critic's value correlates with the outcome of unseen tries (r = +0.44, +0.34 to +0.73), which reflects the stage a try
 is in. Its ranking of lengths does not (r = &minus;0.00, &minus;0.05 to +0.03), and the choice statistic is &minus;2.3
 (&minus;9.2 to +3.2): <strong>not passed</strong>. Run anyway as a randomized comparison, the critic's lengths picked the
 bolt in 5 of 22 closings against 1 of 11 in the first session (p = 0.64), 4 of 48 against 7 of 55 in the second
