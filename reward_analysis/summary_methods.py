@@ -46,7 +46,7 @@ ROWS = [
     ("DSRL", "eval_s100_n12_rec", "DSRL ±1.5, his reward, 6 seeds (re-run)", HIS15, V4, "v4"),
     ("DSRL", "eval_s100_n12_rec", "DSRL ±1.5, recommended reward, 6 seeds", REC, V4, "v4"),
     ("DSRL", "eval_s100_n12_rec", "Recommended − his reward", REC, HIS15, "his-reward seeds"),
-    # pre-registered 2026-11-21 (docs/STATUS.md): recommended reward + DSRL paper entropy setting
+    # pre-registered 2026-11-21 (README.md, Pre-registrations): recommended reward + DSRL paper entropy setting
     ("DSRL", "eval_s100_n12_ent", "DSRL ±1.5, rec. reward, paper entropy, 3 seeds", ENT, V4, "v4"),
     ("DSRL", "eval_s100_n12_ent", "DSRL ±1.5, rec. reward, his entropy (re-run)", REC, V4, "v4"),
     ("DSRL", "eval_s100_n12_ent", "Paper entropy − his entropy (rec. reward)", ENT, REC, "rec. seeds, his entropy"),

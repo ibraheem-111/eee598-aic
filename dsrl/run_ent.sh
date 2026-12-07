@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# DSRL ±1.5, recommended reward, DSRL paper entropy setting (dsrl/sac_fix/), 3 seeds; pre-registered in docs/STATUS.md
+# DSRL ±1.5, recommended reward, DSRL paper entropy setting (dsrl/sac_fix/), 3 seeds; pre-registered in README.md, Pre-registrations
 # (2026-11-21). Smoke test (2 boards, seed 30599): both episodes with the recommended reward AND the server must log
 # the patch; then 3 seeds in parallel (AIC_ENV 0-2), then one eval batch (dsrl/eval_plan_dsrl_b1.5_rec_ent.sh).
 # Hard stop: the whole run is killed at Sunday 2026-11-22 13:30 (presentation prep cut-off 14:00).

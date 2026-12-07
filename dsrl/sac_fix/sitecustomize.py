@@ -1,4 +1,4 @@
-"""DSRL entropy fix, applied to Ibraheem's agent without editing his repo (pre-registered in docs/STATUS.md,
+"""DSRL entropy fix, applied to Ibraheem's agent without editing his repo (pre-registered in README.md, Pre-registrations,
 2026-11-21, "DSRL ±1.5, recommended reward, paper entropy setting").
 
 Active only when AIC_SAC_FIX=paper and this folder is on PYTHONPATH (dsrl/run_dsrl.sh with SAC_FIX=paper does both;

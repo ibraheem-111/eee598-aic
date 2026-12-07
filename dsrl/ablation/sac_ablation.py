@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""CPU ablation: what drives the SAC α / critic blow-up seen in every DSRL agent? (pre-registered in docs/STATUS.md,
+"""CPU ablation: what drives the SAC α / critic blow-up seen in every DSRL agent? (pre-registered in README.md, Pre-registrations,
 2026-11-21, "SAC ablation").
 
 Agent: Ibraheem's ResidualSAC (eee598-aic policy/aic_smolvla/rl_agent.py @ e83ad59), imported unchanged and built

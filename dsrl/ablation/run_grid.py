@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Run the pre-registered SAC ablation grid (docs/STATUS.md 2026-11-21): variants a-e then f1, f2, seeds 0-9, 300
+"""Run the pre-registered SAC ablation grid (README.md, Pre-registrations 2026-11-21): variants a-e then f1, f2, seeds 0-9, 300
 episodes each, CPU only at nice 19, 2 threads per run. While the fixed-entropy DSRL run (logs/dsrl_b1.5_rec_ent.log)
 is still going: at most 2 runs, pinned to CPUs 6,7,14,15 (2 physical cores), so the sims keep 12 logical CPUs
 (changed 2026-11-21 20:55 from 4 unpinned runs, which slowed the training rounds from ~23 to ~34 min); 10 unpinned after

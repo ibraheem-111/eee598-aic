@@ -2,19 +2,17 @@
 
 Target: Ubuntu 24.04 with an NVIDIA GPU (the lab PC has an RTX 5070 Ti; Ibraheem's dev machine is an RTX 5070,
 so his README applies directly). This page is the README of `eee598-aic` plus what we learned getting it to run
-on a fresh machine (`SETUP_WSL.md`). Tested on the lab PC on 2026-11-16 (numbers in `STATUS.md`); what differed from the steps below is at the end.
+on a fresh machine (`SETUP_WSL.md`). Tested on the lab PC on 2026-11-16; what differed from the steps below is at the end.
 
-On the lab PC these live in `~/excavation/src/EEE598_RL/` with symlinks at the `$HOME` paths below (setup logs
-in `~/excavation/src/EEE598_RL/logs`). Paths as used in the docs:
+Paths as used in the docs:
 
 | Path | What |
 |---|---|
-| `~/eee598-aic-dsrl` | this repo (reward analysis, status, agent guide) |
-| `~/eee598-aic` | Ibraheem's repo: simulator scripts, policy server, RL code (private; Chinmay is a collaborator) |
+| `~/eee598-aic-dsrl` | this repo (DSRL, reward analysis, seeded evaluation) |
+| `~/eee598-aic` | Ibraheem's repo: simulator scripts, policy server, RL code |
 | `~/ws_aic/src/aic` | AIC toolkit @ `e914548` (linked as `~/eee598-aic/external/aic`) |
 | `~/lerobot` | LeRobot @ `e0d5021` (linked as `~/eee598-aic/external/lerobot`) |
-| `~/dsrl_pi0` | DSRL for π₀ + `dsrl_custom` (optional here) |
-| `~/aic_data` | downloaded rollout logs (`scripts/fetch_rollouts.py`) |
+| `~/aic_data` | downloaded data: rollout logs (`scripts/fetch_rollouts.py`), port detector, DSRL agents |
 
 ## 0. Check what's there
 
@@ -72,7 +70,7 @@ distrobox enter -r aic_eval -- true                                             
 uv pip install --python external/lerobot/.venv/bin/python mcap mcap-ros2-support       # needed by the bag-extraction scripts
 external/lerobot/.venv/bin/hf download muhammad-ibraheem/xvla-recap-v1 --local-dir outputs/train/xvla-recap-v1
 ```
-If `external.lock` in `eee598-aic` has moved past these commits, use its pins and note it in `STATUS.md`.
+If `external.lock` in `eee598-aic` has moved past these commits, use its pins and note it in the README.
 
 ## 3. Checks
 
@@ -109,8 +107,9 @@ expects. The Pixi lock (`PIXI_FROZEN`) and `mcap` fixes apply everywhere.
 
 - **Driver**: 595.99 (newer than the README's 580) works; leave it. `nvidia-container-toolkit` 1.20.2, Docker 29.10.
 - **ROS 2 Jazzy in `~/.bashrc`** (`source /opt/ros/jazzy/setup.bash`, for other projects) leaks `AMENT_PREFIX_PATH`,
-  `PATH` and `LD_LIBRARY_PATH` into AIC's Kilted pixi env. Run AIC things through `~/excavation/src/EEE598_RL/bin/aic-clean <cmd>`
-  (strips `/opt/ros/*`, sets `PIXI_FROZEN`, `DBX_CONTAINER_MANAGER`, `DISPLAY`) or `bin/aic-pixi ros2 ...`.
+  `PATH` and `LD_LIBRARY_PATH` into AIC's Kilted pixi env. Run AIC things through a small wrapper
+  that strips `/opt/ros/*` from those variables and sets `PIXI_FROZEN`, `DBX_CONTAINER_MANAGER`, `DISPLAY`
+  (`rl/dsrl/bin/aic-clean` in the integrated version in `ibraheem-111/eee598-aic`).
 - **No `:0` display**: the X server is `:1` (login screen). `glxinfo -B` in the container on `:1` shows the RTX 5070 Ti,
   NVIDIA 595.99. `aic-clean` sets `DISPLAY=:1`.
 - **Docker group without logging out**: `sg docker -c "<cmd>"` (or `newgrp docker` in a terminal).
