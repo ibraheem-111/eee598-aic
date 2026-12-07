@@ -12,6 +12,7 @@ into a port on a randomized task board.
    fed into SmolVLA's flow-matching action head instead of changing SmolVLA's weights.
 3. **Train in Isaac Lab, evaluate in Gazebo:** Isaac Lab (`AIC-Task-v0`) for fast RL; the official
    Gazebo `aic_eval` scorer for results (3 trials, 100 points each).
+4. **DSRL runs, reward audit and seeded evaluation on X-VLA:** see [Chinmay's contribution](#chinmays-contribution).
 
 ## Layout
 
@@ -19,6 +20,7 @@ into a port on a randomized task board.
 eee598-aic/
 ├── policy/        aic_smolvla: SmolVLA inference server + RunSmolVLA aic_model policy
 ├── training/      SmolVLA fine-tuning and DSRL training in Isaac Lab
+├── rl/dsrl/       Chinmay's DSRL runs, reward audit/fix and seeded paired evaluation (rl/dsrl/README.md)
 ├── scripts/       setup.sh, sync_skills.sh and other helpers
 ├── .claude/skills/ Isaac Lab / Isaac Sim agent skills, pinned (see .claude/skills/SOURCE.md)
 ├── docs/          notes, results, figures for the report
@@ -88,6 +90,45 @@ cd external/IsaacLab && source env_isaaclab/bin/activate
 python aic/aic_utils/aic_isaac/aic_isaaclab/scripts/teleop.py \
   --task AIC-Task-v0 --num_envs 1 --teleop_device keyboard --enable_cameras
 ```
+
+## Chinmay's contribution
+
+Chinmay Prashanth's part of the project, in [`rl/dsrl/`](rl/dsrl/README.md) (developed in its own repository and
+added here with its history; the original is mirrored on the `dsrl-standalone` branch). It builds on the pipeline
+above (X-VLA checkpoints, the policy server and its DSRL noise mode, the SAC agent, `scripts/rl_train.sh`, RECAP) and
+doesn't change it.
+
+- **DSRL with independent seeds:** a SAC actor picks X-VLA's 30 × 20 start noise within ±1.5 (and ±5) and X-VLA stays
+  frozen; 18 agents over four settings, 3–6 seeds each
+  ([`chin1707/eee598-dsrl-agents`](https://huggingface.co/chin1707/eee598-dsrl-agents)).
+- **Reward audit and fix:** the RL reward paid +50 for an insertion into any port; the official scorer gives +75 for
+  the target port and −12 for a wrong one. In the 380 logged RECAP rollouts, 10 of the 15 insertions were into the
+  wrong port. The recommended reward mirrors the scorer's terms.
+- **Seeded, paired evaluation:** the base is re-run in every batch on the same 12 held-out boards × 3 runs, methods are
+  pooled over training seeds, and the 95% CI comes from a paired bootstrap over boards (`rl/dsrl/dsrl/paired.py`).
+- **RECAP checks:** round 1 retrained with 3 seeds, and RECAP relabelled with the recommended reward.
+- **Diagnostics:** how far X-VLA's output moves with its noise, where failed episodes end, and why the SAC learner
+  diverges.
+
+Results, with what each number covers: [`rl/dsrl/README.md`](rl/dsrl/README.md#results). No pre-registered comparison
+against the base has a CI above zero; two are below zero (original reward, ±5).
+
+### Reproducing the results
+
+The seeded comparisons come from per-episode CSVs in `rl/dsrl/reward_analysis/results/`.
+```bash
+cd rl/dsrl && uv venv --python 3.12 && uv pip install -r requirements.txt && cd ../..
+scripts/run_dsrl_eval.sh table          # recompute the 10 paired comparisons (no simulator)
+```
+A new evaluation batch in Gazebo (base and agents in the same batch, 12 boards × 3 runs each, then the comparison):
+```bash
+hf download muhammad-ibraheem/xvla-aic-v4 --local-dir outputs/train/xvla-aic-v4
+hf download muhammad-ibraheem/aic-port-detector --local-dir data/hf_models/aic-port-detector
+hf download chin1707/eee598-dsrl-agents --local-dir data/dsrl_agents
+scripts/run_dsrl_eval.sh batch <batch_name> 3 <agent>...   # e.g. dsrl-xvla-b1.5-rec-s0 ... -s5
+```
+Training a DSRL agent: `rl/dsrl/dsrl/run_dsrl.sh` (original reward), `run_rec.sh` (recommended reward); see
+`rl/dsrl/README.md`.
 
 ## Versions
 
