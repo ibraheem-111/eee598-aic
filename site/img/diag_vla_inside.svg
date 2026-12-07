@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 360" font-family="Inter, Helvetica Neue, Arial, sans-serif">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#1a1a1a"/></marker>
+<marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#a3343c"/></marker></defs>
+<rect width="1000" height="360" fill="#fff"/>
+<g font-size="15" fill="#1a1a1a">
+<rect x="15" y="70" width="165" height="46" rx="10" fill="#f4f3ef" stroke="#d9d6cc"/><text x="97" y="99" text-anchor="middle">Camera images</text>
+<rect x="15" y="128" width="165" height="46" rx="10" fill="#f4f3ef" stroke="#d9d6cc"/><text x="97" y="157" text-anchor="middle">Task sentence</text>
+<rect x="15" y="236" width="165" height="46" rx="10" fill="#f4f3ef" stroke="#d9d6cc"/><text x="97" y="265" text-anchor="middle">Robot state</text>
+<rect x="230" y="55" width="290" height="135" rx="14" fill="#ecebe5" stroke="#cfcbbf"/>
+<text x="375" y="84" text-anchor="middle" font-weight="600">Vision-language backbone</text>
+<text x="375" y="104" text-anchor="middle" font-size="12" fill="#6b6b6b">pretrained on web images and text</text>
+<rect x="255" y="120" width="115" height="50" rx="8" fill="#fff" stroke="#d9d6cc"/><text x="312" y="142" text-anchor="middle" font-size="13">image encoder</text><text x="312" y="158" text-anchor="middle" font-size="11" fill="#6b6b6b">patches → tokens</text>
+<rect x="385" y="120" width="115" height="50" rx="8" fill="#fff" stroke="#d9d6cc"/><text x="442" y="142" text-anchor="middle" font-size="13">transformer</text><text x="442" y="158" text-anchor="middle" font-size="11" fill="#6b6b6b">image + text tokens</text>
+<path d="M370,145 L383,145" stroke="#1a1a1a" stroke-width="1.2" marker-end="url(#a)"/>
+<path d="M180,93 C205,93 220,145 253,145" fill="none" stroke="#1a1a1a" stroke-width="1.4" marker-end="url(#a)"/>
+<path d="M180,151 C215,151 210,195 300,196 C420,197 440,185 442,172" fill="none" stroke="#1a1a1a" stroke-width="1.4" marker-end="url(#a)"/>
+<rect x="590" y="140" width="230" height="130" rx="14" fill="#1a1a1a"/>
+<text x="705" y="172" text-anchor="middle" fill="#fff" font-weight="600">Action expert (head)</text>
+<text x="705" y="193" text-anchor="middle" fill="#cfcfcf" font-size="12">smaller transformer that</text>
+<text x="705" y="209" text-anchor="middle" fill="#cfcfcf" font-size="12">attends to the backbone's features</text>
+<text x="705" y="231" text-anchor="middle" fill="#cfcfcf" font-size="12">flow matching: turns noise into</text>
+<text x="705" y="247" text-anchor="middle" fill="#cfcfcf" font-size="12">an action chunk in 10 steps</text>
+<path d="M520,130 C560,130 560,180 588,180" fill="none" stroke="#1a1a1a" stroke-width="1.4" marker-end="url(#a)"/>
+<text x="552" y="122" text-anchor="middle" font-size="12" fill="#6b6b6b">features</text>
+<path d="M180,259 L588,240" stroke="#1a1a1a" stroke-width="1.4" marker-end="url(#a)"/>
+<rect x="640" y="20" width="130" height="46" rx="10" fill="#f4f3ef" stroke="#d9d6cc"/><text x="705" y="49" text-anchor="middle">Noise ε</text>
+<path d="M705,66 L705,138" stroke="#1a1a1a" stroke-width="1.4" marker-end="url(#a)"/>
+<path d="M820,205 L873,205" stroke="#1a1a1a" stroke-width="1.4" marker-end="url(#a)"/>
+<rect x="875" y="170" width="110" height="70" rx="10" fill="#f4f3ef" stroke="#d9d6cc"/><text x="930" y="200" text-anchor="middle">Action</text><text x="930" y="220" text-anchor="middle">chunk</text>
+<path d="M820,250 C860,290 780,300 760,272" fill="none" stroke="#8a8a8a" stroke-width="1.2" stroke-dasharray="4 3" marker-end="url(#a)"/>
+<text x="845" y="300" font-size="12" fill="#8a8a8a">repeat 10×</text>
+<g font-size="12.5" fill="#a3343c">
+<text x="790" y="32" font-weight="600">DSRL chooses ε</text>
+<path d="M97,198 L97,178" stroke="#a3343c" stroke-width="1.2" marker-end="url(#r)"/><text x="97" y="213" text-anchor="middle" font-weight="600">RECAP appends</text><text x="97" y="228" text-anchor="middle">"Advantage: positive"</text>
+<text x="375" y="320" text-anchor="middle" font-weight="600">H5 replaced these inputs one at a time</text>
+<text x="375" y="337" text-anchor="middle">(grey images, other prompt, another pick's state)</text>
+</g></g></svg>

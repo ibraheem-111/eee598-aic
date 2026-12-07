@@ -173,6 +173,23 @@ mostly from Tier 2 and the proximity score, since it rarely inserts.</p>
 \(\varepsilon\) at a random level \(\tau\in[0,1]\) and teaches the network \(\hat c_\theta\), with weights \(\theta\), to
 recover the clean chunk from the observation \(o\):</p>
 $$x^{\tau}=\tau\,\varepsilon+(1-\tau)\,c,\qquad \mathcal{L}_{\mathrm{BC}}(\theta)=\mathbb{E}\,\big\lVert \hat c_\theta(x^{\tau},\tau,o)-c\big\rVert^{2}.$$
+<figure class="wide diagram">
+  <img src="img/diag_vla_inside.svg" alt="Inside a VLA: vision-language backbone and action expert">
+  <figcaption>Inside the base policies. A pretrained vision-language backbone turns the images and the sentence into
+  features; a smaller action expert (the action head) attends to them and to the robot state and turns noise into an
+  action chunk by flow matching. The three models we fine-tuned share this split but differ in what we trained (table
+  below) and in where the robot state enters: &pi;<sub>0.5</sub>, for example, writes it into the backbone's input as
+  text tokens.</figcaption>
+</figure>
+<table>
+<caption>What each fine-tune trained</caption>
+<thead><tr><th>Model</th><th>Backbone</th><th>Action expert</th><th>Used in</th></tr></thead>
+<tbody>
+<tr><td>SmolVLA</td><td>SmolVLM2, frozen</td><td>trained (40,000 steps)</td><td>Setting A, H1</td></tr>
+<tr><td>X-VLA (0.9&nbsp;B)</td><td>trained</td><td>trained (60,000 steps)</td><td>Setting A base, H1&ndash;H4</td></tr>
+<tr><td>&pi;<sub>0.5</sub></td><td>PaliGemma, trained except the token embeddings</td><td>trained (95,000 steps)</td><td>Setting B base, H5&ndash;H7</td></tr>
+</tbody>
+</table>
 <p>At run time the network starts from noise and removes it in 10 steps, so the chunk is a fixed function of the
 observation and the starting noise, \(c=f_\theta(o,\varepsilon)\). DSRL relies on this.</p>
 
