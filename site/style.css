@@ -1,0 +1,55 @@
+:root { --ink:#1a1a1a; --mute:#6b6b6b; --line:#e6e3da; --paper:#fbfaf7; --card:#f4f3ef; --accent:#a3343c; }
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin:0; background:var(--paper); color:var(--ink);
+  font: 17px/1.65 "Inter", "Helvetica Neue", Arial, sans-serif; -webkit-font-smoothing: antialiased; }
+a { color: var(--accent); text-decoration: none; } a:hover { text-decoration: underline; }
+.hero { max-width: 980px; margin: 0 auto; padding: 72px 24px 28px; }
+.course { font-size: 13px; letter-spacing: .08em; text-transform: uppercase; color: var(--mute); margin: 0 0 14px; }
+h1 { font-size: 40px; line-height: 1.15; font-weight: 600; letter-spacing: -.01em; margin: 0 0 18px; }
+.authors { font-size: 18px; margin: 0 0 22px; }
+.links a { display:inline-block; margin: 0 8px 8px 0; padding: 7px 14px; border:1px solid var(--ink); border-radius: 999px;
+  color: var(--ink); font-size: 14px; }
+.links a:hover { background: var(--ink); color: #fff; text-decoration: none; }
+main { max-width: 980px; margin: 0 auto; padding: 0 24px 60px; }
+section { margin: 0 0 56px; }
+h2 { font-size: 27px; font-weight: 600; margin: 0 0 16px; padding-top: 14px; border-top: 1px solid var(--line); }
+h3 { font-size: 19px; font-weight: 600; margin: 30px 0 8px; }
+p { margin: 0 0 14px; max-width: 760px; }
+.note { color: var(--mute); font-size: 15px; }
+.tldr { display:grid; grid-template-columns: 1.1fr 1fr; gap: 28px; align-items: center; background: var(--card);
+  border-radius: 18px; padding: 24px; }
+.tldr h2 { border: 0; padding: 0; margin: 0 0 8px; } .tldr ul { margin: 0; padding-left: 20px; } .tldr li { margin-bottom: 8px; }
+.toc { display:flex; flex-wrap: wrap; gap: 6px 18px; font-size: 14px; margin: 0 0 40px; padding: 12px 0;
+  border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); position: sticky; top: 0; background: var(--paper); z-index: 5; }
+.toc a { color: var(--ink); }
+figure { margin: 22px 0; } figure img, figure video { width: 100%; display: block; border-radius: 12px; background: #000; }
+figure.diagram img { background: #fff; border: 1px solid var(--line); }
+figure img[src$=".png"], figure img[src$=".svg"] { background: #fff; }
+figcaption { font-size: 14px; color: var(--mute); margin-top: 8px; max-width: 760px; }
+video { width: 100%; border-radius: 12px; background: #000; }
+.videos { display:grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 18px; margin: 22px 0; }
+.videos figure, .grid2 figure, .grid5 figure { margin: 0; }
+.videos.two { grid-template-columns: 1fr 1fr; }
+.grid2 { display:grid; grid-template-columns: 1fr 1fr; gap: 18px; margin: 22px 0; align-items: start; }
+.grid5 { display:grid; grid-template-columns: repeat(5, 1fr); gap: 10px; margin: 12px 0 22px; }
+.grid5 img { aspect-ratio: 3/4; object-fit: cover; object-position: top; }
+.lead { font-weight: 600; margin-top: 18px; }
+table { border-collapse: collapse; width: 100%; margin: 22px 0; font-size: 15px; }
+caption { caption-side: top; text-align: left; font-size: 14px; color: var(--mute); padding-bottom: 8px; }
+th, td { text-align: left; padding: 7px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+thead th { border-bottom: 1.5px solid var(--ink); font-weight: 600; }
+tbody th { width: 170px; font-weight: 600; }
+td.n, th.n { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+tr.hl td { background: #f6ecec; }
+table.summary td:first-child { font-weight: 600; width: 40px; }
+.callout { background: var(--card); border-left: 3px solid var(--accent); padding: 14px 18px; border-radius: 0 12px 12px 0;
+  margin: 22px 0; max-width: none; }
+code { font-size: 14px; background: var(--card); padding: 1px 5px; border-radius: 4px; }
+.katex-display { overflow-x: auto; overflow-y: hidden; padding: 4px 0; }
+.refs { font-size: 14px; color: var(--mute); padding-left: 22px; }
+footer { text-align: center; color: var(--mute); font-size: 13px; padding: 30px; border-top: 1px solid var(--line); }
+@media (max-width: 760px) {
+  h1 { font-size: 30px; } .tldr, .grid2, .videos.two { grid-template-columns: 1fr; } .grid5 { grid-template-columns: repeat(2, 1fr); }
+  tbody th { width: auto; }
+}

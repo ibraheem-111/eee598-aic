@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 250" font-family="Inter, Helvetica Neue, Arial, sans-serif">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#1a1a1a"/></marker></defs>
+<rect width="1000" height="250" fill="#fff"/>
+<g font-size="15" fill="#1a1a1a">
+<rect x="15" y="50" width="210" height="95" rx="12" fill="#1a1a1a"/><text x="120" y="85" text-anchor="middle" fill="#fff" font-weight="600">1 Roll out X-VLA</text><text x="120" y="106" text-anchor="middle" fill="#cfcfcf" font-size="12">120 (round 1), 380 (round 2)</text><text x="120" y="122" text-anchor="middle" fill="#cfcfcf" font-size="12">episodes, with the reward</text>
+<rect x="265" y="50" width="210" height="95" rx="12" fill="#f4f3ef" stroke="#d9d6cc"/><text x="370" y="85" text-anchor="middle" font-weight="600">2 Fit a value V<tspan baseline-shift="sub" font-size="11">ψ</tspan></text><text x="370" y="106" text-anchor="middle" fill="#6b6b6b" font-size="12">on privileged state,</text><text x="370" y="122" text-anchor="middle" fill="#6b6b6b" font-size="12">cross-fitted over 5 folds</text>
+<rect x="515" y="50" width="210" height="95" rx="12" fill="#f4f3ef" stroke="#d9d6cc"/><text x="620" y="85" text-anchor="middle" font-weight="600">3 Label each chunk</text><text x="620" y="106" text-anchor="middle" fill="#6b6b6b" font-size="12">positive if advantage G − V is</text><text x="620" y="122" text-anchor="middle" fill="#6b6b6b" font-size="12">in the top 30 %, or it inserted</text>
+<rect x="765" y="50" width="220" height="95" rx="12" fill="#f4f3ef" stroke="#d9d6cc"/><text x="875" y="85" text-anchor="middle" font-weight="600">4 Fine-tune all weights</text><text x="875" y="106" text-anchor="middle" fill="#6b6b6b" font-size="12">prompt + "Advantage: positive"</text><text x="875" y="122" text-anchor="middle" fill="#6b6b6b" font-size="12">or "negative"; demos positive</text>
+<path d="M225,97 L263,97" stroke="#1a1a1a" stroke-width="1.4" marker-end="url(#a)"/>
+<path d="M475,97 L513,97" stroke="#1a1a1a" stroke-width="1.4" marker-end="url(#a)"/>
+<path d="M725,97 L763,97" stroke="#1a1a1a" stroke-width="1.4" marker-end="url(#a)"/>
+<path d="M875,145 C875,215 120,215 120,149" fill="none" stroke="#1a1a1a" stroke-width="1.4" marker-end="url(#a)"/>
+<text x="500" y="232" text-anchor="middle" font-size="13" fill="#6b6b6b">next round starts from the new policy; at test time it is asked for "positive"</text>
+</g></svg>

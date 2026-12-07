@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 380" font-family="Inter, Helvetica Neue, Arial, sans-serif">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#1a1a1a"/></marker>
+<marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#8a8a8a"/></marker></defs>
+<rect width="1000" height="380" fill="#ffffff"/>
+<g font-size="15" fill="#1a1a1a">
+<text x="20" y="22" font-size="12" letter-spacing="1.5" fill="#8a8a8a">OBSERVATION, EVERY STEP</text>
+<rect x="20" y="34" width="215" height="50" rx="10" fill="#f4f3ef" stroke="#d9d6cc"/><text x="34" y="56">Task sentence</text><text x="34" y="74" font-size="12" fill="#6b6b6b">"insert the sfp_tip plug into …"</text>
+<rect x="20" y="96" width="215" height="50" rx="10" fill="#f4f3ef" stroke="#d9d6cc"/><text x="34" y="118">3 wrist cameras</text><text x="34" y="136" font-size="12" fill="#6b6b6b">288 × 256 RGB each</text>
+<rect x="20" y="158" width="215" height="50" rx="10" fill="#f4f3ef" stroke="#d9d6cc"/><text x="34" y="180">Tool pose and velocity</text><text x="34" y="198" font-size="12" fill="#6b6b6b">7 + 6 numbers</text>
+<rect x="20" y="220" width="215" height="50" rx="10" fill="#f4f3ef" stroke="#d9d6cc"/><text x="34" y="242">Wrist force and torque</text><text x="34" y="260" font-size="12" fill="#6b6b6b">6 numbers, F/T sensor, tared</text>
+<path d="M235,59 C262,59 262,140 288,140" fill="none" stroke="#1a1a1a" stroke-width="1.4" marker-end="url(#a)"/>
+<path d="M235,121 C262,121 262,150 288,150" fill="none" stroke="#1a1a1a" stroke-width="1.4" marker-end="url(#a)"/>
+<path d="M235,183 C262,183 262,160 288,160" fill="none" stroke="#1a1a1a" stroke-width="1.4" marker-end="url(#a)"/>
+<path d="M235,245 C262,245 262,170 288,170" fill="none" stroke="#1a1a1a" stroke-width="1.4" marker-end="url(#a)"/>
+<rect x="290" y="95" width="185" height="120" rx="12" fill="#1a1a1a"/><text x="382" y="140" text-anchor="middle" fill="#fff" font-size="18" font-weight="600">X-VLA</text><text x="382" y="162" text-anchor="middle" fill="#cfcfcf" font-size="12">0.9 B weights, GPU server</text><text x="382" y="180" text-anchor="middle" fill="#cfcfcf" font-size="12">10 denoising steps</text>
+<path d="M475,155 L528,155" stroke="#1a1a1a" stroke-width="1.4" marker-end="url(#a)"/>
+<rect x="530" y="115" width="175" height="80" rx="10" fill="#f4f3ef" stroke="#d9d6cc"/><text x="617" y="146" text-anchor="middle">Action chunk</text><text x="617" y="166" text-anchor="middle" font-size="12" fill="#6b6b6b">30 tool velocities</text><text x="617" y="182" text-anchor="middle" font-size="12" fill="#6b6b6b">(3 linear, 3 angular)</text>
+<path d="M705,155 C735,155 735,80 758,80" fill="none" stroke="#1a1a1a" stroke-width="1.4" marker-end="url(#a)"/>
+<text x="617" y="222" text-anchor="middle" font-size="12" fill="#a3343c">first 10 executed at 10 Hz, then re-plan</text>
+<text x="617" y="238" text-anchor="middle" font-size="12" fill="#a3343c">clipped to 6 cm/s and 0.4 rad/s</text>
+<rect x="760" y="40" width="220" height="80" rx="10" fill="#f4f3ef" stroke="#d9d6cc"/><text x="870" y="72" text-anchor="middle">aic_controller</text><text x="870" y="92" text-anchor="middle" font-size="12" fill="#6b6b6b">interpolates, Cartesian impedance</text><text x="870" y="108" text-anchor="middle" font-size="12" fill="#6b6b6b">→ joint torques</text>
+<path d="M870,120 L870,176" stroke="#1a1a1a" stroke-width="1.4" marker-end="url(#a)"/>
+<rect x="760" y="178" width="220" height="80" rx="10" fill="#f4f3ef" stroke="#d9d6cc"/><text x="870" y="210" text-anchor="middle">UR5e + plug in Gazebo</text><text x="870" y="230" text-anchor="middle" font-size="12" fill="#6b6b6b">randomized task board</text>
+<text x="870" y="282" text-anchor="middle" font-size="12" fill="#6b6b6b">trial stops at 30 N force change,</text><text x="870" y="298" text-anchor="middle" font-size="12" fill="#6b6b6b">40 cm drift or 60 s</text>
+<path d="M760,240 C700,330 300,350 140,330 C125,328 127,300 127,272" fill="none" stroke="#8a8a8a" stroke-width="1.3" stroke-dasharray="5 4" marker-end="url(#g)"/>
+<text x="450" y="352" text-anchor="middle" font-size="12" fill="#8a8a8a">sensors read again at the next step</text>
+</g></svg>

@@ -65,8 +65,12 @@ def outcome_of(meta):
     return "no insertion"
 
 
-def episode_frames(d: Path, observer: Observer | None):
+def episode_frames(d: Path, observer: Observer | None, policy_label: str | None = None,
+                   outcome_label: str | None = None):
     meta = json.loads((d / "meta.json").read_text())
+    if policy_label:
+        meta["policy"] = policy_label
+    outcome = outcome_label or outcome_of(meta)
     t = np.load(d / "data.npz")["sim_t"]
     for i in range(meta["frames"]):
         wrist = fit(np.hstack([label(cv2.imread(str(d / c / f"{i:06d}.jpg")), c.split("_")[0])
@@ -77,7 +81,7 @@ def episode_frames(d: Path, observer: Observer | None):
             if obs_row is not None:
                 rows.insert(0, obs_row)
         yield caption(np.vstack(rows), [f"{meta['policy']}  |  {meta['prompt']}",
-                                        f"t = {t[i] - t[0]:5.1f} s   |   {outcome_of(meta)}"]), meta["fps"]
+                                        f"t = {t[i] - t[0]:5.1f} s   |   {outcome}"]), meta["fps"]
 
 
 class Writer:
@@ -109,11 +113,15 @@ def main():
     ap.add_argument("out", type=Path)
     ap.add_argument("episodes", type=Path, nargs="+")
     ap.add_argument("--observer", type=Path, help="observer_recorder output folder for these episodes")
+    ap.add_argument("--policy-label", help="caption name for the policy instead of the recorded client name "
+                                           "(X-VLA runs are recorded as 'smolvla', the client they share)")
+    ap.add_argument("--outcome-label", help="caption outcome instead of the recorded one; the recorder marks any "
+                                            "insertion as INSERTED, so use this to show the official scorer's verdict")
     args = ap.parse_args()
     observer = Observer(args.observer) if args.observer else None
     writer = Writer(args.out)
     for d in args.episodes:
-        for frame, fps in episode_frames(d, observer):
+        for frame, fps in episode_frames(d, observer, args.policy_label, args.outcome_label):
             writer.write(frame, fps)
     writer.close()
     print(f"{args.out}: {len(args.episodes)} episodes" + (f", observer views {list(observer.views)}" if observer else ""))
