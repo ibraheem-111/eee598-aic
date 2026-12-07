@@ -16,7 +16,11 @@
 <header class="hero">
   <p class="course">EEE 598 Reinforcement Learning &middot; Arizona State University &middot; Team 9 &middot; Fall 2026</p>
   <h1>Can Reinforcement Learning Improve a Behaviour-Cloned Vision-Language-Action Policy for Precision Control?</h1>
-  <p class="authors">Arjun S Yadav, Chinmay Prashanth and Muhammad Ibraheem</p>
+  <p class="authors">
+    <span>Arjun S Yadav <a class="tag" href="https://github.com/arjunsinghyadav2">GitHub</a> <a class="tag" href="https://huggingface.co/arjunsinghyadav2">Hugging Face</a></span>
+    <span>Chinmay Prashanth <a class="tag" href="https://github.com/Chinmay-Prashanth">GitHub</a> <a class="tag" href="https://huggingface.co/Chinmay-Prashanth">Hugging Face</a></span>
+    <span><a href="https://ibraheem-111.github.io/">Muhammad Ibraheem</a> <a class="tag" href="https://github.com/ibraheem-111">GitHub</a> <a class="tag" href="https://huggingface.co/muhammad-ibraheem">Hugging Face</a></span>
+  </p>
   <nav class="links">
     <a href="report.pdf">Report (PDF)</a>
     <a href="https://github.com/ibraheem-111/eee598-aic">Code: simulation</a>
@@ -243,6 +247,18 @@ ends a median 44&nbsp;mm sideways from the named port (interval 40 to 48&nbsp;mm
 of the entrance; neighbouring ports are 23&nbsp;mm apart. The policy finds the board and the depth but often not the
 right port. X-VLA is the base for the rest of Setting A.</p>
 
+<figure class="wide diagram">
+  <img src="img/diag_smolvla.svg" alt="SmolVLA architecture: frozen vision encoder and language model, trained action expert">
+  <figcaption>SmolVLA as we fine-tuned it: the vision encoder and language model stay frozen; only the action expert and
+  the small projections around it (state in, actions in and out) learn.</figcaption>
+</figure>
+<figure class="wide diagram">
+  <img src="img/diag_xvla.svg" alt="X-VLA architecture: Florence-2 encoder and soft-prompted policy transformer, all trained">
+  <figcaption>X-VLA as we fine-tuned it: every weight trains. The center view and the sentence pass through the
+  Florence-2 encoder; the other two views, the state and the noisy actions go straight to the policy transformer, whose
+  soft prompts are learned tokens that tell it which robot it is driving. It outputs 20 action channels, of which our
+  robot uses the first 6. DSRL's noise has the same 30 × 20 shape.</figcaption>
+</figure>
 <div class="videos">
   <figure><video src="vid/scripted_expert_sfp.mp4" controls muted playsinline preload="metadata"></video>
     <figcaption>The scripted expert ("cheatcode"), which reads true poses. Its trials are the demonstrations.</figcaption></figure>
@@ -399,6 +415,12 @@ embeddings on 684 of them for 95,000 steps (batch 16, 78 hours on one RTX 4090).
 is 13.6&nbsp;mm and 7.1&deg; from the demonstrator's over the 50-step chunk. On the arms the reach, which is free motion,
 succeeded every time; every stage with contact failed most of the time, and the nut never came off.</p>
 
+<figure class="wide diagram">
+  <img src="img/diag_pi05.svg" alt="pi0.5 architecture: PaliGemma backbone and action expert">
+  <figcaption>&pi;<sub>0.5</sub> as fine-tuned for Setting B: everything trains except the token embeddings. In the stock
+  &pi;<sub>0.5</sub> setting the robot state is written into the prompt as discrete tokens, which is how it reaches the
+  model; H5 asks how much the plan then depends on it.</figcaption>
+</figure>
 <div class="grid2">
   <figure><img src="img/demo_handheld.png" alt="Recording a demonstration with a hand-held gripper">
     <figcaption>Recording a demonstration: the hand-held gripper carries the robot's jaws and wrist camera.</figcaption></figure>
