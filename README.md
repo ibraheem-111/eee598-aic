@@ -94,7 +94,7 @@ python aic/aic_utils/aic_isaac/aic_isaaclab/scripts/teleop.py \
 ## Chinmay's contribution
 
 Chinmay Prashanth's part of the project, in [`rl/dsrl/`](rl/dsrl/README.md) (developed in its own repository and
-added here with its history; the original is mirrored on the `dsrl-standalone` branch). It builds on the pipeline
+added here with its history; that history, with private material removed, is also on the `dsrl-standalone` branch). It builds on the pipeline
 above (X-VLA checkpoints, the policy server and its DSRL noise mode, the SAC agent, `scripts/rl_train.sh`, RECAP) and
 doesn't change it.
 
