@@ -1,9 +1,15 @@
-> This branch mirrors [`Chinmay-Prashanth/eee598-aic-dsrl`](https://github.com/Chinmay-Prashanth/eee598-aic-dsrl)
-> with its history. The integrated version, wired to this repo's checkpoints, data and Gazebo scorer and with one
+> This branch holds my DSRL repo with its history (a copy of my private repository `Chinmay-Prashanth/eee598-aic-dsrl`,
+> with private material removed). The integrated version, wired to this repo's checkpoints, data and Gazebo scorer and with one
 > entry point (`scripts/run_dsrl_eval.sh`), is in [`rl/dsrl/`](https://github.com/ibraheem-111/eee598-aic/tree/main/rl/dsrl)
 > on `main`; use that one to run things.
 
 # Chinmay's contribution: DSRL runs, reward audit and seeded evaluation
+
+**Links**
+- Integrated version on `main`: [`rl/dsrl/`](https://github.com/ibraheem-111/eee598-aic/tree/main/rl/dsrl), merged in [PR #2](https://github.com/ibraheem-111/eee598-aic/pull/2)
+- This branch: [`dsrl-standalone`](https://github.com/ibraheem-111/eee598-aic/tree/dsrl-standalone)
+- Integration branch: [`integrate-dsrl`](https://github.com/ibraheem-111/eee598-aic/tree/integrate-dsrl)
+- Trained agents (18, weights only): [`chin1707/eee598-dsrl-agents`](https://huggingface.co/chin1707/eee598-dsrl-agents) on Hugging Face
 
 My part of the EEE 598 project (Chinmay Prashanth): testing RL on top of the X-VLA base policy, finding and fixing a
 reward bug, and the seeded, paired evaluation used for the final comparisons. It builds on Ibraheem's pipeline in
