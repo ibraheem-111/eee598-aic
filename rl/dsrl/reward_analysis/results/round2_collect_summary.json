@@ -1,0 +1,4 @@
+{"what": "Round-2 collection with xvla-recap-fixed-ckpt (zero residual), rl_parallel.sh r2fixed, 3 envs x 10 rounds x 12 boards, seed base 30100",
+ "date": "2026-11-17", "episodes": 360, "failed_rounds": 0,
+ "insertions": {"correct": 3, "wrong": 6, "none": 351}, "replica_score_mean": 29.3,
+ "episodes_dir": "$RUNS_DIR/round2_fixed (not committed)", "log": "logs/round2_collect.log"}

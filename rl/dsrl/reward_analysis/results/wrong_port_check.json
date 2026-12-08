@@ -1,0 +1,50 @@
+[
+ {
+  "episode": "recap2_rollouts/env0/20261115_203543_smolvla_rl_sfp_port_1",
+  "prompt": "insert the sfp_tip plug into sfp_port_1 on nic_card_mount_3",
+  "task_target": "nic_card_mount_3/sfp_port_1",
+  "insertion_event": "/nic_card_mount_1/sfp_port_0",
+  "plug_minus_target_mm": [
+   -4.7,
+   -79.8,
+   -0.9
+  ],
+  "lateral_mm": 79.9,
+  "axial_mm": -0.9,
+  "sdf_port_spacing_mm": 23.2,
+  "frame": 262,
+  "terminal_reward_current": 50.00033417582479
+ },
+ {
+  "episode": "recap2_rollouts/env0/20261115_203854_smolvla_rl_sfp_port_0",
+  "prompt": "insert the sfp_tip plug into sfp_port_0 on nic_card_mount_0",
+  "task_target": "nic_card_mount_0/sfp_port_0",
+  "insertion_event": "/nic_card_mount_0/sfp_port_1",
+  "plug_minus_target_mm": [
+   -7.6,
+   -21.7,
+   -0.9
+  ],
+  "lateral_mm": 23.0,
+  "axial_mm": -0.9,
+  "sdf_port_spacing_mm": 23.2,
+  "frame": 397,
+  "terminal_reward_current": 50.010077320641756
+ },
+ {
+  "episode": "recap_rollouts/episodes/20261115_111802_smolvla_rl_sfp_port_1",
+  "prompt": "insert the sfp_tip plug into sfp_port_1 on nic_card_mount_1",
+  "task_target": "nic_card_mount_1/sfp_port_1",
+  "insertion_event": "/nic_card_mount_1/sfp_port_0",
+  "plug_minus_target_mm": [
+   22.8,
+   -2.3,
+   -0.9
+  ],
+  "lateral_mm": 22.9,
+  "axial_mm": -0.9,
+  "sdf_port_spacing_mm": 23.2,
+  "frame": 436,
+  "terminal_reward_current": 50.00014944284383
+ }
+]

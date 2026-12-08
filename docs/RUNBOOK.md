@@ -112,6 +112,26 @@ Adds two collision-free outside cameras (overview, side; `scripts/observer_camer
 | Checkpoints | Hugging Face Hub (model repo); point `scripts/run_smolvla_server.sh` at the id |
 | Longer videos | Upload the MP4 from `outputs/videos/` (Drive, Slack, HF dataset card) |
 
+## 6. Chinmay's part: DSRL runs and the seeded evaluation
+
+Code and full notes in [`rl/dsrl/`](../rl/dsrl/README.md); it uses this repo's server, policy node and scorer unchanged.
+
+```bash
+cd rl/dsrl && uv venv --python 3.12 && uv pip install -r requirements.txt && cd ../..   # once (analysis venv)
+scripts/run_dsrl_eval.sh table                          # paired comparisons from the committed per-episode CSVs
+scripts/run_dsrl_eval.sh batch <name> 3 <agent>...      # new Gazebo batch: base + agents, 12 boards x 3 each
+(cd rl/dsrl && dsrl/run_rec.sh)                         # train DSRL with the fixed reward (6 seeds, then its eval)
+```
+
+- Locations default to this repo (`outputs/train/`, `data/`, `outputs/runs/`, `logs/`); override with `AIC_ROOT`,
+  `AIC_DATA`, `RUNS_DIR`, `LOGS_DIR` (`rl/dsrl/paths.sh`).
+- The base is re-run in every batch: the simulator isn't bit-reproducible, so a method is only compared with the base
+  of its own batch.
+- Long runs: prefix with `flock "$GPU_LOCK"` (`rl/dsrl/paths.sh`, default `/tmp/eee598_gpu.lock`). To share the GPU
+  queue with the scripts in `scripts/`, set `GPU_LOCK` to the lock path they use.
+- DSRL agents: `hf download chin1707/eee598-dsrl-agents --local-dir data/dsrl_agents` (weights only; the replay
+  buffers aren't published and evaluation doesn't need them).
+
 ## Results so far
 
 | Run | Score (of 300 per 3 trials) | Notes |

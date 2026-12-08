@@ -1,0 +1,8 @@
+metric,fixed,control,diff,ci_low,ci_high
+correct-port episodes,0.0,0.0,0.0,0.0,0.0
+wrong-port episodes,0.0,0.0,0.0,0.0,0.0
+mean official score,26.53,24.51,2.02,-2.72,7.08
+median lateral offset mm,53.56,45.93,7.63,-1.69,18.43
+median axial offset mm,-0.56,23.29,-23.85,-48.19,29.98
+"mean score, SC boards",15.95,12.06,3.89,-6.09,15.54
+"mean score, SFP boards",31.82,30.73,1.08,-3.53,5.89
