@@ -73,3 +73,12 @@ footer { text-align: center; color: var(--mute); font-size: 13px; padding: 30px;
 .teaser svg { width: 100%; height: auto; display: block; }
 .teaser figcaption { font-size: 14px; color: var(--mute); margin-top: 8px; max-width: 860px; }
 @media (max-width: 640px) { .meta { grid-template-columns: 1fr; } .meta dt { margin-top: 6px; } .phero h1 { font-size: 30px; } }
+.meta .row { display: block; overflow-wrap: anywhere; }
+.meta .what { color: var(--mute); margin-left: 6px; }
+.meta .what::before { content: "\2014\00a0"; }
+.cta { margin: -10px 0 28px; }
+.btn { display: inline-block; margin: 0 8px 8px 0; padding: 9px 18px; border-radius: 999px; font-size: 15px; font-weight: 600;
+  background: var(--accent); color: #fff; border: 1px solid var(--accent); }
+.btn:hover { text-decoration: none; filter: brightness(1.1); }
+.btn.ghost { background: transparent; color: var(--ink); border-color: var(--ink); font-weight: 500; }
+.btn.ghost:hover { background: var(--ink); color: #fff; filter: none; }
