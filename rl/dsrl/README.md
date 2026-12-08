@@ -1,5 +1,11 @@
 # rl/dsrl · Chinmay's contribution: DSRL runs, reward audit and seeded evaluation
 
+**Links**
+- Code in this repo: `rl/dsrl/` (this folder), merged in [PR #2](https://github.com/ibraheem-111/eee598-aic/pull/2)
+- Standalone history: [`dsrl-standalone` branch](https://github.com/ibraheem-111/eee598-aic/tree/dsrl-standalone)
+- Integration branch: [`integrate-dsrl`](https://github.com/ibraheem-111/eee598-aic/tree/integrate-dsrl)
+- Trained agents (18, weights only): [`chin1707/eee598-dsrl-agents`](https://huggingface.co/chin1707/eee598-dsrl-agents) on Hugging Face
+
 My part of the EEE 598 project (Chinmay Prashanth): testing RL on top of the X-VLA base policy, finding and fixing a
 reward bug, and the seeded, paired evaluation used for the final comparisons. It builds on Ibraheem's pipeline in this
 repo: the X-VLA checkpoints, the policy server and its DSRL noise mode (`--rl-mode noise`), the SAC agent
