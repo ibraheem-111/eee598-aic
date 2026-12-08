@@ -98,6 +98,12 @@ added here with its history; the original is mirrored on the `dsrl-standalone` b
 above (X-VLA checkpoints, the policy server and its DSRL noise mode, the SAC agent, `scripts/rl_train.sh`, RECAP) and
 doesn't change it.
 
+**Links**
+- Code in this repo: [`rl/dsrl/`](rl/dsrl/README.md), merged in [PR #2](https://github.com/ibraheem-111/eee598-aic/pull/2)
+- Standalone history: [`dsrl-standalone` branch](https://github.com/ibraheem-111/eee598-aic/tree/dsrl-standalone)
+- Integration branch: [`integrate-dsrl`](https://github.com/ibraheem-111/eee598-aic/tree/integrate-dsrl)
+- Trained agents (18, weights only): [`chin1707/eee598-dsrl-agents`](https://huggingface.co/chin1707/eee598-dsrl-agents) on Hugging Face
+
 - **DSRL with independent seeds:** a SAC actor picks X-VLA's 30 × 20 start noise within ±1.5 (and ±5) and X-VLA stays
   frozen; 18 agents over four settings, 3–6 seeds each
   ([`chin1707/eee598-dsrl-agents`](https://huggingface.co/chin1707/eee598-dsrl-agents)).
